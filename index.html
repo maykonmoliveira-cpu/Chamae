@@ -259,6 +259,14 @@ input,select,textarea{background:#fff!important;color:#10213A!important;border:1
 .premium-profile-head{min-height:120px!important}
 .premium-profile-avatar{border-radius:50%!important}
 @media(max-width:390px){.reference-greeting h1{font-size:17px!important}.reference-category-grid .premium-category{min-height:68px!important}}
+/* Final mobile layout safeguards: keep content clear of the fixed five-item navigation. */
+            @media(max-width:600px){
+              main{padding-left:15px;padding-right:15px;padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+              nav.top-navigation{min-height:68px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+              nav.top-navigation button{min-height:52px}
+              nav.top-navigation button .nav-icon{font-size:22px;line-height:24px}
+            }
+            @media(min-width:601px){main{padding-bottom:112px!important}}
 </style>
             </head>
             <body>
