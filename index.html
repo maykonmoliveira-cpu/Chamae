@@ -8,6 +8,8 @@
             <meta name="apple-mobile-web-app-title" content="Chamaê">
             <title>Chamaê — MVP conectado</title>
             <style>
+.premium-provider-photo{object-fit:cover;background:#D9EAFE}.premium-profile-photo{object-fit:cover;display:block}
+
             :root{--blue:#124B91;--orange:#F07822;--bg:#F4F7FB;--muted:#65758B;--line:#E3EAF2;--green:#168653;--red:#B42318}
             *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172B45}
             header{background:#fff;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:4;box-shadow:0 1px 5px #0001}
@@ -757,7 +759,7 @@ async function subscribeNotifications(){
             function newProviderForm(category=''){if(!user||profile?.role!=='prestador')return alert('Somente contas profissionais podem cadastrar seu perfil.');const chosen=category||pendingProviderCategory; if(chosen&&providers.some(p=>p.user_id===user.id&&(p.category===chosen||(Array.isArray(p.categories)&&p.categories.includes(chosen)))))return alert('Você já possui um perfil para esta profissão. Selecione esse perfil para administrar seus serviços.');let el=$('providerEditor');if(el){el.innerHTML=providerForm(null,chosen);el.scrollIntoView({behavior:'smooth'})}}
             async function editProviderForm(id){if(!user||profile?.role!=='prestador')return alert('Entre em uma conta profissional para editar.');let p=providers.find(x=>x.id===id&&x.user_id===user.id),el=$('providerEditor');if(!p||!el)return alert('Você não tem permissão para editar este cadastro.');el.innerHTML=providerForm(p);let{data,error}=await db.from('provider_documents').select('legal_name,cpf,birth_date,phone,address,experience').eq('provider_id',id).eq('user_id',user.id).maybeSingle();if(error){console.warn('Não foi possível carregar dados documentais:',error);alert('Não foi possível carregar os dados privados do cadastro: '+error.message);return}if(data){for(let[field,value]of Object.entries({docLegalName:data.legal_name,docCPF:data.cpf,docBirth:data.birth_date,docPhone:data.phone,docAddress:data.address,docExperience:data.experience})){let input=$(field);if(input)input.value=value||''}}}
             async function saveProvider(id=''){
-             let uploadedPaths=[],createdProviderId=null,keepUploaded=false,forceUnavailable=false;
+             let uploadedPaths=[],publicUploadedPaths=[],createdProviderId=null,keepUploaded=false,forceUnavailable=false;
              try{
               if(!user)throw new Error('Entre na sua conta novamente.');
               if(profile?.role!=='prestador')throw new Error('Esta função está disponível somente para contas profissionais.');
@@ -814,7 +816,7 @@ async function subscribeNotifications(){
               const addressPath=await upload(selectedFiles.address,'address')||existing?.address_proof_path;
               const photoPath=await upload(selectedFiles.photo,'photo')||existing?.photo_path;
               let profilePhotoPath=id?provider?.profile_photo_path||null:null;
-              if(selectedFiles.profilePhoto){const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'})[selectedFiles.profilePhoto.type];profilePhotoPath=`${user.id}/${pid}/profile-${crypto.randomUUID()}.${ext}`;const pub=await db.storage.from('profile-photos').upload(profilePhotoPath,selectedFiles.profilePhoto,{upsert:false,contentType:selectedFiles.profilePhoto.type});if(pub.error)throw pub.error;uploadedPaths.push(`profile-photos:${profilePhotoPath}`)}
+              if(selectedFiles.profilePhoto){const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'})[selectedFiles.profilePhoto.type];profilePhotoPath=`${user.id}/${pid}/profile-${crypto.randomUUID()}.${ext}`;const pub=await db.storage.from('profile-photos').upload(profilePhotoPath,selectedFiles.profilePhoto,{upsert:false,contentType:selectedFiles.profilePhoto.type});if(pub.error)throw pub.error;publicUploadedPaths.push(profilePhotoPath)}
               if(!showProfilePhoto)profilePhotoPath=null;
               if(!identityPath||!addressPath)throw new Error('Documentos obrigatórios ausentes.');
 
@@ -861,6 +863,7 @@ async function subscribeNotifications(){
                const cleanup=await db.storage.from('provider-documents').remove(uploadedPaths);
                if(cleanup.error)console.warn('Falha ao limpar arquivos enviados parcialmente:',cleanup.error);
               }
+              if(publicUploadedPaths.length&&!keepUploaded){const cleanupPublic=await db.storage.from('profile-photos').remove(publicUploadedPaths);if(cleanupPublic.error)console.warn('Falha ao limpar foto pública enviada:',cleanupPublic.error)}
               if(createdProviderId&&!keepUploaded){
                const rollback=await db.from('providers').delete().eq('id',createdProviderId).eq('user_id',user.id);
                if(rollback.error)console.warn('Falha ao remover cadastro incompleto:',rollback.error);
