@@ -293,6 +293,16 @@ nav.top-navigation button[data-tab="profile"]{flex:1 1 0!important;}
             /* Defesa extra: apenas os cinco destinos públicos podem aparecer. */
             nav.top-navigation > button:not([data-tab="home"]):not([data-tab="orders"]):not([data-tab="favorites"]):not([data-tab="profile"]):not([data-tab="provider"]):not([data-tab="admin"]){display:none!important}
             nav.top-navigation > button[data-tab="provider"], nav.top-navigation > button[data-tab="admin"]{display:none!important}
+
+/* Buscar é um atalho para a pesquisa, não uma aba selecionável. */
+nav.top-navigation button[data-focus-search="true"],
+nav.top-navigation button[data-focus-search="true"].active{
+ background:transparent!important;
+ color:inherit!important;
+ outline:none!important;
+ box-shadow:none!important;
+ border-color:transparent!important;
+}
 </style>
             </head>
             <body>
