@@ -230,6 +230,34 @@ input,select,textarea{background:#fff!important;color:#10213A!important;border:1
 .full-screen-content{color:#10213A!important}
 @media(max-width:390px){.premium-category-grid{gap:6px!important}.premium-category{min-height:70px!important}.premium-category .category-name{font-size:8px!important}}
 
+/* Reference fidelity pass: Chamae approved three-screen mockup */
+.reference-greeting{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 12px;gap:10px}
+.reference-greeting h1{font-size:18px!important;font-weight:900;margin:0 0 3px!important;color:#10213A!important}
+.reference-greeting p{font-size:11px;color:#52657D;margin:0;max-width:260px;line-height:1.3}
+.reference-notification{position:relative;border:0;border-radius:13px;background:#EAF3FF;color:#0755C9;width:40px;height:40px;font-size:20px}
+.reference-notification i{position:absolute;width:7px;height:7px;border-radius:50%;background:#F2A23A;right:8px;top:7px;border:1px solid white}
+.reference-search{height:48px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#fff;border:1px solid #D7E2EF;border-radius:16px;box-shadow:0 4px 12px #173A6010;margin:0 0 13px}
+.reference-search>span:first-child{font-size:25px;color:#183B68}
+.reference-search input{flex:1;min-width:0;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;padding:0!important;height:42px!important;font-size:12px!important}
+.reference-mic{font-size:15px}
+.reference-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+.reference-category-grid .premium-category{min-height:73px!important;border-radius:13px!important;padding:7px 3px!important}
+.reference-category-grid .category-icon{width:32px!important;height:32px!important;background:#EDF4FF!important;color:#0755C9!important}
+.reference-verified-banner{min-height:92px!important;padding:14px!important;background:linear-gradient(115deg,#0649B5 0%,#0878D6 66%,#10C5D5 100%)!important}
+.reference-verified-banner .banner-art{font-size:48px!important;opacity:.8}
+.premium-provider-card{min-height:94px!important;padding:9px!important;gap:9px!important;border-radius:14px!important}
+.premium-provider-avatar{width:56px!important;height:56px!important;flex-basis:56px!important;border-radius:50%!important;border:2px solid #D8E9FF!important}
+.premium-provider-info b{font-size:12px!important}
+.premium-provider-info .meta{font-size:9px!important}
+.premium-provider-info .rating,.provider-distance{font-size:9px!important;margin-top:3px!important;color:#687A91!important}
+.provider-blue-check{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#1686DF;color:#fff;font-size:9px}
+.premium-provider-info .verified{display:inline-block;font-size:8px!important;padding:2px 6px;border-radius:9px;margin-top:3px}
+.premium-provider-actions .action{min-width:75px!important}
+.full-screen-header{display:flex!important;align-items:center!important;gap:12px!important}
+.category-heading{margin-left:auto;font-size:12px;color:#0755C9;font-weight:800}
+.premium-profile-head{min-height:120px!important}
+.premium-profile-avatar{border-radius:50%!important}
+@media(max-width:390px){.reference-greeting h1{font-size:17px!important}.reference-category-grid .premium-category{min-height:68px!important}}
 </style>
             </head>
             <body>
@@ -387,10 +415,10 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              return terms.some(term=>term.includes(q));
             }
             function providerCard(p){
- const count=services.filter(s=>s.provider_id===p.id&&s.available===true).length;
  const cats=Array.isArray(p.categories)&&p.categories.length?p.categories:[p.category].filter(Boolean);
- const initials=String(p.name||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'P';
- return `<article class="premium-provider-card"><div class="premium-provider-avatar">${esc(initials)}</div><div class="premium-provider-info"><b>${esc(p.name)}</b><div class="meta">${esc(cats.join(' · '))}</div><div class="rating">★ ${Number(p.rating)>0?Number(p.rating).toFixed(1):'Novo'} · ${esc(p.area||'Joinville')}</div>${p._verified?'<span class="verified">✓ Verificado</span>':''}</div><div class="premium-provider-actions"><button class="link" onclick="toggleFavorite(${arg(p.id)})">${favorites.includes(p.id)?'♥':'♡'}</button><button class="action" onclick="selectProvider(${arg(p.id)})">Contratar</button></div></article>`;
+ const initials=String(p.name||'').trim().split(/\\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'P';
+ const distance=p.distance_label||p.distance||p.area||'Joinville';
+ return `<article class="premium-provider-card"><div class="premium-provider-avatar" aria-label="Foto não cadastrada">${esc(initials)}</div><div class="premium-provider-info"><b>${esc(p.name)} <span class="provider-blue-check">✓</span></b><div class="meta">${esc(cats[0]||'Profissional')}</div><div class="rating">★ ${Number(p.rating)>0?Number(p.rating).toFixed(1):'Novo'} ${Number(p.review_count)>0?'('+Number(p.review_count)+' avaliações)':''}</div><div class="provider-distance">⌖ ${esc(distance)}</div><span class="verified">✓ Verificado</span></div><div class="premium-provider-actions"><button class="link" aria-label="Favoritar" onclick="toggleFavorite(${arg(p.id)})">${favorites.includes(p.id)?'♥':'♡'}</button><button class="action" onclick="selectProvider(${arg(p.id)})">Contratar</button></div></article>`;
 }
 async function home(){
  if(!user)return authView();
@@ -406,24 +434,23 @@ async function home(){
   list=await verifiedProviders(list);
   const results=list.length?list.map(providerCard).join(''):'<div class="premium-empty">Ainda não encontramos profissionais verificados nesta categoria.</div>';
   const registrationCard=profile?.role==='prestador'?card(`<h2>Cadastrar serviço</h2><p class="sub">Oferece serviços nesta categoria?</p><button class="action" onclick="openCategoryServiceRegistration(${arg(selectedCategory)})">+ Cadastrar serviço</button>`):'';
-  return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selectedCategory=null;selected=null;render()">‹</button><strong>Profissionais • ${esc(selectedCategory)}</strong></div><div class="full-screen-content">${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${registrationCard}${results}</div></section>`;
+  return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selectedCategory=null;selected=null;render()">‹</button><strong>Profissionais</strong><span class="category-heading">${esc(selectedCategory)}</span></div><div class="full-screen-content">${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${registrationCard}${results}</div></section>`;
  }
  const first=esc((profile?.full_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'').split(' ')[0]);
- let html=`<div class="premium-greeting">Olá, ${first}! 👋</div><div class="premium-subgreeting">Encontre profissionais de confiança para o que você precisa.</div>
- <section class="premium-hero"><div class="premium-eyebrow">JOINVILLE • SC</div><h1>Chamaê</h1><p>Encontre profissionais de confiança para o que você precisa.</p></section>
- <div class="premium-search-wrap"><label for="providerSearch">Buscar serviços</label><input id="providerSearch" placeholder="Qual serviço você precisa?" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)"></div>`;
+ let html=`<div class="reference-greeting"><div><h1>Olá, ${first}! 👋</h1><p>Encontre profissionais de confiança para o que você precisa.</p></div><button class="reference-notification" onclick="tab='notifications';render()" aria-label="Notificações">♧<i></i></button></div>
+ <div class="reference-search"><span>⌕</span><input id="providerSearch" placeholder="Qual serviço você precisa?" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)"><span class="reference-mic">🎙</span></div>`;
  if(providersLoadError||servicesLoadError)html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
  const visibleCats=cats.filter(c=>!q||normalizeCategory(c).includes(normalizeCategory(q))||providers.some(p=>providerMatchesCategory(p,c)&&providerMatchesSearch(p,q)));
- const catItems=(q?visibleCats:visibleCats.slice(0,7));
- html+=`<div class="premium-category-grid">${catItems.map(c=>`<button class="premium-category" onclick="openCategory(${arg(c)})"><span class="category-icon">${icon(c)}</span><span class="category-name">${esc(c)}</span></button>`).join('')}${!q?'<button class="premium-category" onclick="tab=\'orders\';render()"><span class="category-icon">▦</span><span class="category-name">Ver mais</span></button>':''}</div>`;
- html+=`<div class="premium-shortcuts"><button class="premium-shortcut" onclick="tab='favorites';render()"><span class="shortcut-icon">♡</span><span><b>Favoritos</b><small>Seus profissionais salvos</small></span></button><button class="premium-shortcut" onclick="tab='orders';render()"><span class="shortcut-icon">▣</span><span><b>Meus serviços</b><small>Acompanhe seus agendamentos</small></span></button></div>`;
- html+=`<div class="premium-verified-banner"><div class="shield">✓</div><div><b>Profissionais verificados</b><span>Mais segurança, qualidade e confiança para você.</span></div><div class="banner-art">✦</div></div>`;
+ const catItems=q?visibleCats:visibleCats.slice(0,7);
+ html+=`<div class="premium-category-grid reference-category-grid">${catItems.map(c=>`<button class="premium-category" onclick="openCategory(${arg(c)})"><span class="category-icon">${icon(c)}</span><span class="category-name">${esc(c)}</span></button>`).join('')}${!q?'<button class="premium-category" onclick="tab=\'orders\';render()"><span class="category-icon">▦</span><span class="category-name">Ver mais</span></button>':''}</div>`;
+ html+=`<div class="premium-shortcuts"><button class="premium-shortcut" onclick="tab='favorites';render()"><span class="shortcut-icon">♡</span><span><b>Favoritos</b><small>Seus profissionais salvos</small></span></button><button class="premium-shortcut" onclick="tab='orders';render()"><span class="shortcut-icon">▣</span><span><b>Meus Serviços</b><small>Acompanhe seus agendamentos</small></span></button></div>`;
+ html+=`<div class="premium-verified-banner reference-verified-banner"><div class="shield">✓</div><div><b>Profissionais Verificados</b><span>Mais segurança, qualidade e confiança.</span></div><div class="banner-art">✦</div></div>`;
  if(q){
   const list=await verifiedProviders(providers.filter(p=>p.available===true&&providerMatchesSearch(p,q)));
   html+=`<div class="premium-section-head"><h2>Resultados da busca</h2><span>${list.length} encontrados</span></div>`;
   html+=list.length?list.map(providerCard).join(''):'<div class="premium-empty">Nenhum profissional verificado encontrado. Experimente outro termo.</div>';
  }else{
-  const featured=await verifiedProviders(providers.filter(p=>p.available===true).slice(0,4));
+  const featured=await verifiedProviders(providers.filter(p=>p.available===true).slice(0,3));
   html+=`<div class="premium-section-head"><h2>Profissionais em destaque</h2><span>Verificados</span></div>`;
   html+=featured.length?featured.map(providerCard).join(''):'<div class="premium-empty">Os profissionais verificados aparecerão aqui quando estiverem disponíveis.</div>';
  }
