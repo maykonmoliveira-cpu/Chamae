@@ -259,6 +259,18 @@ input,select,textarea{background:#fff!important;color:#10213A!important;border:1
 .premium-profile-head{min-height:120px!important}
 .premium-profile-avatar{border-radius:50%!important}
 @media(max-width:390px){.reference-greeting h1{font-size:17px!important}.reference-category-grid .premium-category{min-height:68px!important}}
+
+/* Navegação pública: manter somente as cinco opções do layout aprovado. */
+nav.top-navigation button[data-tab="provider"],
+nav.top-navigation button[data-tab="admin"]{
+ display:none!important;visibility:hidden!important;width:0!important;
+ min-width:0!important;flex:0 0 0!important;pointer-events:none!important;
+}
+nav.top-navigation{display:flex!important;}
+nav.top-navigation button[data-tab="home"],
+nav.top-navigation button[data-tab="orders"],
+nav.top-navigation button[data-tab="favorites"],
+nav.top-navigation button[data-tab="profile"]{flex:1 1 0!important;min-width:0!important;}
 </style>
             </head>
             <body>
