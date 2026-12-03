@@ -1,6 +1,10 @@
 <!doctype html>
             <html lang="pt-BR">
             <head>
+            <meta name="chamae-build" content="2026-12-03-nav5-fix">
+            <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+            <meta http-equiv="Pragma" content="no-cache">
+            <meta http-equiv="Expires" content="0">
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
             <meta name="theme-color" content="#071426">
@@ -285,6 +289,10 @@ nav.top-navigation button[data-tab="home"],
 nav.top-navigation button[data-tab="orders"],
 nav.top-navigation button[data-tab="favorites"],
 nav.top-navigation button[data-tab="profile"]{flex:1 1 0!important;}
+
+            /* Defesa extra: apenas os cinco destinos públicos podem aparecer. */
+            nav.top-navigation > button:not([data-tab="home"]):not([data-tab="orders"]):not([data-tab="favorites"]):not([data-tab="profile"]):not([data-tab="provider"]):not([data-tab="admin"]){display:none!important}
+            nav.top-navigation > button[data-tab="provider"], nav.top-navigation > button[data-tab="admin"]{display:none!important}
 </style>
             </head>
             <body>
