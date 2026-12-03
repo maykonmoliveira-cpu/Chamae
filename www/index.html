@@ -297,7 +297,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
               const booking=bookings.find(b=>b.id===id);
               if(!booking||booking.status!=='accepted'||!providers.some(p=>p.id===booking.provider_id&&p.user_id===user.id))return alert('Somente o profissional da contratação aceita pode iniciar o serviço.');
               const input=$('start-pin-'+id),pin=String(input?.value||'').trim();
-              if(!/^\\d{6}$/.test(pin))return alert('Digite o PIN de 6 dígitos fornecido pelo contratante.');
+              if(!/^\d{6}$/.test(pin))return alert('Digite o PIN de 6 dígitos fornecido pelo contratante.');
               if(!confirm('Confirmar o PIN e iniciar este serviço?'))return;
               const{data,error}=await db.rpc('chamae_validate_booking_start_pin',{p_booking_id:id,p_pin:pin});
               if(error)throw error;
