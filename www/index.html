@@ -994,7 +994,7 @@ async function subscribeNotifications(){
               document.body.style.removeProperty('overflow');document.body.style.removeProperty('height');
               app.innerHTML=result;
              }
-             document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+             document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab&&b.dataset.focusSearch!=='true'));
              const adminButton=$('adminTab');if(adminButton)adminButton.style.display=isAdmin?'':'none';
              const providerButton=document.querySelector('nav button[data-tab="provider"]');if(providerButton)providerButton.style.display=profile?.role==='prestador'?'':'none';
              updateNotificationBadge();
