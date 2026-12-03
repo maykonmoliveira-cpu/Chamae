@@ -269,6 +269,22 @@ input,select,textarea{background:#fff!important;color:#10213A!important;border:1
               nav.top-navigation button .nav-icon{font-size:22px;line-height:24px}
             }
             @media(min-width:601px){main{padding-bottom:112px!important}}
+
+/* Correção definitiva: abas internas não podem aparecer na navegação pública. */
+nav.top-navigation button[data-tab="provider"],
+nav.top-navigation button[data-tab="admin"]{
+  display:none!important;
+  visibility:hidden!important;
+  width:0!important;
+  min-width:0!important;
+  flex:0 0 0!important;
+  pointer-events:none!important;
+}
+nav.top-navigation{display:flex!important;}
+nav.top-navigation button[data-tab="home"],
+nav.top-navigation button[data-tab="orders"],
+nav.top-navigation button[data-tab="favorites"],
+nav.top-navigation button[data-tab="profile"]{flex:1 1 0!important;}
 </style>
             </head>
             <body>
