@@ -816,7 +816,7 @@ async function subscribeNotifications(){
               const addressPath=await upload(selectedFiles.address,'address')||existing?.address_proof_path;
               const photoPath=await upload(selectedFiles.photo,'photo')||existing?.photo_path;
               let profilePhotoPath=id?provider?.profile_photo_path||null:null;
-              if(selectedFiles.profilePhoto){const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'})[selectedFiles.profilePhoto.type];profilePhotoPath=`${user.id}/${pid}/profile-${crypto.randomUUID()}.${ext}`;const pub=await db.storage.from('profile-photos').upload(profilePhotoPath,selectedFiles.profilePhoto,{upsert:false,contentType:selectedFiles.profilePhoto.type});if(pub.error)throw pub.error;publicUploadedPaths.push(profilePhotoPath)}
+              if(selectedFiles.profilePhoto&&showProfilePhoto){const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'})[selectedFiles.profilePhoto.type];profilePhotoPath=`${user.id}/${pid}/profile-${crypto.randomUUID()}.${ext}`;const pub=await db.storage.from('profile-photos').upload(profilePhotoPath,selectedFiles.profilePhoto,{upsert:false,contentType:selectedFiles.profilePhoto.type});if(pub.error)throw pub.error;publicUploadedPaths.push(profilePhotoPath)}
               if(!showProfilePhoto)profilePhotoPath=null;
               if(!identityPath||!addressPath)throw new Error('Documentos obrigatórios ausentes.');
 
