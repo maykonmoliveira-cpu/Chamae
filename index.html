@@ -293,7 +293,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              if(date<dateToday())return alert('A data não pode estar no passado.');
              if(!time||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return alert('Informe um horário válido.');
              if(date===dateToday()){const now=new Date(),currentTime=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;if(time<=currentTime)return alert('Escolha um horário futuro para hoje.');}
-             const payload={client_id:user.id,provider_id:p.id,provider_name:p.name,service_category:s.category||p.category,service_id:s.id,duration,service_date:date,service_time:time,notes,base_amount:price,tip_amount:0,total_amount:price,status:'pending'};
+             const payload={client_id:user.id,provider_id:p.id,provider_name:p.name,service_category:s.category||p.category,service_id:s.id,duration,service_date:date,service_time:time,notes,base_amount:price,total_amount:price,status:'pending'};
              const{error}=await db.from('bookings').insert(payload);
              if(error){console.error('Erro ao criar contratação:',error);return alert('Não foi possível solicitar: '+error.message)}
              selected=selectedServiceId=selectedCategory=null;tab='orders';await loadBookings();await loadNotifications();await render();alert('Solicitação enviada! A confirmação e as notificações dependem da configuração do sistema.');
