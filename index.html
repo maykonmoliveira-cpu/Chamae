@@ -22,11 +22,12 @@
             button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}input,select,textarea{touch-action:manipulation}.action{width:100%;border:0;border-radius:12px;padding:13px;background:var(--blue);color:white;font-weight:850;margin-top:9px}
             .secondary{background:#EAF1FA;color:var(--blue)}.orange{background:var(--orange);color:white}.danger{background:#FEECEB;color:var(--red)}
             .link{border:0;background:none;color:var(--orange);font-weight:800;padding:8px 2px}
-            nav.top-navigation{position:sticky;top:0;left:auto;right:auto;bottom:auto;width:100%;background:#fff;border-top:0;border-bottom:1px solid var(--line);display:flex;justify-content:flex-start;align-items:stretch;gap:5px;padding:7px 8px;z-index:10;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;box-shadow:0 2px 7px #0000000a}
-            nav.top-navigation::-webkit-scrollbar{display:none}
-            nav.top-navigation button{border:0;background:none;color:var(--muted);font-size:10px;font-weight:850;padding:7px 10px;white-space:nowrap;flex:0 0 auto;min-height:48px;min-width:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:11px}
-            nav.top-navigation button .nav-icon{font-size:19px;line-height:21px}
-            nav.top-navigation button.active{color:var(--blue);background:#EDF4FF}
+            nav.top-navigation{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;background:rgba(255,255,255,.98);border-top:1px solid #DCE6F2;border-bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;padding:7px 8px max(8px,env(safe-area-inset-bottom));z-index:1000;overflow:visible;box-shadow:0 -5px 18px #173A6010}
+            nav.top-navigation button{border:0;background:transparent;color:#74849B;font-size:10px;font-weight:800;padding:5px 1px;white-space:normal;min-width:0;min-height:54px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px}
+            nav.top-navigation button .nav-icon{font-size:21px;line-height:23px;color:inherit}
+            nav.top-navigation button.active{color:#0755C9;background:#EDF4FF;outline:1px solid #BFD7F4}
+            nav.top-navigation button[data-tab="provider"],nav.top-navigation button[data-tab="admin"]{display:none!important}
+            main{padding-top:14px;padding-bottom:112px!important}
             nav.top-navigation .chamae-notification-badge{position:absolute;top:2px;margin-left:28px}
             main{padding-top:14px;padding-bottom:32px}
             button:disabled{opacity:.48;cursor:not-allowed}
@@ -263,13 +264,13 @@ input,select,textarea{background:#fff!important;color:#10213A!important;border:1
             <body>
             <header><div class="logo">chama<span>ê</span></div><div class="city">JOINVILLE • SC</div></header>
             <nav aria-label="Navegação principal" class="top-navigation">
-            <button data-tab="home" class="active"><span class="nav-icon" aria-hidden="true">🏠</span><span>Início</span></button>
+            <button data-tab="home" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Início</span></button>
+            <button data-tab="home" data-focus-search="true"><span class="nav-icon" aria-hidden="true">⌕</span><span>Buscar</span></button>
             <button data-tab="orders"><span class="nav-icon" aria-hidden="true">▣</span><span>Serviços</span></button>
             <button data-tab="favorites"><span class="nav-icon" aria-hidden="true">♡</span><span>Favoritos</span></button>
-            <button data-tab="chat"><span class="nav-icon" aria-hidden="true">☏</span><span>Chat</span></button>
-            <button data-tab="provider"><span class="nav-icon" aria-hidden="true">🧰</span><span>Profissional</span></button>
-            <button data-tab="admin" id="adminTab" style="display:none"><span class="nav-icon" aria-hidden="true">⚙️</span><span>Administração</span></button>
             <button data-tab="profile"><span class="nav-icon" aria-hidden="true">♙</span><span>Perfil</span></button>
+            <button data-tab="provider" id="providerTab" style="display:none"></button>
+            <button data-tab="admin" id="adminTab" style="display:none"></button>
             </nav>
             <main id="app"><p>Carregando Chamaê...</p></main>
             <div id="screenLayer" aria-live="polite"></div>
@@ -956,7 +957,7 @@ async function subscribeNotifications(){
              const providerButton=document.querySelector('nav button[data-tab="provider"]');if(providerButton)providerButton.style.display=profile?.role==='prestador'?'':'none';
              updateNotificationBadge();
             }
-            document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const nextTab=b.dataset.tab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab==='provider'&&profile?.role!=='prestador'){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else await render()}));
+            document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const nextTab=b.dataset.tab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab==='provider'&&profile?.role!=='prestador'){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else{await render();if(b.dataset.focusSearch==='true'){const search=$('providerSearch');if(search){search.focus({preventScroll:true});search.scrollIntoView({behavior:'smooth',block:'center'})}}}}));
             db.auth.onAuthStateChange((event,nextSession)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;render()}authQueue=authQueue.then(()=>applyAuthSession(nextSession)).catch(e=>{console.error('Erro ao atualizar autenticação:',e);$('app').innerHTML=notice('Erro ao atualizar sua sessão: '+e.message,'error')})});
             async function init(){const{data,error}=await db.auth.getSession();if(error)throw error;authQueue=authQueue.then(()=>applyAuthSession(data.session));await authQueue}
             init().catch(e=>{$('app').innerHTML=notice('Erro ao iniciar o Chamaê: '+e.message,'error')});
