@@ -3,7 +3,7 @@
             <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-            <meta name="theme-color" content="#124B91">
+            <meta name="theme-color" content="#071426">
             <meta name="apple-mobile-web-app-capable" content="yes">
             <meta name="apple-mobile-web-app-title" content="Chamaê">
             <title>Chamaê — MVP conectado</title>
@@ -58,6 +58,63 @@
 .chamae-notification-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:5px;border-radius:99px;background:#e65b35;color:#fff;font-size:11px;font-weight:800;line-height:18px}
 .notification-row{cursor:pointer}
 .notification-row:focus{outline:2px solid var(--primary,#2463a6);outline-offset:2px}
+
+/* CHAMAE PREMIUM B — identidade azul-marinho e ciano */
+:root{
+ --blue:#155EEF;--orange:#19D5F2;--bg:#071426;--muted:#A8B8D0;
+ --line:#203652;--green:#27C58B;--red:#FF6B72;
+ --surface:#10233D;--surface-2:#142B49;--text:#F3F7FF;
+ color-scheme:dark;
+}
+html,body{background:var(--bg);color:var(--text)}
+body{background:radial-gradient(ellipse at 50% -20%,#163D70 0%,#071426 58%);color:var(--text)}
+header{background:rgba(7,20,38,.96);color:var(--text);border-bottom:1px solid #1B3658;box-shadow:0 8px 24px #02091466;backdrop-filter:blur(16px)}
+.logo{color:#F5FAFF}.logo span{color:#19D5F2}
+.city,.sub{color:#A8B8D0}
+h1,h2,.name,strong{color:#F3F7FF}
+.card{background:linear-gradient(145deg,#142B49,#0E2038);border:1px solid #254365;color:#F3F7FF;box-shadow:0 10px 24px #02091455}
+input,select,textarea{background:#0B1B30;color:#F3F7FF;border:1px solid #2A4668}
+input::placeholder,textarea::placeholder{color:#8298B6}
+.action{background:linear-gradient(100deg,#155EEF,#087CEB);color:#fff;box-shadow:0 6px 16px #155eef44}
+.secondary{background:#173653;color:#55E5F7;border:1px solid #27617F}
+.orange{background:#19D5F2;color:#062033}
+.link{color:#39DDF3}
+nav.top-navigation{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:rgba(7,20,38,.97);border-top:1px solid #254365;border-bottom:0;box-shadow:0 -8px 28px #02091488;backdrop-filter:blur(18px);justify-content:space-around;gap:2px;overflow-x:auto}
+nav.top-navigation button{color:#91A7C3;min-width:0;flex:1 1 0;padding:7px 3px;font-size:9px}
+nav.top-navigation button .nav-icon{font-size:19px}
+nav.top-navigation button.active{color:#35E1F5;background:#123C59;box-shadow:inset 0 0 0 1px #1B6C8B}
+main{padding-top:18px;padding-bottom:calc(100px + env(safe-area-inset-bottom));}
+.small{display:none}
+.tag{background:#143B59;color:#54E5F7}
+.verified{background:#123D36;color:#65E7B5}
+.chat{background:#183451;color:#F3F7FF}
+.chat.mine{background:#0D5260;color:#E8FCFF}
+.notice{background:#493719;color:#FFE0A0}
+.error{background:#481F2A;color:#FFC5CB}
+.option{background:#10233D;border-color:#2A4668;color:#F3F7FF}
+.option.selected{border:2px solid #19D5F2;background:#123B56}
+.service-row{border-color:#29425F}
+.category-item{background:#10233D;border-color:#294765;color:#F3F7FF}
+.category-item.selected{border:2px solid #19D5F2;background:#123B56}
+.category-arrow{color:#38DFF2}
+.service-icon{background:#143B59;color:#4DE4F5}
+.avatar{background:#173B5D;color:#54E5F7}
+.rating{color:#FFD36A}
+.price{color:#51E2F4}
+#screenLayer{background:var(--bg)}
+#screenLayer .full-screen-view{background:var(--bg)}
+#screenLayer .full-screen-view{background:var(--bg)!important}
+.full-screen-header{background:#0B1B30;color:#F3F7FF;border-bottom:1px solid #254365;box-shadow:0 4px 16px #02091466}
+.full-screen-header button{background:#143B59;color:#51E2F4}
+.full-screen-content{color:#F3F7FF}
+.notification-row:focus{outline:2px solid #19D5F2}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #19D5F2;outline-offset:2px}
+@media(min-width:900px){
+ nav.top-navigation{justify-content:center;gap:14px}
+ nav.top-navigation button{flex:0 0 100px;font-size:11px}
+ main{padding-bottom:120px}
+}
+
 </style>
             </head>
             <body>
