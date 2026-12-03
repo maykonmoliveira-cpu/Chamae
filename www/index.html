@@ -820,15 +820,14 @@ async function subscribeNotifications(){
               if(!showProfilePhoto)profilePhotoPath=null;
               if(!identityPath||!addressPath)throw new Error('Documentos obrigatórios ausentes.');
 
-              if(id){
-               const updated=await db.from('providers').update({
-                user_id:user.id,name:val('provName'),category:primaryCategory,categories,area:val('provArea'),
-                service_price:servicePrice,half_day_price:halfPrice,full_day_price:fullPrice,about:val('provAbout'),profile_photo_path:profilePhotoPath,show_profile_photo:showProfilePhoto,
-                available:needsVerification?false:(provider.available??false)
-               }).eq('id',id).eq('user_id',user.id).select('id').single();
-               if(updated.error)throw updated.error;
-               if(needsVerification)forceUnavailable=true;
-              }
+              const updated=await db.from('providers').update({
+               user_id:user.id,name:val('provName'),category:primaryCategory,categories,area:val('provArea'),
+               service_price:servicePrice,half_day_price:halfPrice,full_day_price:fullPrice,about:val('provAbout'),
+               profile_photo_path:profilePhotoPath,show_profile_photo:showProfilePhoto,
+               available:needsVerification?false:(provider?.available??false)
+              }).eq('id',pid).eq('user_id',user.id).select('id').single();
+              if(updated.error)throw updated.error;
+              if(needsVerification)forceUnavailable=true;
 
               const docPayload={
                provider_id:pid,user_id:user.id,...newPersonal,
@@ -839,6 +838,8 @@ async function subscribeNotifications(){
               if(saved.error)throw saved.error;
               keepUploaded=true;
 
+              const oldPublicPhoto=provider?.profile_photo_path||null;
+              if(oldPublicPhoto&&oldPublicPhoto!==profilePhotoPath){const removedPublic=await db.storage.from('profile-photos').remove([oldPublicPhoto]);if(removedPublic.error)console.warn('Foto pública antiga não removida:',removedPublic.error)}
               const oldPaths=existing?[existing.identity_path,existing.address_proof_path,existing.photo_path].filter(Boolean):[];
               const ownPrefix=`${user.id}/${pid}/`;const replaced=oldPaths.filter(path=>typeof path==='string'&&path.startsWith(ownPrefix)&&![identityPath,addressPath,photoPath].includes(path));
               if(replaced.length){
