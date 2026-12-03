@@ -115,6 +115,39 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  main{padding-bottom:120px}
 }
 
+/* CHAMAE PREMIUM B — redesign estrutural da experiência */
+:root{--bg:#071426;--text:#F3F7FF;--muted:#9DB0CA;--line:#233B5A;--surface:#10233D;--surface2:#142B49;--blue:#155EEF;--orange:#19D5F2}
+body{background:#071426!important;color:var(--text)!important}
+header{height:66px;padding:10px 20px!important;background:#08172B!important;border-bottom:1px solid #203957!important;box-shadow:0 8px 26px #02091466!important}
+.logo{font-size:25px!important;letter-spacing:-1.2px}.city{font-size:10px!important;letter-spacing:1.3px}
+main#app{max-width:900px!important;padding:22px 18px 118px!important}
+.premium-hero{position:relative;overflow:hidden;padding:24px 21px;border:1px solid #24517B;border-radius:24px;background:linear-gradient(125deg,#123E77 0%,#102A4C 55%,#10233D 100%);box-shadow:0 18px 42px #02091466;margin:4px 0 22px}
+.premium-hero:after{content:"";position:absolute;width:190px;height:190px;right:-55px;top:-75px;border-radius:50%;border:1px solid #4DE4F555;box-shadow:0 0 0 24px #4DE4F510,0 0 0 48px #4DE4F508}
+.premium-eyebrow{font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;color:#64E9F8;margin:0 0 10px}
+.premium-hero h1{font-size:27px;line-height:1.12;max-width:280px;margin:0 0 9px;color:#fff;font-weight:900;letter-spacing:-.7px}
+.premium-hero p{font-size:13px;line-height:1.5;max-width:285px;color:#C5D8EF;margin:0}
+.premium-search-wrap{position:relative;margin:-2px 0 23px}.premium-search-wrap label{display:block;font-size:12px;font-weight:800;color:#D6E5F8;margin:0 0 8px}
+.premium-search-wrap input{height:54px!important;margin:0!important;padding:0 16px 0 45px!important;border-radius:15px!important;background:#10233D!important;border:1px solid #315477!important;color:#fff!important;box-shadow:0 8px 22px #02091455}
+.premium-search-wrap:before{content:"⌕";position:absolute;left:16px;bottom:7px;font-size:29px;color:#54E4F4;z-index:1}
+.premium-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 1px 12px}.premium-section-head h2{font-size:17px;margin:0;color:#F3F7FF}.premium-section-head span{font-size:11px;color:#91A9C6}
+.premium-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 24px}
+.premium-category{min-height:86px;display:flex;align-items:center;gap:11px;padding:13px 12px;border-radius:16px;background:linear-gradient(145deg,#142B49,#0E2038);border:1px solid #284665;color:#F5F8FF;text-align:left;box-shadow:0 7px 18px #02091433}
+.premium-category .category-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:#123D5B;color:#54E5F7;font-size:22px}
+.premium-category .category-name{font-size:12px;font-weight:850;line-height:1.25}.premium-category .category-arrow{margin-left:auto;color:#4DE2F2;font-size:20px}
+.premium-category:active{transform:scale(.98);border-color:#19D5F2}
+.premium-empty{padding:17px;border-radius:16px;background:#10233D;border:1px dashed #315477;color:#AFC2DA;font-size:13px;line-height:1.5}
+nav.top-navigation{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;height:auto!important;min-height:68px!important;padding:8px 6px calc(8px + env(safe-area-inset-bottom))!important;display:flex!important;justify-content:space-around!important;align-items:center!important;gap:2px!important;background:rgba(6,17,32,.97)!important;border-top:1px solid #294665!important;border-bottom:0!important;box-shadow:0 -9px 28px #02091499!important;backdrop-filter:blur(18px);z-index:100!important}
+nav.top-navigation button{position:relative!important;min-width:0!important;min-height:48px!important;flex:1 1 0!important;padding:5px 2px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:0!important;border-radius:13px!important;background:transparent!important;color:#8EA5C1!important;font-size:9px!important;font-weight:800!important;white-space:normal!important}
+nav.top-navigation button .nav-icon{font-size:19px!important;line-height:21px!important}
+nav.top-navigation button.active{background:#123A58!important;color:#50E2F4!important;box-shadow:inset 0 0 0 1px #1A6687!important}
+nav.top-navigation button.active:before{content:"";position:absolute;top:-8px;width:18px;height:3px;border-radius:4px;background:#27DDF2}
+.card{background:linear-gradient(145deg,#142B49,#0E2038)!important;border:1px solid #284665!important;border-radius:18px!important;color:#F3F7FF!important;box-shadow:0 10px 24px #02091444!important}
+.category-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.category-item{min-height:82px!important;padding:12px!important;border-radius:15px!important;background:#122943!important;color:#F4F8FF!important;border:1px solid #294968!important}
+input,select,textarea{background:#0B1B30!important;color:#F3F7FF!important;border:1px solid #2A4668!important}
+.action{border-radius:13px!important}.full-screen-header{background:#0B1B30!important;color:#F3F7FF!important}
+@media(min-width:650px){.premium-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}main#app{padding-left:26px!important;padding-right:26px!important}.premium-hero{padding:32px}.premium-hero h1{font-size:32px}}
+@media(max-width:380px){nav.top-navigation button{font-size:8px!important}.premium-hero h1{font-size:24px}}
 </style>
             </head>
             <body>
@@ -273,39 +306,20 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
             }
             function providerCard(p){let count=services.filter(s=>s.provider_id===p.id&&s.available===true).length;return card(`<div class="row"><div class="avatar">${icon(p.category)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${esc(p.category)} · ${esc(p.area||'Joinville')}</div><div class="rating">${Number(p.rating)>0?'★ '+Number(p.rating).toFixed(1):'Sem avaliações'}</div>${p._verified?'<span class="verified">✓ Perfil Verificado</span>':''}</div></div><div class="between"><span class="price">${count} serviço(s)</span><button class="link" onclick="toggleFavorite(${arg(p.id)})">${favorites.includes(p.id)?'♥ Salvo':'♡ Favoritar'}</button><button class="link" onclick="selectProvider(${arg(p.id)})">Ver serviços ›</button></div>`)}
             async function home(){
-             if(!user)return authView();
-             const q=(window.searchQuery||'').trim();
-             const cats=[...new Set([...BASE_CATEGORIES,...providers.map(p=>p.category).filter(Boolean),...services.filter(s=>s.available===true).map(s=>s.category).filter(Boolean)])];
-             if(selected){
-              const p=providers.find(x=>x.id===selected);
-              if(p&&p.available===true){
-               const detail=await providerDetail(p);
-               return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selected=null;selectedServiceId=null;render()">← Voltar</button><strong>Perfil do profissional</strong></div><div class="full-screen-content">${detail}</div></section>`;
-              }
-              selected=null;selectedServiceId=null;
-             }
-             if(selectedCategory){
-              let list=providers.filter(p=>p.available===true&&providerMatchesCategory(p,selectedCategory)&&providerMatchesSearch(p,q));
-              list=await verifiedProviders(list);
-              const results=list.length?list.map(providerCard).join(''):card('<p class="sub">Não encontramos profissionais verificados nesta categoria. Confira se há profissionais cadastrados, disponíveis e com verificação aprovada no Chamaê.</p>');
-              return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selectedCategory=null;selected=null;render()">← Voltar</button><strong>${icon(selectedCategory)} ${esc(selectedCategory)}</strong></div><div class="full-screen-content">${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${results}</div></section>`;
-             }
-             let html=`<h1>Encontre profissionais</h1><p class="sub">Escolha uma categoria e encontre profissionais em Joinville e região.</p><input id="providerSearch" placeholder="Buscar serviço, profissional ou bairro" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)">`;
-             if(providersLoadError||servicesLoadError){
-              html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
-             }
-             html+=`<div class="category-list">${cats.filter(c=>!q||normalizeCategory(c).includes(normalizeCategory(q))||providers.some(p=>providerMatchesCategory(p,c)&&providerMatchesSearch(p,q))).map(c=>`<button class="category-item" onclick="openCategory(${arg(c)})"><span class="category-icon">${icon(c)}</span>${esc(c)}<span class="category-arrow">›</span></button>`).join('')}</div>`;
-             const matches=providers.filter(p=>p.available===true&&providerMatchesSearch(p,q));
-             if(q){
-              const verified=await verifiedProviders(matches);
-              html+='<h2>Resultados da busca</h2>';
-              html+=verified.length?verified.map(providerCard).join(''):card('<p class="sub">Nenhum profissional verificado encontrado para essa busca.</p>');
-             }else{
-              html+=card('<p class="sub">Selecione uma categoria para visualizar os profissionais correspondentes.</p>');
-             }
-             return html;
-            }
-            function searchAndRender(input){window.searchQuery=input.value;const start=input.selectionStart,end=input.selectionEnd;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(async()=>{await render();const next=$('providerSearch');if(next){next.focus({preventScroll:true});try{next.setSelectionRange(start,end)}catch(_){}}},180)}
+ if(!user)return authView();
+ const q=(window.searchQuery||'').trim();
+ const cats=[...new Set([...BASE_CATEGORIES,...providers.flatMap(p=>[...(Array.isArray(p.categories)?p.categories:[]),p.category]).filter(Boolean),...services.filter(s=>s.available===true).map(s=>s.category).filter(Boolean)])];
+ if(selected){const p=providers.find(x=>x.id===selected);if(p&&p.available===true){const detail=await providerDetail(p);return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selected=null;selectedServiceId=null;render()">← Voltar</button><strong>Perfil do profissional</strong></div><div class="full-screen-content">${detail}</div></section>`;}selected=null;selectedServiceId=null;}
+ if(selectedCategory){let list=providers.filter(p=>p.available===true&&providerMatchesCategory(p,selectedCategory)&&providerMatchesSearch(p,q));list=await verifiedProviders(list);const results=list.length?list.map(providerCard).join(''):card('<div class="premium-empty">Ainda não encontramos profissionais verificados nesta categoria. Tente outra categoria ou volte mais tarde.</div>');const registrationCard=profile?.role==='prestador'?card(`<h2>Oferece este serviço?</h2><p class="sub">Cadastre seu serviço em ${esc(selectedCategory)}.</p><button class="action orange" onclick="openCategoryServiceRegistration(${arg(selectedCategory)})">+ Cadastrar serviço</button>`):'';return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selectedCategory=null;selected=null;render()">← Voltar</button><strong>${icon(selectedCategory)} ${esc(selectedCategory)}</strong></div><div class="full-screen-content">${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${registrationCard}${results}</div></section>`;}
+ let html=`<section class="premium-hero"><div class="premium-eyebrow">CHAMAÊ • JOINVILLE</div><h1>O serviço que você precisa. A um toque de distância.</h1><p>Encontre profissionais verificados e resolva seu dia com praticidade.</p></section><div class="premium-search-wrap"><label for="providerSearch">O que você está procurando?</label><input id="providerSearch" placeholder="Ex.: diarista, eletricista, manicure..." value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)"></div>`;
+ if(providersLoadError||servicesLoadError)html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
+ const filteredCats=cats.filter(c=>!q||normalizeCategory(c).includes(normalizeCategory(q))||providers.some(p=>providerMatchesCategory(p,c)&&providerMatchesSearch(p,q)));
+ html+=`<div class="premium-section-head"><h2>Explore categorias</h2><span>${filteredCats.length} opções</span></div><div class="premium-category-grid">${filteredCats.map(c=>`<button class="premium-category" onclick="openCategory(${arg(c)})"><span class="category-icon">${icon(c)}</span><span class="category-name">${esc(c)}</span><span class="category-arrow">›</span></button>`).join('')}</div>`;
+ if(q){const verified=await verifiedProviders(providers.filter(p=>p.available===true&&providerMatchesSearch(p,q)));html+=`<div class="premium-section-head"><h2>Resultados da busca</h2><span>${verified.length} encontrados</span></div>`;html+=verified.length?verified.map(providerCard).join(''):card('<div class="premium-empty">Nenhum profissional verificado encontrado. Experimente outro termo de busca.</div>');}
+ else{const featured=await verifiedProviders(providers.filter(p=>p.available===true).slice(0,4));html+=`<div class="premium-section-head"><h2>Profissionais em destaque</h2><span>Verificados</span></div>`;html+=featured.length?featured.map(providerCard).join(''):card('<div class="premium-empty">Os profissionais verificados aparecerão aqui assim que estiverem disponíveis. Explore as categorias acima para começar.</div>');}
+ return html;
+}
+function searchAndRender(input){window.searchQuery=input.value;const start=input.selectionStart,end=input.selectionEnd;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(async()=>{await render();const next=$('providerSearch');if(next){next.focus({preventScroll:true});try{next.setSelectionRange(start,end)}catch(_){}}},180)}
             function openCategory(c){
              selectedCategory=c;selected=null;selectedServiceId=null;tab='home';
              const layer=$('screenLayer');
