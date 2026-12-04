@@ -1152,6 +1152,15 @@ nav.top-navigation>button{flex:1 1 0!important;width:0!important;min-width:0!imp
 nav.top-navigation>button[data-tab="provider"],nav.top-navigation>button[data-tab="admin"]{display:none}
 nav.top-navigation>button[data-tab="home"],nav.top-navigation>button[data-tab="orders"],nav.top-navigation>button[data-tab="favorites"],nav.top-navigation>button[data-tab="chat"]{display:flex!important}
 nav.top-navigation>button>span:last-child{display:block!important;white-space:normal!important;text-align:center!important;font-size:inherit!important}
+
+/* Navegação Chamaê — seis destinos, com áreas restritas por perfil. */
+nav.top-navigation{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:76px!important;margin:0!important;transform:none!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;justify-content:stretch!important;align-items:center!important;gap:0!important;overflow:visible!important;padding:7px 5px max(8px,env(safe-area-inset-bottom))!important;background:#061d49!important;border-top:3px solid #ffd21f!important;box-shadow:0 -3px 14px #061d4930!important;z-index:1000!important}
+nav.top-navigation>button{display:flex!important;grid-column:auto!important;position:relative!important;flex:initial!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:58px!important;box-sizing:border-box!important;margin:0!important;padding:4px 1px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;font-size:9px!important;font-weight:800!important;white-space:normal!important}
+nav.top-navigation>button[hidden]{display:none!important}
+nav.top-navigation>button.active{background:transparent!important;color:#ffd21f!important;outline:0!important}
+nav.top-navigation>button .nav-icon{display:block!important;font-size:22px!important;line-height:1!important;color:inherit!important}
+nav.top-navigation>button>span:last-child{display:block!important;text-align:center!important;white-space:normal!important;font-size:inherit!important;line-height:1.15!important}
+@media(min-width:600px){nav.top-navigation{max-width:480px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}}
 </style>
             </head>
             <body>
@@ -1161,8 +1170,8 @@ nav.top-navigation>button>span:last-child{display:block!important;white-space:no
             <button data-tab="orders"><span class="nav-icon" aria-hidden="true">▣</span><span>Serviços</span></button>
             <button data-tab="favorites"><span class="nav-icon" aria-hidden="true">♡</span><span>Favoritos</span></button>
             <button data-tab="chat"><span class="nav-icon" aria-hidden="true">▢</span><span>Chat</span></button>
-            <button data-tab="provider" id="providerTab" style="display:none"><span class="nav-icon" aria-hidden="true">♙</span><span>Profissional</span></button>
-            <button data-tab="admin" id="adminTab" style="display:none"><span class="nav-icon" aria-hidden="true">⚙</span><span>Administração</span></button>
+            <button data-tab="provider" id="providerTab" hidden><span class="nav-icon" aria-hidden="true">▣</span><span>Profissional</span></button>
+            <button data-tab="admin" id="adminTab" hidden><span class="nav-icon" aria-hidden="true">⚙</span><span>Administração</span></button>
             </nav>
             <main id="app"><p>Carregando Chamaê...</p></main>
             <div id="screenLayer" aria-live="polite"></div>
@@ -1899,8 +1908,8 @@ async function subscribeNotifications(){
               app.innerHTML=result;
              }
              document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab&&b.dataset.focusSearch!=='true'));
-             const adminButton=$('adminTab');if(adminButton)adminButton.style.display=isAdmin?'':'none';
-             const providerButton=document.querySelector('nav button[data-tab="provider"]');if(providerButton)providerButton.style.display=profile?.role==='prestador'?'':'none';
+             const adminButton=$('adminTab');if(adminButton)adminButton.hidden=!isAdmin;
+             const providerButton=$('providerTab');if(providerButton)providerButton.hidden=profile?.role!=='prestador';
              updateNotificationBadge();
             }
             document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const requestedTab=b.dataset.tab;const nextTab=requestedTab==='search'?'home':requestedTab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab==='provider'&&profile?.role!=='prestador'){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else{await render();if(b.dataset.focusSearch==='true'){const search=$('providerSearch');if(search){search.focus({preventScroll:true});search.scrollIntoView({behavior:'smooth',block:'center'})}}}}));
