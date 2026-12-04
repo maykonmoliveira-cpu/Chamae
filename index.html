@@ -1,7 +1,7 @@
 <!doctype html>
             <html lang="pt-BR">
             <head>
-            <meta name="chamae-build" content="2026-12-03-nav5-fix">
+            <meta name="chamae-build" content="2026-12-04-reference-v5">
             <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
             <meta http-equiv="Pragma" content="no-cache">
             <meta http-equiv="Expires" content="0">
@@ -506,6 +506,18 @@ main#app .premium-empty-featured button{font-size:9px!important;padding:7px 11px
 #app .reference-verified-banner .banner-copy span{font-size:11px!important}
 
  
+/* Ajuste fiel à prancha aprovada: marca integrada ao hero da tela inicial */
+body:has(#app .reference-hero)>header{display:none!important}
+main#app:has(.reference-hero){padding-top:0!important}
+main#app .reference-hero{margin:0 -15px 14px!important;padding:14px 15px 16px!important;border-radius:0 0 22px 22px!important;min-height:220px!important}
+.reference-brandbar{display:flex;align-items:center;justify-content:space-between;min-height:42px;margin:0 0 22px;padding:0 1px}
+.reference-brand-logo{font-size:25px;line-height:1;font-weight:950;letter-spacing:-1.3px;color:#fff}
+.reference-brand-logo span{color:#20D5E7}
+.reference-brand-city{font-size:10px;letter-spacing:2px;font-weight:900;color:#E7F5FF}
+main#app .reference-hero .reference-greeting{min-height:64px!important;margin:0 0 15px!important}
+main#app .reference-hero .reference-search{height:48px!important}
+@media(min-width:700px){body:has(#app .reference-hero)>header{display:flex!important}.reference-brandbar{display:none}}
+
 /* Chamaê — implementação consolidada da referência aprovada */
 header{background:linear-gradient(115deg,#063578 0%,#075BC4 68%,#08BBD0 100%)!important;border:0!important;color:#fff!important;box-shadow:0 5px 18px #06357822!important}
 header .logo,header .logo span{color:#fff!important}
@@ -881,7 +893,7 @@ async function home(){
   return `<section class="full-screen-view reference-professionals-screen"><div class="full-screen-header"><button aria-label="Voltar" onclick="selectedCategory=null;selected=null;render()">‹</button><strong>Profissionais</strong><button class="header-action" aria-label="Compartilhar" onclick="navigator.share?.({title:'Profissionais no Chamaê',url:location.href})">↗</button></div><div class="full-screen-content"><div class="reference-list-location"><span>⌖ Joinville - SC</span><button onclick="tab='profile';render()">Alterar</button></div><div class="reference-list-tools" aria-label="Critérios da lista"><span>☷ Filtrar</span><span>⇅ Ordenar</span><span>☆ Avaliação</span></div><div class="reference-list-category">${esc(selectedCategory)}</div>${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${registrationCard}${results}</div></section>`;
  }
  const first=esc((profile?.full_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'').split(' ')[0]);
- let html=`<section class="reference-hero"><div class="reference-greeting"><div><h1>Olá, ${first}! 👋</h1><p>Encontre profissionais de confiança para o que você precisa.</p></div><button class="reference-notification" onclick="tab='notifications';render()" aria-label="Notificações">♧<i></i></button></div>
+ let html=`<section class="reference-hero"><div class="reference-brandbar"><div class="reference-brand-logo">chama<span>ê</span></div><div class="reference-brand-city">JOINVILLE · SC</div></div><div class="reference-greeting"><div><h1>Olá, ${first}! 👋</h1><p>Encontre profissionais de confiança para o que você precisa.</p></div><button class="reference-notification" onclick="tab='notifications';render()" aria-label="Notificações">♧<i></i></button></div>
  <div class="reference-search"><span>⌕</span><input id="providerSearch" placeholder="Qual serviço você precisa?" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)"><span class="reference-mic">🎙</span></div></section>`;
  if(providersLoadError||servicesLoadError)html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
  const referenceCats=[['Reformas','🛠️'],['Elétrica','⚡'],['Hidráulica','🚰'],['Pintura','🖌️'],['Climatização','❄️'],['Montagem','🔧'],['Jardinagem','🌿']];
