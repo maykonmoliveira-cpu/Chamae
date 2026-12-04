@@ -474,6 +474,21 @@ main#app .premium-empty-featured button{font-size:9px!important;padding:7px 11px
 .full-screen-header .header-action{margin-left:auto!important;font-size:17px!important}
 @media(min-width:700px){.reference-professionals-screen,.reference-profile-screen{max-width:480px!important;margin:0 auto!important}}
 
+
+/* Home hero rebuilt to match the approved Chamaê reference */
+.reference-hero{margin:-1px -15px 13px;padding:18px 15px 16px;background:linear-gradient(128deg,#06285E 0%,#0752B9 62%,#08BBD0 100%);border-radius:0 0 20px 20px;box-shadow:0 8px 18px #063B8120}
+.reference-hero .reference-greeting{margin:0 0 14px;align-items:center}
+.reference-hero .reference-greeting h1{color:#fff!important;font-size:20px!important}
+.reference-hero .reference-greeting p{color:#DCEBFF!important;font-size:11px!important;max-width:280px}
+.reference-hero .reference-notification{background:#FFFFFF20;color:#fff;border:1px solid #FFFFFF25}
+.reference-hero .reference-notification i{border-color:#0752B9}
+.reference-hero .reference-search{height:43px;margin:0!important;padding:0 11px;background:#fff;border:1px solid #DDE8F5;border-radius:14px;box-shadow:0 4px 12px #001A4530}
+.reference-hero .reference-search>span:first-child{font-size:22px;color:#173B6B}
+.reference-hero .reference-search input{font-size:11px!important;color:#19365C!important}
+.reference-hero .reference-search input::placeholder{color:#8193AD}
+.reference-hero .reference-mic{font-size:15px}
+@media(min-width:700px){.reference-hero{border-radius:18px;margin:0 0 14px}}
+
 </style>
             </head>
             <body>
@@ -654,8 +669,8 @@ async function home(){
   return `<section class="full-screen-view reference-professionals-screen"><div class="full-screen-header"><button aria-label="Voltar" onclick="selectedCategory=null;selected=null;render()">‹</button><strong>Profissionais</strong><button class="header-action" aria-label="Compartilhar" onclick="navigator.share?.({title:'Profissionais no Chamaê',url:location.href})">↗</button></div><div class="full-screen-content"><div class="reference-list-location"><span>⌖ Joinville - SC</span><button onclick="tab='profile';render()">Alterar</button></div><div class="reference-list-tools" aria-label="Critérios da lista"><span>☷ Filtrar</span><span>⇅ Ordenar</span><span>☆ Avaliação</span></div><div class="reference-list-category">${esc(selectedCategory)}</div>${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${registrationCard}${results}</div></section>`;
  }
  const first=esc((profile?.full_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'').split(' ')[0]);
- let html=`<div class="reference-greeting"><div><h1>Olá, ${first}! 👋</h1><p>Encontre profissionais de confiança para o que você precisa.</p></div><button class="reference-notification" onclick="tab='notifications';render()" aria-label="Notificações">♧<i></i></button></div>
- <div class="reference-search"><span>⌕</span><input id="providerSearch" placeholder="Qual serviço você precisa?" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)"><span class="reference-mic">🎙</span></div>`;
+ let html=`<section class="reference-hero"><div class="reference-greeting"><div><h1>Olá, ${first}! 👋</h1><p>Encontre profissionais de confiança para o que você precisa.</p></div><button class="reference-notification" onclick="tab='notifications';render()" aria-label="Notificações">♧<i></i></button></div>
+ <div class="reference-search"><span>⌕</span><input id="providerSearch" placeholder="Qual serviço você precisa?" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)"><span class="reference-mic">🎙</span></div></section>`;
  if(providersLoadError||servicesLoadError)html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
  const referenceCats=[['Reformas','🛠️'],['Elétrica','⚡'],['Hidráulica','🚰'],['Pintura','🖌️'],['Climatização','❄️'],['Montagem','🔧'],['Jardinagem','🌿']];
  const visibleCats=q?cats.filter(c=>normalizeCategory(c).includes(normalizeCategory(q))||providers.some(p=>providerMatchesCategory(p,c)&&providerMatchesSearch(p,q))):referenceCats.map(x=>x[0]);
