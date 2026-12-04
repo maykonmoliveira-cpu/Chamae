@@ -304,6 +304,40 @@ nav.top-navigation button[data-focus-search="true"].active{
  box-shadow:none!important;
  border-color:transparent!important;
 }
+
+/* Ajuste de fidelidade do layout aprovado — escopo exclusivo da tela inicial */
+main:has(.reference-greeting){
+  background:#F5F8FC!important;color:#142B46!important;
+  padding:16px 15px 112px!important;max-width:720px!important;
+}
+main:has(.reference-greeting) .reference-greeting{margin:4px 1px 14px!important;align-items:center!important}
+main:has(.reference-greeting) .reference-greeting h1{font-size:20px!important;color:#102A4C!important;letter-spacing:-.45px!important}
+main:has(.reference-greeting) .reference-greeting p{font-size:12px!important;color:#657891!important;line-height:1.4!important}
+main:has(.reference-greeting) .reference-notification{width:42px!important;height:42px!important;background:#E8F1FF!important;color:#0755C9!important}
+main:has(.reference-search) .reference-search{height:49px!important;background:#fff!important;border:1px solid #D9E4F1!important;border-radius:15px!important;box-shadow:0 4px 13px #163B650D!important}
+main:has(.reference-greeting) .premium-category-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:0 0 13px!important}
+main:has(.reference-greeting) .premium-category{min-width:0!important;min-height:78px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:6px!important;padding:8px 3px!important;background:#fff!important;border:1px solid #E0E9F3!important;border-radius:14px!important;color:#17365D!important;box-shadow:0 3px 10px #173A6008!important}
+main:has(.reference-greeting) .premium-category .category-icon{width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:11px!important;background:#EAF3FF!important;color:#0755C9!important;font-size:20px!important}
+main:has(.reference-greeting) .premium-category .category-name{font-size:9px!important;line-height:1.15!important;text-align:center!important;color:#294563!important;font-weight:800!important}
+main:has(.reference-greeting) .premium-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:12px 0 14px!important}
+main:has(.reference-greeting) .premium-shortcut{min-width:0!important;background:#fff!important;border:1px solid #E0E9F3!important;border-radius:14px!important;box-shadow:0 3px 10px #173A6008!important}
+main:has(.reference-greeting) .premium-verified-banner{min-height:94px!important;border-radius:16px!important;background:linear-gradient(112deg,#0755C9 0%,#0878D6 68%,#10BFD0 100%)!important;box-shadow:0 7px 18px #0755C922!important}
+main:has(.reference-greeting) .premium-section-head{margin:18px 1px 10px!important}
+main:has(.reference-greeting) .premium-section-head h2{font-size:16px!important;color:#142F50!important}
+main:has(.reference-greeting) .premium-section-head span{color:#74859B!important}
+main:has(.reference-greeting) .premium-provider-card{background:#fff!important;border:1px solid #E0E9F3!important;border-radius:14px!important;box-shadow:0 3px 11px #173A6009!important}
+main:has(.reference-greeting) .premium-provider-info b{color:#142F50!important}
+main:has(.reference-greeting) .premium-provider-info .meta,main:has(.reference-greeting) .premium-provider-info .rating{color:#718198!important}
+header{background:#fff!important;border-bottom:1px solid #E3EAF2!important}
+nav.top-navigation{background:rgba(255,255,255,.98)!important;border-top:1px solid #DCE6F2!important;box-shadow:0 -5px 18px #173A6010!important}
+nav.top-navigation button{color:#74849B!important}
+nav.top-navigation button.active{color:#0755C9!important;background:#EDF4FF!important;outline:1px solid #BFD7F4!important}
+@media(max-width:390px){
+ main:has(.reference-greeting) .premium-category-grid{gap:6px!important}
+ main:has(.reference-greeting) .premium-category{min-height:72px!important}
+ main:has(.reference-greeting) .premium-category .category-name{font-size:8px!important}
+}
+
 </style>
             </head>
             <body>
