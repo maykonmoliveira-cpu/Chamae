@@ -1102,8 +1102,8 @@ main{background:transparent!important}
             <nav aria-label="Navegação principal" class="top-navigation">
             <button data-tab="home" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Início</span></button>
             <button data-tab="search" data-focus-search="true"><span class="nav-icon" aria-hidden="true">⌕</span><span>Buscar</span></button>
-            <button data-tab="orders"><span class="nav-icon" aria-hidden="true">▣</span><span>Serviços</span></button>
-            <button data-tab="favorites"><span class="nav-icon" aria-hidden="true">♡</span><span>Favoritos</span></button>
+            <button data-tab="orders"><span class="nav-icon" aria-hidden="true">⊕</span><span>Contratar</span></button>
+            <button data-tab="chat"><span class="nav-icon" aria-hidden="true">▢</span><span>Mensagens</span></button>
             <button data-tab="profile"><span class="nav-icon" aria-hidden="true">♙</span><span>Perfil</span></button>
             <button data-tab="provider" id="providerTab" style="display:none"></button>
             <button data-tab="admin" id="adminTab" style="display:none"></button>
@@ -1294,7 +1294,7 @@ async function home(){
   <div class="chamae-reference-promo-copy"><h2>Precisa<br>de um serviço?</h2><p>Encontre profissionais<br>verificados na sua região.</p><button onclick="document.getElementById('providerSearch')?.focus()">Contratar agora →</button></div>
   <div class="chamae-reference-promo-person" aria-hidden="true"><span class="reference-worker">👨🏻‍🔧</span></div>
  </section>
- <section class="chamae-reference-search"><span>⌕</span><input id="providerSearch" placeholder="Qual serviço você precisa?" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)"><span>🎙</span></section>`;
+`;
  if(providersLoadError||servicesLoadError)html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
  const referenceCats=[['Manutenção','🔧'],['Pintura','🖌️'],['Elétrica','🔌'],['Hidráulica','🚰'],['Refrigeração','❄️'],['Construção','🧱'],['Limpeza','🛋️']];
  const visibleCats=q?cats.filter(c=>normalizeCategory(c).includes(normalizeCategory(q))||providers.some(p=>providerMatchesCategory(p,c)&&providerMatchesSearch(p,q))):referenceCats.map(x=>x[0]);
@@ -1309,6 +1309,7 @@ async function home(){
   html+=featured.length?featured.map(providerCard).join(''):'<div class="premium-empty premium-empty-featured"><b>Ainda não há profissionais disponíveis</b><span>Quando profissionais cadastrarem serviços e ficarem disponíveis, aparecerão aqui.</span></div>';
  }
  return html;
+}
 function toggleProviderReviewed(){providerReviewedOnly=!providerReviewedOnly;render()}
 function toggleProviderSort(){providerSortMode=providerSortMode==='rating'?'reviews':'rating';render()}
 function toggleProviderRating(){providerMinRating=!providerMinRating;render()}
