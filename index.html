@@ -445,7 +445,7 @@ main#app .premium-empty-featured button{font-size:9px!important;padding:7px 11px
 .reference-list-location{display:flex;align-items:center;justify-content:space-between;padding:7px 2px 9px;color:#142F55;font-size:11px;font-weight:800}
 .reference-list-location button{border:0;background:transparent;color:#0755C9;font-size:10px;font-weight:800}
 .reference-list-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
-.reference-list-tools span{display:grid;place-items:center;height:31px;border:1px solid #D8E3F0;border-radius:18px;background:#fff;color:#19365E;font-size:9px;font-weight:800;box-shadow:0 2px 5px #18385B0B}
+.reference-list-tools button{display:grid;place-items:center;min-width:0;height:31px;padding:0 3px;border:1px solid #D8E3F0;border-radius:18px;background:#fff;color:#19365E;font-size:9px;font-weight:800;box-shadow:0 2px 5px #18385B0B}
 .reference-list-category{font-size:13px;font-weight:900;color:#122D55;margin:0 0 7px}
 .reference-professionals-screen .full-screen-content{padding:8px 12px 95px!important}
 .reference-professionals-screen .premium-provider-card{display:grid!important;grid-template-columns:54px minmax(0,1fr) auto!important;align-items:center!important;gap:9px!important;min-height:80px!important;padding:9px!important;margin:7px 0!important;border:1px solid #DCE6F2!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 9px #173A600D!important}
@@ -743,6 +743,7 @@ main#app:has(.reference-hero) .premium-section-head h2{font-size:12px!important}
             let favorites=[];try{favorites=JSON.parse(localStorage.getItem('chamae_favorites')||'[]');if(!Array.isArray(favorites))favorites=[]}catch{favorites=[]}
             let chatRealtime=null,bookingRealtime=null,notificationRealtime=null;
             let renderVersion=0,bookingsLoadError='',chatLoadError='',notificationLoadError='';
+            let providerSortMode='rating',providerReviewedOnly=false,providerMinRating=false;
             let searchRenderTimer=null;
             let isAdmin=false;
             const BASE_CATEGORIES=['Diarista','Manicure','Eletricista','Encanador','Babá','Cuidador de idosos','Personal trainer','Professor de música','Professor de idiomas','Pedreiro','Jardineiro','Serviços gerais','Multi serviços','Pintor','Mecânico','Marceneiro','Fotógrafo','Professor particular','Cuidador de pets'];
@@ -888,9 +889,12 @@ async function home(){
  if(selectedCategory){
   let list=providers.filter(p=>p.available===true&&providerMatchesCategory(p,selectedCategory)&&providerMatchesSearch(p,q));
   list=await verifiedProviders(list);
+  if(providerReviewedOnly)list=list.filter(p=>Number(p.review_count)>0);
+  if(providerMinRating)list=list.filter(p=>Number(p.rating)>=4);
+  list.sort((a,b)=>providerSortMode==='rating'?(Number(b.rating||0)-Number(a.rating||0)):(Number(b.review_count||0)-Number(a.review_count||0)));
   const results=list.length?list.map(providerCard).join(''):'<div class="premium-empty">Ainda não encontramos profissionais verificados nesta categoria.</div>';
   const registrationCard=profile?.role==='prestador'?card(`<h2>Cadastrar serviço</h2><p class="sub">Oferece serviços nesta categoria?</p><button class="action" onclick="openCategoryServiceRegistration(${arg(selectedCategory)})">+ Cadastrar serviço</button>`):'';
-  return `<section class="full-screen-view reference-professionals-screen"><div class="full-screen-header"><button aria-label="Voltar" onclick="selectedCategory=null;selected=null;render()">‹</button><strong>Profissionais</strong><button class="header-action" aria-label="Compartilhar" onclick="navigator.share?.({title:'Profissionais no Chamaê',url:location.href})">↗</button></div><div class="full-screen-content"><div class="reference-list-location"><span>⌖ Joinville - SC</span><button onclick="tab='profile';render()">Alterar</button></div><div class="reference-list-tools" aria-label="Critérios da lista"><span>☷ Filtrar</span><span>⇅ Ordenar</span><span>☆ Avaliação</span></div><div class="reference-list-category">${esc(selectedCategory)}</div>${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${registrationCard}${results}</div></section>`;
+  return `<section class="full-screen-view reference-professionals-screen"><div class="full-screen-header"><button aria-label="Voltar" onclick="selectedCategory=null;selected=null;render()">‹</button><strong>Profissionais</strong><button class="header-action" aria-label="Compartilhar" onclick="navigator.share?.({title:'Profissionais no Chamaê',url:location.href})">↗</button></div><div class="full-screen-content"><div class="reference-list-location"><span>⌖ Joinville - SC</span><button onclick="tab='profile';render()">Alterar</button></div><div class="reference-list-tools" aria-label="Critérios da lista"><button type="button" onclick="toggleProviderReviewed()">☷ Com avaliações</button><button type="button" onclick="toggleProviderSort()">⇅ Ordenar</button><button type="button" onclick="toggleProviderRating()">★ 4+ estrelas</button></div><div class="reference-list-category">${esc(selectedCategory)}</div>${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${registrationCard}${results}</div></section>`;
  }
  const first=esc((profile?.full_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'').split(' ')[0]);
  let html=`<section class="reference-hero"><div class="reference-brandbar"><div class="reference-brand-logo">chama<span>ê</span></div><div class="reference-brand-city">JOINVILLE · SC</div></div><div class="reference-greeting"><div><h1>Olá, ${first}! 👋</h1><p>Encontre profissionais de confiança para o que você precisa.</p></div><button class="reference-notification" onclick="tab='notifications';render()" aria-label="Notificações">♧<i></i></button></div>
@@ -915,6 +919,9 @@ async function home(){
  }
  return html;
 }
+function toggleProviderReviewed(){providerReviewedOnly=!providerReviewedOnly;render()}
+function toggleProviderSort(){providerSortMode=providerSortMode==='rating'?'reviews':'rating';render()}
+function toggleProviderRating(){providerMinRating=!providerMinRating;render()}
 function searchAndRender(input){window.searchQuery=input.value;const start=input.selectionStart,end=input.selectionEnd;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(async()=>{await render();const next=$('providerSearch');if(next){next.focus({preventScroll:true});try{next.setSelectionRange(start,end)}catch(_){}}},180)}
             function openCategory(c){
              selectedCategory=c;selected=null;selectedServiceId=null;tab='home';
