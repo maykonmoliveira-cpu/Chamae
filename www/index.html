@@ -358,6 +358,94 @@ main#app>.reference-search .reference-mic{margin-right:9px}
   .reference-category-grid{gap:7px!important}
 }
 
+
+/* Refinamento fiel da home: estrutura real do Chamaê */
+:root{--ch-blue:#174bb5;--ch-cyan:#17b8d0;--ch-ink:#142541;--ch-muted:#657891}
+body{background:#f2f6fc!important;color:var(--ch-ink)!important}
+body>header{
+  min-height:76px!important;height:76px!important;padding:0 22px!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  background:#fff!important;border-bottom:1px solid #e4ebf5!important;
+  box-shadow:0 3px 12px #183c6810!important
+}
+body>header .logo{font-size:30px!important;font-weight:950!important;letter-spacing:-1.7px!important;color:#2455bd!important}
+body>header .logo span{color:#43bfd5!important}
+body>header .city{font-size:10px!important;font-weight:900!important;letter-spacing:2px!important;color:#667891!important}
+main#app{
+  background:#f2f6fc!important;color:var(--ch-ink)!important;
+  padding:0 15px 116px!important;max-width:760px!important;margin:0 auto!important;
+}
+main#app>.reference-greeting{
+  margin:0 -15px!important;padding:22px 20px 8px!important;
+  min-height:91px!important;box-sizing:border-box!important;
+  background:linear-gradient(112deg,#1645aa 0%,#1766c9 65%,#20b9d0 100%)!important;
+  color:#fff!important
+}
+main#app>.reference-greeting h1{color:#fff!important;font-size:20px!important;font-weight:900!important}
+main#app>.reference-greeting p{color:#eaf5ff!important;font-size:12px!important;max-width:285px!important}
+main#app>.reference-greeting .reference-notification{background:#ffffff20!important;color:#fff!important;border:1px solid #ffffff35!important}
+main#app>.reference-search{
+  position:relative!important;isolation:isolate!important;
+  height:68px!important;margin:0 -15px 16px!important;padding:0 18px 16px!important;
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:9px!important;
+  background:linear-gradient(112deg,#1645aa 0%,#1766c9 65%,#20b9d0 100%)!important;
+  border:0!important;border-radius:0 0 25px 25px!important;box-shadow:none!important
+}
+main#app>.reference-search:before{content:none!important}
+main#app>.reference-search>span:first-child{font-size:22px!important;color:#23436f!important;z-index:1}
+main#app>.reference-search input{
+  position:relative!important;z-index:1!important;flex:1!important;min-width:0!important;
+  height:46px!important;padding:0 10px!important;border:0!important;border-radius:14px!important;
+  background:#fff!important;color:#172b4b!important;font-size:13px!important;box-shadow:none!important
+}
+main#app>.reference-search .reference-mic{z-index:1!important;color:#23436f!important;font-size:16px!important}
+main#app>.premium-category-grid{margin-top:0!important}
+main#app .premium-category-grid.reference-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin-bottom:15px!important}
+main#app .reference-category-grid .premium-category{
+  min-height:77px!important;padding:9px 4px!important;border:1px solid #dce6f3!important;
+  border-radius:16px!important;background:#fff!important;color:#1b355a!important;
+  box-shadow:0 3px 10px #173a600a!important
+}
+main#app .reference-category-grid .category-icon{width:38px!important;height:38px!important;flex-basis:38px!important;border-radius:12px!important;background:#edf4ff!important;color:#2458bb!important;font-size:21px!important}
+main#app .reference-category-grid .category-name{font-size:10px!important;line-height:1.12!important;color:#1b355a!important}
+main#app .premium-shortcuts{margin:0 0 15px!important;gap:9px!important}
+main#app .premium-shortcut{
+  min-height:76px!important;padding:11px!important;display:flex!important;align-items:center!important;gap:10px!important;
+  border:1px solid #dce6f3!important;border-radius:18px!important;background:#fff!important;color:#172b4b!important;
+  box-shadow:0 3px 10px #173a600a!important
+}
+main#app .premium-shortcut .shortcut-icon{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:13px!important;background:#e9f7fa!important;color:#1685a9!important;font-size:23px!important}
+main#app .premium-shortcut b{font-size:12px!important;color:#172b4b!important}
+main#app .premium-shortcut small{font-size:9px!important;color:#74869f!important}
+main#app .reference-verified-banner{
+  min-height:108px!important;margin:0 0 17px!important;padding:18px!important;
+  display:flex!important;align-items:center!important;gap:12px!important;
+  border:0!important;border-radius:23px!important;
+  background:linear-gradient(110deg,#214db8 0%,#2875ce 67%,#50bdd1 100%)!important;
+  box-shadow:0 10px 22px #245ab51c!important;color:#fff!important
+}
+main#app .reference-verified-banner .shield{font-size:27px!important;color:#fff!important}
+main#app .reference-verified-banner b{font-size:14px!important;color:#fff!important}
+main#app .reference-verified-banner span{font-size:11px!important;color:#eff8ff!important}
+main#app .reference-verified-banner .banner-art{font-size:42px!important;color:#fff!important;opacity:.9!important}
+main#app .premium-section-head{margin:18px 2px 11px!important}
+main#app .premium-section-head h2{font-size:17px!important;color:#172b4b!important}
+main#app .premium-section-head span{font-size:10px!important;color:#7a8ba2!important}
+nav.top-navigation{
+  background:rgba(255,255,255,.98)!important;border-top:1px solid #dfe8f3!important;
+  box-shadow:0 -4px 16px #173a6010!important;backdrop-filter:blur(16px)!important
+}
+nav.top-navigation button{color:#78879d!important}
+nav.top-navigation button.active{background:#edf4ff!important;color:#2458bd!important;box-shadow:inset 0 0 0 1px #b8d0f4!important}
+nav.top-navigation button.active:before{display:none!important}
+@media(max-width:390px){
+ body>header{height:68px!important;min-height:68px!important;padding:0 17px!important}
+ main#app .premium-category-grid.reference-category-grid{gap:7px!important}
+ main#app .reference-category-grid .premium-category{min-height:72px!important}
+ main#app .reference-category-grid .category-name{font-size:9px!important}
+ main#app .premium-shortcut{padding:9px!important}
+}
+
 </style>
             </head>
             <body>
