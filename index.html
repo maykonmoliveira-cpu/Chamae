@@ -981,6 +981,41 @@ main{background:transparent!important}
  main#app .reference-promo-fallback{font-size:67px;line-height:1;filter:drop-shadow(0 3px 4px #00152B66)}
 }
 
+
+/* Home alinhada à composição da referência enviada: topo compacto, banner, categorias e destaque */
+@media(max-width:600px){
+ body:has(#app .reference-home-header)>header{display:none!important}
+ main#app:has(.reference-home-header){padding:0 10px 95px!important;background:#F2F6FC!important}
+ main#app .reference-home-header{margin:0 -10px 10px!important;padding:10px 13px 13px!important;border-radius:0 0 17px 17px!important;background:linear-gradient(120deg,#061B42 0%,#073A83 75%,#075BC4 100%)!important;box-shadow:none!important}
+ .reference-home-top{display:flex;align-items:center;justify-content:space-between;min-height:28px;margin-bottom:9px}
+ .reference-home-brand{display:flex;align-items:center;gap:5px;color:#fff;font-size:19px;font-weight:950;letter-spacing:-.5px}
+ .reference-home-brand>span:last-child>span{color:#FFD21F}
+ .reference-home-pin{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#FFD21F;color:#09234B;font-size:16px}
+ .reference-home-actions{display:flex;align-items:center;gap:8px;color:#E8F1FF;font-size:8px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}
+ .reference-home-actions button{width:26px;height:26px;border:1px solid #FFFFFF40;border-radius:8px;background:#FFFFFF16;color:#fff;font-size:15px}
+ .reference-home-location{display:flex;align-items:center;gap:5px;color:#E6F0FF;font-size:9px;font-weight:750;margin:0 0 10px}
+ .reference-home-location span{font-size:12px}
+ main#app .reference-home-header .reference-search{height:40px;margin:0!important;padding:0 10px!important;border-radius:11px!important;background:#fff!important;box-shadow:none!important}
+ main#app .reference-home-header .reference-search input{font-size:11px!important}
+ main#app .reference-promo{min-height:104px!important;margin:0 0 10px!important;padding:10px 9px 9px 11px!important;border-radius:13px!important;background:linear-gradient(110deg,#061B42 0%,#073A83 72%,#075BC4 100%)!important}
+ main#app .reference-promo-copy{width:65%!important}
+ main#app .reference-promo h2{font-size:15px!important;margin-bottom:4px!important}
+ main#app .reference-promo p{font-size:8.5px!important;margin-bottom:7px!important}
+ main#app .reference-promo button{font-size:8.5px!important;padding:6px 8px!important}
+ main#app .reference-promo-person{width:35%!important}
+ main#app .reference-promo-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7px;background:radial-gradient(ellipse at 55% 75%,#2D91D5 0%,#15559B 46%,transparent 70%);color:#fff}
+ main#app .reference-promo-fallback span{font-size:45px;line-height:1}
+ main#app .reference-promo-fallback b{font-size:7px;letter-spacing:.5px}
+ main#app .reference-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:0 0 12px!important}
+ main#app .reference-category-grid .premium-category{min-height:64px!important;padding:5px 2px!important;border-radius:10px!important}
+ main#app .reference-category-grid .category-icon{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:18px!important}
+ main#app .reference-category-grid .category-name{font-size:8px!important}
+ main#app .premium-section-head{margin:5px 1px 7px!important}
+ main#app .premium-section-head h2{font-size:12px!important}
+ main#app .premium-provider-card{margin:0 0 7px!important;padding:9px!important;border-radius:11px!important;background:#fff!important;border:1px solid #DCE5F0!important}
+ main#app .premium-provider-card .premium-provider-photo,main#app .premium-provider-card .avatar{width:42px!important;height:42px!important}
+}
+
 </style>
             </head>
             <body>
@@ -1169,20 +1204,16 @@ async function home(){
   return `<section class="full-screen-view reference-professionals-screen"><div class="full-screen-header"><button aria-label="Voltar" onclick="selectedCategory=null;selected=null;render()">‹</button><strong>Profissionais</strong><button class="header-action" aria-label="Compartilhar" onclick="navigator.share?.({title:'Profissionais no Chamaê',url:location.href})">↗</button></div><div class="full-screen-content"><div class="reference-list-location"><span>⌖ Joinville - SC</span><button onclick="tab='profile';render()">Alterar</button></div><div class="reference-list-tools" aria-label="Critérios da lista"><button type="button" onclick="toggleProviderReviewed()">☷ Com avaliações</button><button type="button" onclick="toggleProviderSort()">⇅ Ordenar</button><button type="button" onclick="toggleProviderRating()">★ 4+ estrelas</button></div><div class="reference-list-category">${esc(selectedCategory)}</div>${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${registrationCard}${results}</div></section>`;
  }
  const first=esc((profile?.full_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'').split(' ')[0]);
- let html=`<section class="reference-hero"><div class="reference-brandbar"><div class="reference-brand-logo">chama<span>ê</span></div><div class="reference-brand-city">JOINVILLE · SC</div></div><div class="reference-greeting"><div><h1>Olá, ${first}! 👋</h1><p>Encontre profissionais de confiança para o que você precisa.</p></div><button class="reference-notification" onclick="tab='notifications';render()" aria-label="Notificações">♧<i></i></button></div>
- <div class="reference-search"><span>⌕</span><input id="providerSearch" placeholder="Qual serviço você precisa?" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)"><span class="reference-mic">🎙</span></div></section>`;
+ let html=`<section class="reference-hero reference-home-header"><div class="reference-home-top"><div class="reference-home-brand"><span class="reference-home-pin">⌖</span><span>Chama<span>ê</span></span></div><div class="reference-home-actions"><button onclick="tab='notifications';render()" aria-label="Notificações">♧</button><span>Joinville · SC</span></div></div><div class="reference-home-location">⌖ Joinville - SC <span>⌄</span></div><div class="reference-search"><span>⌕</span><input id="providerSearch" placeholder="Qual serviço você precisa?" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)"><span class="reference-mic">🎙</span></div></section>`;
  const promoProvider=providers.find(p=>p.available===true&&p.show_profile_photo&&p.profile_photo_path);
- const promoPhoto=promoProvider?publicProviderPhoto(promoProvider,'reference-promo-photo'):'<div class="reference-promo-fallback" aria-hidden="true">👨🏻‍🔧</div>';
+ const promoPhoto=promoProvider?publicProviderPhoto(promoProvider,'reference-promo-photo'):'<div class="reference-promo-fallback" aria-hidden="true"><span>✦</span><b>Profissional</b></div>';
  html+=`<section class="reference-promo"><div class="reference-promo-copy"><h2>Precisa de um serviço?</h2><p>Encontre profissionais verificados na sua região.</p><button onclick="document.getElementById('providerSearch')?.focus()">Contratar agora →</button></div><div class="reference-promo-person">${promoPhoto}</div></section>`;
  if(providersLoadError||servicesLoadError)html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
  const referenceCats=[['Reformas','🛠️'],['Elétrica','⚡'],['Hidráulica','🚰'],['Pintura','🖌️'],['Climatização','❄️'],['Montagem','🔧'],['Jardinagem','🌿']];
  const visibleCats=q?cats.filter(c=>normalizeCategory(c).includes(normalizeCategory(q))||providers.some(p=>providerMatchesCategory(p,c)&&providerMatchesSearch(p,q))):referenceCats.map(x=>x[0]);
  const catItems=visibleCats;
  html+=`<div class="premium-category-grid reference-category-grid">${catItems.map(c=>`<button class="premium-category" onclick="openCategory(${arg(c)})"><span class="category-icon">${q?icon(c):referenceCats.find(x=>x[0]===c)?.[1]}</span><span class="category-name">${esc(c)}</span></button>`).join('')}${!q?'<button class="premium-category" onclick="showCategoryDirectory=true;render()"><span class="category-icon">▦</span><span class="category-name">Ver todas</span></button>':''}</div>`;
- html+=`<div class="premium-shortcuts"><button class="premium-shortcut" onclick="tab='favorites';render()"><span class="shortcut-icon">♡</span><span><b>Favoritos</b><small>Seus profissionais salvos</small></span></button><button class="premium-shortcut" onclick="tab='orders';render()"><span class="shortcut-icon">▣</span><span><b>Meus Serviços</b><small>Acompanhe seus agendamentos</small></span></button></div>`;
- const bannerProvider=providers.find(p=>p.available===true&&p.show_profile_photo&&p.profile_photo_path);
- const bannerPhoto=bannerProvider?publicProviderPhoto(bannerProvider,'reference-banner-photo'):'';
- html+=`<div class="premium-verified-banner reference-verified-banner"><div class="reference-banner-check">✓</div><div class="banner-copy"><b>Profissionais Verificados</b><span>Mais segurança, qualidade e confiança para contratar.</span></div>${bannerPhoto?'<div class="reference-banner-image">'+bannerPhoto+'</div>':'<div class="reference-banner-mark" aria-hidden="true">✓</div>'}</div>`;
+
  if(q){
   const list=await verifiedProviders(providers.filter(p=>p.available===true&&providerMatchesSearch(p,q)));
   html+=`<div class="premium-section-head"><h2>Resultados da busca</h2><span>${list.length} encontrados</span></div>`;
