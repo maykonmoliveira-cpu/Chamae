@@ -910,6 +910,64 @@ main{background:transparent!important}
  main#app:has(.reference-hero) .premium-section-head h2{color:#17365D!important}
 }
 
+
+/* REFERÊNCIA ENVIADA — reconstrução estrutural das telas mobile */
+:root{--ref-navy:#061B42;--ref-blue:#073A83;--ref-yellow:#FFD21F;--ref-white:#fff}
+@media(max-width:600px){
+ html,body{background:#F4F7FC!important;color:#10284D!important}
+ body>header{height:52px!important;background:linear-gradient(110deg,#061B42,#073A83)!important;padding:7px 15px!important}
+ body>header .logo,body>header .logo span{color:#fff!important}
+ body>header .city{color:#E5F1FF!important}
+ main#app{max-width:480px!important;padding:0 10px 90px!important;background:#F4F7FC!important}
+ main#app:has(.reference-hero){padding:0 10px 90px!important}
+ main#app .reference-hero{margin:0 -10px 13px!important;padding:13px 14px 15px!important;min-height:0!important;border-radius:0 0 19px 19px!important;background:linear-gradient(125deg,#061B42 0%,#073A83 65%,#075BC4 100%)!important}
+ main#app .reference-brandbar{margin:0 0 19px!important;min-height:29px!important}
+ main#app .reference-brand-logo{font-size:23px!important;color:#fff!important}
+ main#app .reference-brand-city{font-size:9px!important;letter-spacing:2px!important;color:#EAF3FF!important}
+ main#app .reference-greeting{min-height:70px!important;margin:0 0 13px!important}
+ main#app .reference-greeting h1{font-size:19px!important;color:#fff!important}
+ main#app .reference-greeting p{font-size:11px!important;color:#EAF3FF!important}
+ main#app .reference-notification{width:42px!important;height:42px!important;background:#FFFFFF18!important;color:#fff!important}
+ main#app .reference-search{height:45px!important;margin:0!important;border-radius:13px!important;background:#fff!important;padding:0 10px!important}
+ main#app .reference-search input{font-size:12px!important;color:#17365D!important}
+ main#app .reference-category-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:0 0 13px!important}
+ main#app .reference-category-grid .premium-category{min-height:70px!important;padding:7px 2px!important;gap:5px!important;border-radius:12px!important;background:#fff!important;border:1px solid #DCE5F0!important;box-shadow:0 2px 8px #10284D0B!important}
+ main#app .reference-category-grid .category-icon{width:32px!important;height:32px!important;flex:0 0 32px!important;background:#EAF1FC!important;color:#0755B8!important;font-size:19px!important}
+ main#app .reference-category-grid .category-name{font-size:9px!important;line-height:1.1!important;color:#18365D!important;text-align:center!important}
+ main#app .premium-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:0 0 13px!important}
+ main#app .premium-shortcut{min-height:61px!important;padding:8px!important;gap:8px!important;border-radius:13px!important;background:#fff!important;border:1px solid #DCE5F0!important}
+ main#app .premium-shortcut .shortcut-icon{width:32px!important;height:32px!important;flex:0 0 32px!important;background:#EAF1FC!important;color:#0755B8!important}
+ main#app .premium-shortcut b{font-size:10px!important;color:#17365D!important}
+ main#app .premium-shortcut small{font-size:8px!important;color:#71839A!important}
+ main#app .reference-verified-banner{min-height:88px!important;grid-template-columns:32px minmax(0,1fr) 58px!important;padding:11px!important;border-radius:14px!important;background:linear-gradient(110deg,#FFF9E7,#FFF0BF)!important;border:1px solid #F1D989!important}
+ main#app .reference-banner-check{background:#FFD21F!important;color:#08234F!important}
+ main#app .reference-verified-banner .banner-copy b{font-size:11px!important;color:#17365D!important}
+ main#app .reference-verified-banner .banner-copy span{font-size:9px!important;color:#6C6250!important}
+ main#app .reference-banner-mark{width:56px!important;height:56px!important;background:#FFD21F!important;color:#08234F!important}
+ main#app .premium-section-head h2{font-size:13px!important;color:#17365D!important}
+ .reference-directory-screen,.reference-professionals-screen,.reference-profile-screen{max-width:480px!important;margin:0 auto!important;background:#F4F7FC!important}
+ .reference-directory-screen .full-screen-header,.reference-professionals-screen .full-screen-header,.reference-profile-screen .full-screen-header{height:54px!important;min-height:54px!important;padding:0 15px!important;background:linear-gradient(110deg,#061B42,#073A83)!important;border-bottom:3px solid #FFD21F!important;color:#fff!important}
+ .reference-directory-screen .full-screen-header strong,.reference-professionals-screen .full-screen-header strong,.reference-profile-screen .full-screen-header strong{font-size:14px!important;color:#fff!important}
+ .reference-directory-screen .full-screen-header button,.reference-professionals-screen .full-screen-header button,.reference-profile-screen .full-screen-header button{background:transparent!important;color:#fff!important}
+ .reference-directory-screen .full-screen-content{padding:12px!important;background:#F4F7FC!important}
+ .reference-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .reference-directory-item{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px 4px;border:1px solid #DFE7F1;border-radius:13px;background:#fff;color:#12345E;box-shadow:0 2px 8px #10284D0A}
+ .reference-directory-item span{font-size:25px;color:#0755B8}
+ .reference-directory-item b{font-size:9px;line-height:1.15;text-align:center;color:#18365D}
+ .reference-professionals-screen .full-screen-content{background:#F4F7FC!important}
+ .reference-professionals-screen .premium-provider-card{background:#fff!important;border:1px solid #DDE6F0!important;border-radius:12px!important}
+ .reference-profile-screen .premium-profile-head{background:linear-gradient(120deg,#061B42,#075BC4)!important;border-bottom:3px solid #FFD21F!important}
+ .reference-profile-screen .premium-profile-head h1,.reference-profile-screen .premium-profile-head p{color:#fff!important}
+ .reference-profile-screen .premium-profile-tabs{background:#fff!important;border:1px solid #E1E8F1!important}
+ .reference-profile-screen .premium-profile-tabs button.active{background:#FFD21F!important;color:#09234B!important;border-radius:7px!important}
+ .reference-profile-screen .card{background:#fff!important;border:1px solid #E0E7F0!important}
+ .reference-profile-screen .premium-profile-actions .action{background:#FFD21F!important;color:#09234B!important;border:0!important;font-weight:900!important}
+ nav.top-navigation{max-width:480px!important;left:50%!important;transform:translateX(-50%)!important;min-height:55px!important;padding:4px 5px calc(4px + env(safe-area-inset-bottom))!important;background:#061B42!important;border-top:3px solid #FFD21F!important}
+ nav.top-navigation button{color:#C5D4E8!important;font-size:8px!important}
+ nav.top-navigation button.active{background:#123A72!important;color:#FFD21F!important;outline:1px solid #FFD21F!important}
+ nav.top-navigation button .nav-icon{font-size:17px!important}
+}
+
 </style>
             </head>
             <body>
@@ -935,7 +993,7 @@ main{background:transparent!important}
             const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
             const $=id=>document.getElementById(id);
             const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-            let session=null,user=null,profile=null,tab='home',selected=null,selectedServiceId=null,selectedCategory=null,selectedProviderId=null,activeBooking=null,pendingProviderCategory='';
+            let session=null,user=null,profile=null,tab='home',selected=null,selectedServiceId=null,selectedCategory=null,selectedProviderId=null,activeBooking=null,pendingProviderCategory='',showCategoryDirectory=false;
             let providers=[],services=[],bookings=[],messages=[],notifications=[],ratedBookingIds=[],loyaltyBonuses=[],loyaltyProgress={},bookingPins={};let providersLoadError='',servicesLoadError='';
             let favorites=[];try{favorites=JSON.parse(localStorage.getItem('chamae_favorites')||'[]');if(!Array.isArray(favorites))favorites=[]}catch{favorites=[]}
             let chatRealtime=null,bookingRealtime=null,notificationRealtime=null;
@@ -1083,6 +1141,10 @@ async function home(){
   if(p&&p.available===true){const detail=await providerDetail(p);return `<section class="full-screen-view reference-profile-screen"><div class="full-screen-header"><button aria-label="Voltar" onclick="selected=null;selectedServiceId=null;render()">‹</button><strong>Perfil profissional</strong><button class="header-action" aria-label="Compartilhar" onclick="navigator.share?.({title:'Perfil no Chamaê',url:location.href})">↗</button></div><div class="full-screen-content">${detail}</div></section>`;}
   selected=null;selectedServiceId=null;
  }
+ if(showCategoryDirectory){
+  const directoryCats=[['Elétrica','🔌'],['Hidráulica','🚰'],['Pintura','🖌️'],['Manutenção Geral','🔧'],['Refrigeração','❄️'],['Construção e Reformas','🧱'],['Limpeza','🧹'],['Jardinagem','🌿'],['Montagem de Móveis','🪑'],['Informática','💻'],['Segurança','🛡️'],['Outros Serviços','•••']];
+  return `<section class="full-screen-view reference-directory-screen"><div class="full-screen-header"><button aria-label="Voltar" onclick="showCategoryDirectory=false;render()">‹</button><strong>Categorias de Serviços</strong></div><div class="full-screen-content"><div class="reference-directory-grid">${directoryCats.map(([name,ico])=>`<button class="reference-directory-item" onclick="showCategoryDirectory=false;openCategory(${arg(name)})"><span>${ico}</span><b>${esc(name)}</b></button>`).join('')}</div></div></section>`;
+ }
  if(selectedCategory){
   let list=providers.filter(p=>p.available===true&&providerMatchesCategory(p,selectedCategory)&&providerMatchesSearch(p,q));
   list=await verifiedProviders(list);
@@ -1100,7 +1162,7 @@ async function home(){
  const referenceCats=[['Reformas','🛠️'],['Elétrica','⚡'],['Hidráulica','🚰'],['Pintura','🖌️'],['Climatização','❄️'],['Montagem','🔧'],['Jardinagem','🌿']];
  const visibleCats=q?cats.filter(c=>normalizeCategory(c).includes(normalizeCategory(q))||providers.some(p=>providerMatchesCategory(p,c)&&providerMatchesSearch(p,q))):referenceCats.map(x=>x[0]);
  const catItems=visibleCats;
- html+=`<div class="premium-category-grid reference-category-grid">${catItems.map(c=>`<button class="premium-category" onclick="openCategory(${arg(c)})"><span class="category-icon">${q?icon(c):referenceCats.find(x=>x[0]===c)?.[1]}</span><span class="category-name">${esc(c)}</span></button>`).join('')}${!q?'<button class="premium-category" data-target="providerSearch" onclick="document.getElementById(this.dataset.target).focus()"><span class="category-icon">▦</span><span class="category-name">Ver mais</span></button>':''}</div>`;
+ html+=`<div class="premium-category-grid reference-category-grid">${catItems.map(c=>`<button class="premium-category" onclick="openCategory(${arg(c)})"><span class="category-icon">${q?icon(c):referenceCats.find(x=>x[0]===c)?.[1]}</span><span class="category-name">${esc(c)}</span></button>`).join('')}${!q?'<button class="premium-category" onclick="showCategoryDirectory=true;render()"><span class="category-icon">▦</span><span class="category-name">Ver todas</span></button>':''}</div>`;
  html+=`<div class="premium-shortcuts"><button class="premium-shortcut" onclick="tab='favorites';render()"><span class="shortcut-icon">♡</span><span><b>Favoritos</b><small>Seus profissionais salvos</small></span></button><button class="premium-shortcut" onclick="tab='orders';render()"><span class="shortcut-icon">▣</span><span><b>Meus Serviços</b><small>Acompanhe seus agendamentos</small></span></button></div>`;
  const bannerProvider=providers.find(p=>p.available===true&&p.show_profile_photo&&p.profile_photo_path);
  const bannerPhoto=bannerProvider?publicProviderPhoto(bannerProvider,'reference-banner-photo'):'';
@@ -1136,7 +1198,7 @@ function searchAndRender(input){window.searchQuery=input.value;const start=input
              tab='provider';await render();
              if(chosen)newServiceForm(chosen.id,category);else newProviderForm(category);
             }
-            function closeFullScreen(){selected=null;selectedServiceId=null;selectedCategory=null;render()}
+            function closeFullScreen(){selected=null;selectedServiceId=null;selectedCategory=null;showCategoryDirectory=false;render()}
             function selectProvider(id){selected=id;selectedServiceId=null;render()}
             function selectService(pid,sid){selected=pid;selectedServiceId=sid;render()}
             async function providerDetail(p){
