@@ -403,6 +403,43 @@ nav.top-navigation button .nav-icon{font-size:14px!important;line-height:16px!im
 @media(min-width:700px){main#app{box-shadow:0 0 30px #173A6010!important}}
 @media(max-width:390px){main#app .premium-category{min-height:45px!important}main#app .premium-category .category-name{font-size:7px!important}}
 
+
+/* Refinamento visual baseado na referência aprovada */
+main#app .reference-greeting{position:relative!important;overflow:hidden!important;min-height:82px!important;padding:15px 14px 11px!important;background:linear-gradient(125deg,#063477 0%,#0758C5 65%,#06B9D2 100%)!important}
+main#app .reference-greeting:after{content:"";position:absolute;width:190px;height:145px;right:-65px;top:-72px;border-radius:50%;background:linear-gradient(140deg,#08C7D8AA,#19A9E855);transform:rotate(-18deg);pointer-events:none}
+main#app .reference-greeting h1{font-size:18px!important;letter-spacing:-.4px!important}
+main#app .reference-greeting p{font-size:11px!important;line-height:1.35!important;max-width:250px!important}
+main#app .reference-search{height:42px!important;margin-bottom:10px!important;border-radius:0 0 17px 17px!important}
+main#app .reference-search input{height:37px!important;font-size:11px!important}
+main#app .reference-category-grid{gap:7px!important;margin-bottom:10px!important}
+main#app .premium-category{min-height:54px!important;border-radius:11px!important;padding:5px 3px!important}
+main#app .premium-category .category-icon{width:26px!important;height:26px!important;flex-basis:26px!important;font-size:16px!important}
+main#app .premium-category .category-name{font-size:9px!important}
+main#app .premium-shortcuts{gap:7px!important;margin-bottom:10px!important}
+main#app .premium-shortcut{min-height:48px!important;padding:6px!important;border-radius:11px!important;gap:7px!important}
+main#app .premium-shortcut .shortcut-icon{width:29px!important;height:29px!important;min-width:29px!important;font-size:17px!important}
+main#app .premium-shortcut b{font-size:9px!important}
+main#app .premium-shortcut small{font-size:8px!important}
+main#app .premium-verified-banner{min-height:94px!important;padding:12px!important;margin:0 0 11px!important;border-radius:15px!important;gap:9px!important;background:linear-gradient(112deg,#0752C5 0%,#0878D5 62%,#08BBD0 100%)!important}
+main#app .premium-verified-banner .shield{font-size:23px!important;flex-basis:25px!important}
+main#app .premium-verified-banner .banner-copy{position:relative;z-index:2;max-width:62%}
+main#app .premium-verified-banner b{font-size:12px!important}
+main#app .premium-verified-banner span{font-size:9px!important;line-height:1.3!important}
+main#app .premium-verified-banner .banner-art{position:absolute;right:4px;bottom:-8px;width:112px;height:105px;margin:0!important;opacity:1!important}
+main#app .premium-verified-banner .banner-art svg{width:100%;height:100%;display:block}
+main#app .premium-section-head{margin:13px 2px 7px!important}
+main#app .premium-section-head h2{font-size:14px!important;color:#17365D!important}
+main#app .premium-empty-featured{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:14px!important;border:1px solid #DCE6F2!important;background:#fff!important}
+main#app .premium-empty-featured .empty-people{display:flex;align-items:center;padding-left:2px}
+main#app .premium-empty-featured .empty-people span{width:34px;height:34px;display:grid;place-items:center;margin-right:-5px;border:2px solid #fff;border-radius:50%;background:#EAF3FF;font-size:19px}
+main#app .premium-empty-featured>b{font-size:11px;color:#16365E}
+main#app .premium-empty-featured>span{font-size:9px;line-height:1.4;color:#71839A}
+main#app .premium-empty-featured button{font-size:9px!important;padding:7px 11px!important;margin:2px 0 0!important}
+.full-screen-content .premium-provider-card{border-radius:12px!important;padding:9px!important;box-shadow:0 3px 12px #173A6010!important}
+.full-screen-content .premium-provider-avatar{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:10px!important}
+.full-screen-content .premium-profile-head{min-height:104px!important;background:linear-gradient(125deg,#073B91,#0757C9 62%,#0BBBD4)!important}
+.full-screen-content .premium-profile-tabs button.active{background:#DDF8FC!important;color:#007E9A!important}
+
 </style>
             </head>
             <body>
@@ -591,7 +628,7 @@ async function home(){
  const catItems=visibleCats;
  html+=`<div class="premium-category-grid reference-category-grid">${catItems.map(c=>`<button class="premium-category" onclick="openCategory(${arg(c)})"><span class="category-icon">${q?icon(c):referenceCats.find(x=>x[0]===c)?.[1]}</span><span class="category-name">${esc(c)}</span></button>`).join('')}${!q?'<button class="premium-category" data-target="providerSearch" onclick="document.getElementById(this.dataset.target).focus()"><span class="category-icon">▦</span><span class="category-name">Ver mais</span></button>':''}</div>`;
  html+=`<div class="premium-shortcuts"><button class="premium-shortcut" onclick="tab='favorites';render()"><span class="shortcut-icon">♡</span><span><b>Favoritos</b><small>Seus profissionais salvos</small></span></button><button class="premium-shortcut" onclick="tab='orders';render()"><span class="shortcut-icon">▣</span><span><b>Meus Serviços</b><small>Acompanhe seus agendamentos</small></span></button></div>`;
- html+=`<div class="premium-verified-banner reference-verified-banner"><div class="shield">✓</div><div><b>Profissionais Verificados</b><span>Mais segurança, qualidade e confiança.</span></div><div class="banner-art">✦</div></div>`;
+ html+=`<div class="premium-verified-banner reference-verified-banner"><div class="shield">✓</div><div class="banner-copy"><b>Profissionais Verificados</b><span>Mais segurança, qualidade e confiança.</span></div><div class="banner-art" aria-hidden="true"><svg viewBox="0 0 120 110"><defs><linearGradient id="proBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D7F8FF"/><stop offset="1" stop-color="#67CBE8"/></linearGradient></defs><circle cx="68" cy="49" r="47" fill="url(#proBg)" opacity=".95"/><path d="M23 108c3-26 19-39 43-39s40 13 43 39" fill="#073B91"/><ellipse cx="71" cy="43" rx="24" ry="27" fill="#B97851"/><path d="M47 38c1-20 12-30 27-30 14 0 23 8 26 23-11-3-19-8-25-15-6 9-15 16-28 22" fill="#263A52"/><circle cx="62" cy="43" r="2" fill="#24364A"/><circle cx="80" cy="43" r="2" fill="#24364A"/><path d="M65 56q7 6 14 0" fill="none" stroke="#7B3D36" stroke-width="2.5" stroke-linecap="round"/><path d="M53 72l18 17 17-17" fill="#fff"/><path d="M60 82l11 8 10-8-4 26H64z" fill="#10BBD0"/></svg></div></div>`;
  if(q){
   const list=await verifiedProviders(providers.filter(p=>p.available===true&&providerMatchesSearch(p,q)));
   html+=`<div class="premium-section-head"><h2>Resultados da busca</h2><span>${list.length} encontrados</span></div>`;
@@ -599,7 +636,7 @@ async function home(){
  }else{
   const featured=await verifiedProviders(providers.filter(p=>p.available===true).slice(0,3));
   html+=`<div class="premium-section-head"><h2>Profissionais em destaque</h2><span>Verificados</span></div>`;
-  html+=featured.length?featured.map(providerCard).join(''):'<div class="premium-empty">Os profissionais verificados aparecerão aqui quando estiverem disponíveis.</div>';
+  html+=featured.length?featured.map(providerCard).join(''):'<div class="premium-empty premium-empty-featured"><div class="empty-people" aria-hidden="true"><span>👨🏻‍🔧</span><span>👩🏽‍🔧</span><span>👨🏾‍💼</span></div><b>Estamos preparando sua lista de profissionais</b><span>Assim que profissionais cadastrarem serviços e ficarem disponíveis, os perfis aparecerão aqui.</span><button class="secondary" onclick="document.querySelector(\'[data-tab=search]\').click()">Explorar categorias</button></div>';
  }
  return html;
 }
