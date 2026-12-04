@@ -285,6 +285,38 @@ nav.top-navigation button[data-tab="home"],
 nav.top-navigation button[data-tab="orders"],
 nav.top-navigation button[data-tab="favorites"],
 nav.top-navigation button[data-tab="profile"]{flex:1 1 0!important;}
+
+/* Chamaê — ajuste final de fidelidade visual à referência aprovada */
+@media(max-width:600px){
+  body{background:#F3F7FC!important}
+  header{height:58px!important;padding:8px 18px!important;background:linear-gradient(110deg,#073B91 0%,#0755C9 65%,#08BBD1 100%)!important;border:0!important;box-shadow:0 5px 16px #073B9128!important}
+  .logo,.logo span{color:#fff!important}
+  .city{color:#DDF7FF!important}
+  main#app{padding-top:10px!important;padding-left:12px!important;padding-right:12px!important}
+  .reference-greeting{margin:0 -12px 0!important;padding:13px 16px 15px!important;min-height:91px!important;align-items:flex-start!important;background:linear-gradient(115deg,#073B91 0%,#0755C9 70%,#0BBBD4 100%)!important;position:relative!important;overflow:hidden!important}
+  .reference-greeting:after{content:"";position:absolute;width:150px;height:150px;right:-55px;top:-75px;border-radius:50%;border:1px solid #FFFFFF55;box-shadow:0 0 0 18px #FFFFFF12,0 0 0 36px #FFFFFF0D}
+  .reference-greeting>div,.reference-notification{position:relative;z-index:1}
+  .reference-greeting h1{color:#fff!important;font-size:18px!important}
+  .reference-greeting p{color:#E4F4FF!important}
+  .reference-notification{background:#FFFFFF20!important;color:#fff!important;border:1px solid #FFFFFF35!important}
+  .reference-search{margin:-3px 2px 14px!important;position:relative;z-index:2;border-radius:16px!important;box-shadow:0 5px 15px #0B356022!important}
+  .reference-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+  .reference-category-grid .premium-category{min-height:72px!important}
+  .premium-shortcuts{margin-top:10px!important}
+  .reference-verified-banner{min-height:92px!important}
+  .premium-provider-card{min-height:91px!important}
+  .premium-profile-actions{grid-template-columns:1fr!important;gap:7px!important}
+  .premium-profile-actions .action{width:100%!important;min-height:42px!important}
+  .full-screen-header{background:linear-gradient(110deg,#073B91 0%,#0755C9 70%,#08BBD1 100%)!important;color:#fff!important;border:0!important;min-height:58px!important}
+  .full-screen-header strong,.full-screen-header .category-heading{color:#fff!important}
+  .full-screen-header button{background:#FFFFFF20!important;color:#fff!important;border:1px solid #FFFFFF40!important}
+  .premium-profile-head{min-height:132px!important;border-radius:20px!important}
+  .premium-profile-top{gap:11px!important}
+}
+@media(min-width:601px){
+  .premium-profile-actions{grid-template-columns:1fr 1fr!important}
+}
+
 </style>
             </head>
             <body>
