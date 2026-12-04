@@ -274,27 +274,17 @@ input,select,textarea{background:#fff!important;color:#10213A!important;border:1
             }
             @media(min-width:601px){main{padding-bottom:112px!important}}
 
-/* Correção definitiva: abas internas não podem aparecer na navegação pública. */
-nav.top-navigation button[data-tab="provider"],
-nav.top-navigation button[data-tab="admin"]{
-  display:none!important;
-  visibility:hidden!important;
-  width:0!important;
-  min-width:0!important;
-  flex:0 0 0!important;
-  pointer-events:none!important;
-}
-nav.top-navigation{display:flex!important;}
-nav.top-navigation button[data-tab="home"],
-nav.top-navigation button[data-tab="search"],
-nav.top-navigation button[data-tab="orders"],
-nav.top-navigation button[data-tab="favorites"],
-nav.top-navigation button[data-tab="profile"]{flex:1 1 0!important;}
-
-            /* Defesa extra: apenas os cinco destinos públicos podem aparecer. */
-            nav.top-navigation > button:not([data-tab="home"]):not([data-tab="search"]):not([data-tab="orders"]):not([data-tab="chat"]):not([data-tab="favorites"]):not([data-tab="profile"]):not([data-tab="provider"]):not([data-tab="admin"]){display:none!important}
-            nav.top-navigation > button[data-tab="provider"], nav.top-navigation > button[data-tab="admin"]{display:none!important}
-
+/* Barra original Chamaê: seis destinos, com áreas restritas controladas pelo JavaScript. */
+nav.top-navigation{display:flex!important;justify-content:space-around!important;align-items:center!important;gap:0!important}
+nav.top-navigation>button{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important}
+nav.top-navigation>button[data-tab="provider"],
+nav.top-navigation>button[data-tab="admin"]{display:none}
+nav.top-navigation>button[data-tab="home"],
+nav.top-navigation>button[data-tab="orders"],
+nav.top-navigation>button[data-tab="favorites"],
+nav.top-navigation>button[data-tab="chat"]{display:flex!important}
+nav.top-navigation button>span:last-child{white-space:normal!important;text-align:center!important}
+ 
 /* Buscar é um atalho para a pesquisa, não uma aba selecionável. */
 nav.top-navigation button[data-focus-search="true"],
 nav.top-navigation button[data-focus-search="true"].active{
@@ -1155,18 +1145,24 @@ main{background:transparent!important}
  .chamae-reference-location{margin:12px auto 0!important}
  .chamae-reference-promo{margin-top:0!important}
 }
+
+/* Barra inferior: proporções consistentes para os botões públicos e restritos. */
+nav.top-navigation{display:flex!important;grid-template-columns:none!important;justify-content:space-around!important;gap:0!important;overflow:visible!important}
+nav.top-navigation>button{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important}
+nav.top-navigation>button[data-tab="provider"],nav.top-navigation>button[data-tab="admin"]{display:none}
+nav.top-navigation>button[data-tab="home"],nav.top-navigation>button[data-tab="orders"],nav.top-navigation>button[data-tab="favorites"],nav.top-navigation>button[data-tab="chat"]{display:flex!important}
+nav.top-navigation>button>span:last-child{display:block!important;white-space:normal!important;text-align:center!important;font-size:inherit!important}
 </style>
             </head>
             <body>
             <header><div class="logo">chama<span>ê</span></div><div class="city">JOINVILLE • SC</div></header>
             <nav aria-label="Navegação principal" class="top-navigation">
             <button data-tab="home" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Início</span></button>
-            <button data-tab="search" data-focus-search="true"><span class="nav-icon" aria-hidden="true">⌕</span><span>Buscar</span></button>
-            <button data-tab="orders"><span class="nav-icon" aria-hidden="true">⊕</span><span>Contratar</span></button>
-            <button data-tab="chat"><span class="nav-icon" aria-hidden="true">▢</span><span>Mensagens</span></button>
-            <button data-tab="profile"><span class="nav-icon" aria-hidden="true">♙</span><span>Perfil</span></button>
-            <button data-tab="provider" id="providerTab" style="display:none"></button>
-            <button data-tab="admin" id="adminTab" style="display:none"></button>
+            <button data-tab="orders"><span class="nav-icon" aria-hidden="true">▣</span><span>Serviços</span></button>
+            <button data-tab="favorites"><span class="nav-icon" aria-hidden="true">♡</span><span>Favoritos</span></button>
+            <button data-tab="chat"><span class="nav-icon" aria-hidden="true">▢</span><span>Chat</span></button>
+            <button data-tab="provider" id="providerTab" style="display:none"><span class="nav-icon" aria-hidden="true">♙</span><span>Profissional</span></button>
+            <button data-tab="admin" id="adminTab" style="display:none"><span class="nav-icon" aria-hidden="true">⚙</span><span>Administração</span></button>
             </nav>
             <main id="app"><p>Carregando Chamaê...</p></main>
             <div id="screenLayer" aria-live="polite"></div>
