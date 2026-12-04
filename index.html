@@ -1142,6 +1142,14 @@ main{background:transparent!important}
  nav.top-navigation button .nav-icon{font-size:23px!important;color:inherit!important;line-height:1!important}
 }
 
+
+@media(max-width:600px){
+ .chamae-reference-home{padding-top:0!important}
+ .chamae-reference-header{margin:0 -12px 11px!important;padding:13px 12px 10px!important;background:#061d49!important;border-radius:0 0 18px 18px!important}
+ .chamae-reference-top{background:transparent!important}
+ .chamae-reference-location{margin:12px auto 0!important}
+ .chamae-reference-promo{margin-top:0!important}
+}
 </style>
             </head>
             <body>
@@ -1331,6 +1339,7 @@ async function home(){
  }
  const first=esc((profile?.full_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'').split(' ')[0]);
  let html=`<div class="chamae-reference-home">
+  <div class="chamae-reference-header">
   <section class="chamae-reference-top">
    <button class="reference-menu-mark" type="button" onclick="showCategoryDirectory=true;render()" aria-label="Abrir categorias">☰</button>
    <div class="chamae-reference-brand-wrap">
@@ -1340,9 +1349,10 @@ async function home(){
    <button class="reference-bell" onclick="tab='notifications';render()" aria-label="Notificações">♧<i></i></button>
   </section>
   <button class="chamae-reference-location" type="button" onclick="tab='profile';render()">📍 Joinville - SC <span>⌄</span></button>
+  </div>
   <section class="chamae-reference-promo">
    <div class="chamae-reference-promo-copy"><h2>Precisa<br>de um serviço?</h2><p>Encontre profissionais<br>verificados na sua região.</p><button onclick="document.querySelector('[data-tab=search]')?.click()">Contratar agora →</button></div>
-   <div class="chamae-reference-promo-person" aria-hidden="true"><img src="./assets/chamae-banner.jpg" alt=""></div>
+   <div class="chamae-reference-promo-person" aria-hidden="true"><img src="./assets/chamae-banner.webp" alt=""></div>
   </section>`;
  if(providersLoadError||servicesLoadError)html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
  const referenceCats=[['Manutenção','🔧'],['Pintura','🖌'],['Elétrica','🔌'],['Hidráulica','🚰'],['Refrigeração','❄'],['Construção','▦'],['Limpeza','▱']];
