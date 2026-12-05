@@ -1,5 +1,5 @@
 
-const CACHE = 'chamae-shell-v15';
+const CACHE = 'chamae-shell-v16';
 
 const CORE = [
   './',
