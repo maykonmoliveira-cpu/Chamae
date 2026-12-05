@@ -1,19 +1,13 @@
 <!doctype html>
             <html lang="pt-BR">
             <head>
-            <meta name="chamae-build" content="2026-12-04-reference-v5">
-            <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-            <meta http-equiv="Pragma" content="no-cache">
-            <meta http-equiv="Expires" content="0">
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-            <meta name="theme-color" content="#071426">
+            <meta name="theme-color" content="#124B91">
             <meta name="apple-mobile-web-app-capable" content="yes">
             <meta name="apple-mobile-web-app-title" content="Chamaê">
             <title>Chamaê — MVP conectado</title>
             <style>
-.premium-provider-photo{object-fit:cover;background:#D9EAFE}.premium-profile-photo{object-fit:cover;display:block}
-
             :root{--blue:#124B91;--orange:#F07822;--bg:#F4F7FB;--muted:#65758B;--line:#E3EAF2;--green:#168653;--red:#B42318}
             *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172B45}
             header{background:#fff;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:4;box-shadow:0 1px 5px #0001}
@@ -28,12 +22,11 @@
             button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}input,select,textarea{touch-action:manipulation}.action{width:100%;border:0;border-radius:12px;padding:13px;background:var(--blue);color:white;font-weight:850;margin-top:9px}
             .secondary{background:#EAF1FA;color:var(--blue)}.orange{background:var(--orange);color:white}.danger{background:#FEECEB;color:var(--red)}
             .link{border:0;background:none;color:var(--orange);font-weight:800;padding:8px 2px}
-            nav.top-navigation{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;background:rgba(255,255,255,.98);border-top:1px solid #DCE6F2;border-bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;padding:7px 8px max(8px,env(safe-area-inset-bottom));z-index:1000;overflow:visible;box-shadow:0 -5px 18px #173A6010}
-            nav.top-navigation button{border:0;background:transparent;color:#74849B;font-size:10px;font-weight:800;padding:5px 1px;white-space:normal;min-width:0;min-height:54px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px}
-            nav.top-navigation button .nav-icon{font-size:21px;line-height:23px;color:inherit}
-            nav.top-navigation button.active{color:#0755C9;background:#EDF4FF;outline:1px solid #BFD7F4}
-            nav.top-navigation button[data-tab="provider"],nav.top-navigation button[data-tab="admin"]{display:none!important}
-            main{padding-top:14px;padding-bottom:112px!important}
+            nav.top-navigation{position:sticky;top:0;left:auto;right:auto;bottom:auto;width:100%;background:#fff;border-top:0;border-bottom:1px solid var(--line);display:flex;justify-content:flex-start;align-items:stretch;gap:5px;padding:7px 8px;z-index:10;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;box-shadow:0 2px 7px #0000000a}
+            nav.top-navigation::-webkit-scrollbar{display:none}
+            nav.top-navigation button{border:0;background:none;color:var(--muted);font-size:10px;font-weight:850;padding:7px 10px;white-space:nowrap;flex:0 0 auto;min-height:48px;min-width:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:11px}
+            nav.top-navigation button .nav-icon{font-size:19px;line-height:21px}
+            nav.top-navigation button.active{color:var(--blue);background:#EDF4FF}
             nav.top-navigation .chamae-notification-badge{position:absolute;top:2px;margin-left:28px}
             main{padding-top:14px;padding-bottom:32px}
             button:disabled{opacity:.48;cursor:not-allowed}
@@ -65,666 +58,18 @@
 .chamae-notification-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:5px;border-radius:99px;background:#e65b35;color:#fff;font-size:11px;font-weight:800;line-height:18px}
 .notification-row{cursor:pointer}
 .notification-row:focus{outline:2px solid var(--primary,#2463a6);outline-offset:2px}
-
-/* CHAMAE PREMIUM B — identidade azul-marinho e ciano */
-:root{
- --blue:#155EEF;--orange:#19D5F2;--bg:#071426;--muted:#A8B8D0;
- --line:#203652;--green:#27C58B;--red:#FF6B72;
- --surface:#10233D;--surface-2:#142B49;--text:#F3F7FF;
- color-scheme:dark;
-}
-html,body{background:var(--bg);color:var(--text)}
-body{background:radial-gradient(ellipse at 50% -20%,#163D70 0%,#071426 58%);color:var(--text)}
-header{background:rgba(7,20,38,.96);color:var(--text);border-bottom:1px solid #1B3658;box-shadow:0 8px 24px #02091466;backdrop-filter:blur(16px)}
-.logo{color:#F5FAFF}.logo span{color:#19D5F2}
-.city,.sub{color:#A8B8D0}
-h1,h2,.name,strong{color:#F3F7FF}
-.card{background:linear-gradient(145deg,#142B49,#0E2038);border:1px solid #254365;color:#F3F7FF;box-shadow:0 10px 24px #02091455}
-input,select,textarea{background:#0B1B30;color:#F3F7FF;border:1px solid #2A4668}
-input::placeholder,textarea::placeholder{color:#8298B6}
-.action{background:linear-gradient(100deg,#155EEF,#087CEB);color:#fff;box-shadow:0 6px 16px #155eef44}
-.secondary{background:#173653;color:#55E5F7;border:1px solid #27617F}
-.orange{background:#19D5F2;color:#062033}
-.link{color:#39DDF3}
-nav.top-navigation{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:rgba(7,20,38,.97);border-top:1px solid #254365;border-bottom:0;box-shadow:0 -8px 28px #02091488;backdrop-filter:blur(18px);justify-content:space-around;gap:2px;overflow-x:auto}
-nav.top-navigation button{color:#91A7C3;min-width:0;flex:1 1 0;padding:7px 3px;font-size:9px}
-nav.top-navigation button .nav-icon{font-size:19px}
-nav.top-navigation button.active{color:#35E1F5;background:#123C59;box-shadow:inset 0 0 0 1px #1B6C8B}
-main{padding-top:18px;padding-bottom:calc(100px + env(safe-area-inset-bottom));}
-.small{display:none}
-.tag{background:#143B59;color:#54E5F7}
-.verified{background:#123D36;color:#65E7B5}
-.chat{background:#183451;color:#F3F7FF}
-.chat.mine{background:#0D5260;color:#E8FCFF}
-.notice{background:#493719;color:#FFE0A0}
-.error{background:#481F2A;color:#FFC5CB}
-.option{background:#10233D;border-color:#2A4668;color:#F3F7FF}
-.option.selected{border:2px solid #19D5F2;background:#123B56}
-.service-row{border-color:#29425F}
-.category-item{background:#10233D;border-color:#294765;color:#F3F7FF}
-.category-item.selected{border:2px solid #19D5F2;background:#123B56}
-.category-arrow{color:#38DFF2}
-.service-icon{background:#143B59;color:#4DE4F5}
-.avatar{background:#173B5D;color:#54E5F7}
-.rating{color:#FFD36A}
-.price{color:#51E2F4}
-#screenLayer{background:var(--bg)}
-#screenLayer .full-screen-view{background:var(--bg)}
-#screenLayer .full-screen-view{background:var(--bg)!important}
-.full-screen-header{background:#0B1B30;color:#F3F7FF;border-bottom:1px solid #254365;box-shadow:0 4px 16px #02091466}
-.full-screen-header button{background:#143B59;color:#51E2F4}
-.full-screen-content{color:#F3F7FF}
-.notification-row:focus{outline:2px solid #19D5F2}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #19D5F2;outline-offset:2px}
-@media(min-width:900px){
- nav.top-navigation{justify-content:center;gap:14px}
- nav.top-navigation button{flex:0 0 100px;font-size:11px}
- main{padding-bottom:120px}
-}
-
-/* CHAMAE PREMIUM B — redesign estrutural da experiência */
-:root{--bg:#071426;--text:#F3F7FF;--muted:#9DB0CA;--line:#233B5A;--surface:#10233D;--surface2:#142B49;--blue:#155EEF;--orange:#19D5F2}
-body{background:#071426!important;color:var(--text)!important}
-header{height:66px;padding:10px 20px!important;background:#08172B!important;border-bottom:1px solid #203957!important;box-shadow:0 8px 26px #02091466!important}
-.logo{font-size:25px!important;letter-spacing:-1.2px}.city{font-size:10px!important;letter-spacing:1.3px}
-main#app{max-width:900px!important;padding:22px 18px 118px!important}
-.premium-hero{position:relative;overflow:hidden;padding:24px 21px;border:1px solid #24517B;border-radius:24px;background:linear-gradient(125deg,#123E77 0%,#102A4C 55%,#10233D 100%);box-shadow:0 18px 42px #02091466;margin:4px 0 22px}
-.premium-hero:after{content:"";position:absolute;width:190px;height:190px;right:-55px;top:-75px;border-radius:50%;border:1px solid #4DE4F555;box-shadow:0 0 0 24px #4DE4F510,0 0 0 48px #4DE4F508}
-.premium-eyebrow{font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;color:#64E9F8;margin:0 0 10px}
-.premium-hero h1{font-size:27px;line-height:1.12;max-width:280px;margin:0 0 9px;color:#fff;font-weight:900;letter-spacing:-.7px}
-.premium-hero p{font-size:13px;line-height:1.5;max-width:285px;color:#C5D8EF;margin:0}
-.premium-search-wrap{position:relative;margin:-2px 0 23px}.premium-search-wrap label{display:block;font-size:12px;font-weight:800;color:#D6E5F8;margin:0 0 8px}
-.premium-search-wrap input{height:54px!important;margin:0!important;padding:0 16px 0 45px!important;border-radius:15px!important;background:#10233D!important;border:1px solid #315477!important;color:#fff!important;box-shadow:0 8px 22px #02091455}
-.premium-search-wrap:before{content:"⌕";position:absolute;left:16px;bottom:7px;font-size:29px;color:#54E4F4;z-index:1}
-.premium-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 1px 12px}.premium-section-head h2{font-size:17px;margin:0;color:#F3F7FF}.premium-section-head span{font-size:11px;color:#91A9C6}
-.premium-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 24px}
-.premium-category{min-height:86px;display:flex;align-items:center;gap:11px;padding:13px 12px;border-radius:16px;background:linear-gradient(145deg,#142B49,#0E2038);border:1px solid #284665;color:#F5F8FF;text-align:left;box-shadow:0 7px 18px #02091433}
-.premium-category .category-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:#123D5B;color:#54E5F7;font-size:22px}
-.premium-category .category-name{font-size:12px;font-weight:850;line-height:1.25}.premium-category .category-arrow{margin-left:auto;color:#4DE2F2;font-size:20px}
-.premium-category:active{transform:scale(.98);border-color:#19D5F2}
-.premium-empty{padding:17px;border-radius:16px;background:#10233D;border:1px dashed #315477;color:#AFC2DA;font-size:13px;line-height:1.5}
-nav.top-navigation{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;height:auto!important;min-height:68px!important;padding:8px 6px calc(8px + env(safe-area-inset-bottom))!important;display:flex!important;justify-content:space-around!important;align-items:center!important;gap:2px!important;background:rgba(6,17,32,.97)!important;border-top:1px solid #294665!important;border-bottom:0!important;box-shadow:0 -9px 28px #02091499!important;backdrop-filter:blur(18px);z-index:100!important}
-nav.top-navigation button{position:relative!important;min-width:0!important;min-height:48px!important;flex:1 1 0!important;padding:5px 2px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:0!important;border-radius:13px!important;background:transparent!important;color:#8EA5C1!important;font-size:9px!important;font-weight:800!important;white-space:normal!important}
-nav.top-navigation button .nav-icon{font-size:19px!important;line-height:21px!important}
-nav.top-navigation button.active{background:#123A58!important;color:#50E2F4!important;box-shadow:inset 0 0 0 1px #1A6687!important}
-nav.top-navigation button.active:before{content:"";position:absolute;top:-8px;width:18px;height:3px;border-radius:4px;background:#27DDF2}
-.card{background:linear-gradient(145deg,#142B49,#0E2038)!important;border:1px solid #284665!important;border-radius:18px!important;color:#F3F7FF!important;box-shadow:0 10px 24px #02091444!important}
-.category-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-.category-item{min-height:82px!important;padding:12px!important;border-radius:15px!important;background:#122943!important;color:#F4F8FF!important;border:1px solid #294968!important}
-input,select,textarea{background:#0B1B30!important;color:#F3F7FF!important;border:1px solid #2A4668!important}
-.action{border-radius:13px!important}.full-screen-header{background:#0B1B30!important;color:#F3F7FF!important}
-@media(min-width:650px){.premium-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}main#app{padding-left:26px!important;padding-right:26px!important}.premium-hero{padding:32px}.premium-hero h1{font-size:32px}}
-@media(max-width:380px){nav.top-navigation button{font-size:8px!important}.premium-hero h1{font-size:24px}}
-
-/* CHAMAE — layout aprovado: referência mobile azul e branco */
-:root{--blue:#0755C9;--orange:#14C6D8;--bg:#F3F7FC;--muted:#66758B;--line:#DCE6F2;--green:#16864E;--text:#10213A}
-html,body{background:#F3F7FC!important;color:#10213A!important}
-body{background:#F3F7FC!important}
-header{height:66px!important;padding:10px 18px!important;background:#fff!important;color:#0A2E67!important;border-bottom:1px solid #E4ECF5!important;box-shadow:0 2px 10px #14365A12!important}
-.logo{font-size:26px!important;color:#0755C9!important}.logo span{color:#12BDD2!important}
-.city{color:#61738D!important;font-size:10px!important}
-main#app{max-width:720px!important;margin:0 auto!important;padding:14px 13px calc(100px + env(safe-area-inset-bottom))!important}
-h1,h2,h3,strong,.name{color:#10213A}
-.sub{color:#687A91!important}
-.card{background:#fff!important;color:#10213A!important;border:1px solid #E0E8F2!important;border-radius:17px!important;box-shadow:0 4px 14px #173A6010!important}
-.card h1,.card h2,.card h3,.card b{color:#10213A!important}
-.premium-hero{position:relative;overflow:hidden;padding:20px 18px 18px!important;margin:3px 0 14px!important;border:0!important;border-radius:22px!important;background:linear-gradient(125deg,#073B91 0%,#0757C9 58%,#0BBBD4 100%)!important;box-shadow:0 12px 24px #0755C933!important}
-.premium-hero:after{content:"";position:absolute;width:180px;height:180px;right:-68px;bottom:-100px;border-radius:50%;background:#12D6E7;opacity:.38;box-shadow:0 0 0 22px #fff1,0 0 0 44px #fff1}
-.premium-eyebrow{color:#B9F8FF!important;font-size:10px!important;font-weight:900;letter-spacing:1.4px}
-.premium-hero h1{position:relative;z-index:1;color:#fff!important;font-size:23px!important;line-height:1.12!important;max-width:290px;margin:0 0 8px!important}
-.premium-hero p{position:relative;z-index:1;color:#E6F4FF!important;font-size:12px!important;line-height:1.4!important;max-width:285px;margin:0!important}
-.premium-greeting{font-size:16px;font-weight:900;color:#10213A;margin:2px 3px 2px}
-.premium-subgreeting{font-size:11px;color:#66758B;margin:0 3px 10px}
-.premium-search-wrap{position:relative;margin:0 0 15px!important}
-.premium-search-wrap label{display:none!important}
-.premium-search-wrap input{height:48px!important;padding:0 42px 0 42px!important;border-radius:15px!important;background:#fff!important;color:#10213A!important;border:1px solid #D7E2EF!important;box-shadow:0 4px 12px #173A6010!important;font-size:13px!important}
-.premium-search-wrap:before{content:"⌕";position:absolute;left:15px;bottom:5px;font-size:28px;color:#0755C9;z-index:1}
-.premium-search-wrap:after{content:"🎙";position:absolute;right:14px;bottom:14px;font-size:15px}
-.premium-section-head{display:flex;align-items:center;justify-content:space-between;margin:17px 2px 10px!important}
-.premium-section-head h2{font-size:15px!important;font-weight:900;margin:0!important;color:#10213A!important}
-.premium-section-head span{font-size:10px;color:#75869B}
-.premium-category-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:0 0 13px!important}
-.premium-category{min-height:76px!important;padding:9px 4px!important;border:1px solid #DFE8F3!important;border-radius:14px!important;background:#fff!important;color:#16345A!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;box-shadow:0 3px 10px #173A600A!important}
-.premium-category .category-icon{width:32px!important;height:32px!important;flex:0 0 32px!important;border-radius:10px!important;background:#EAF3FF!important;color:#0755C9!important;display:grid!important;place-items:center!important;font-size:19px!important}
-.premium-category .category-name{font-size:9px!important;font-weight:850!important;line-height:1.1!important;text-align:center!important}
-.premium-category .category-arrow{display:none!important}
-.premium-category:active{transform:scale(.97);border-color:#0755C9!important}
-.premium-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 13px}
-.premium-shortcut{display:flex;align-items:center;gap:8px;padding:10px 9px;border:1px solid #DFE8F3;border-radius:14px;background:#fff;color:#17365D;text-align:left;min-width:0;box-shadow:0 3px 10px #173A600A}
-.premium-shortcut .shortcut-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#E7F7FA;color:#087BA7;font-size:16px;flex:0 0 31px}
-.premium-shortcut b{font-size:10px;display:block;color:#10213A}
-.premium-shortcut small{display:block;font-size:8px;color:#73849A;margin-top:2px}
-.premium-verified-banner{display:flex;align-items:center;gap:10px;position:relative;overflow:hidden;padding:14px 13px;margin:10px 0 15px;border-radius:17px;background:linear-gradient(115deg,#0755C9,#08B9D1);color:white;box-shadow:0 7px 18px #0755C92A}
-.premium-verified-banner .shield{font-size:25px;flex:0 0 30px}
-.premium-verified-banner b{font-size:13px;color:#fff;display:block}
-.premium-verified-banner span{font-size:10px;line-height:1.35;color:#E9FAFF;display:block;margin-top:3px}
-.premium-verified-banner .banner-art{margin-left:auto;font-size:35px;opacity:.95}
-.premium-empty{padding:15px;border:1px dashed #C7D7E8;border-radius:14px;background:#fff;color:#66758B;font-size:12px;line-height:1.45}
-.premium-provider-card{display:flex;align-items:center;gap:10px;padding:11px;margin:8px 0;background:#fff;border:1px solid #DFE8F3;border-radius:15px;box-shadow:0 3px 10px #173A600A}
-.premium-provider-avatar{width:54px;height:54px;flex:0 0 54px;border-radius:14px;background:linear-gradient(145deg,#D9EBFF,#B8D8FA);display:grid;place-items:center;color:#0755C9;font-size:20px;font-weight:900}
-.premium-provider-info{flex:1;min-width:0}
-.premium-provider-info b{font-size:12px;color:#10213A}
-.premium-provider-info .meta{font-size:9px;color:#6A7C92;margin-top:3px}
-.premium-provider-info .rating{font-size:10px;color:#A66A10;margin-top:4px}
-.premium-provider-actions{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.premium-provider-actions .action{width:auto!important;min-width:78px;margin:0!important;padding:8px 12px!important;font-size:10px!important;border-radius:20px!important}
-.premium-provider-actions .link{font-size:10px}
-.premium-profile-head{position:relative;overflow:hidden;padding:18px;border-radius:20px;background:linear-gradient(125deg,#073B91,#0757C9 62%,#0BBBD4);color:#fff;margin-bottom:13px}
-.premium-profile-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.premium-profile-avatar{width:72px;height:72px;border-radius:19px;background:#D8EBFF;color:#0755C9;display:grid;place-items:center;font-size:27px;font-weight:900;border:3px solid #fff}
-.premium-profile-head h1{color:#fff!important;font-size:19px!important;margin:0 0 4px!important}
-.premium-profile-head p{color:#E2F4FF;font-size:11px;margin:0 0 5px}
-.premium-profile-head .verified{background:#D9F8E8;color:#137547}
-.premium-profile-tabs{display:flex;gap:5px;overflow-x:auto;padding:5px;margin:0 0 12px;background:#fff;border:1px solid #E0E8F2;border-radius:14px}
-.premium-profile-tabs button{border:0;background:transparent;color:#63758D;font-weight:800;font-size:10px;padding:9px 11px;border-radius:20px;white-space:nowrap}
-.premium-profile-tabs button.active{background:#DDF8FC;color:#007E9A}
-.premium-profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.premium-profile-actions .action{margin:0!important;font-size:11px!important;padding:12px 7px!important}
-nav.top-navigation{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;min-height:61px!important;padding:6px 5px calc(6px + env(safe-area-inset-bottom))!important;display:flex!important;justify-content:space-around!important;align-items:center!important;gap:1px!important;background:rgba(255,255,255,.97)!important;border-top:1px solid #DFE7F0!important;border-bottom:0!important;box-shadow:0 -5px 18px #173A6012!important;backdrop-filter:blur(16px);z-index:100!important}
-nav.top-navigation button{min-width:0!important;min-height:46px!important;flex:1 1 0!important;padding:4px 2px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#75849A!important;font-size:9px!important;font-weight:800!important}
-nav.top-navigation button .nav-icon{font-size:17px!important;line-height:20px!important}
-nav.top-navigation button.active{background:#EAF3FF!important;color:#0755C9!important}
-nav.top-navigation button.active:before{display:none!important}
-input,select,textarea{background:#fff!important;color:#10213A!important;border:1px solid #D6E1ED!important}
-.action{background:#0755C9!important;color:#fff!important;box-shadow:0 4px 10px #0755C922!important}
-.secondary{background:#EAF3FF!important;color:#0755C9!important}
-.orange{background:#10BFD2!important;color:#073B55!important}
-.link{color:#0755C9!important}
-.verified{background:#E1F8EB!important;color:#14824C!important}
-.avatar{background:#DCEBFC!important;color:#0755C9!important}
-.full-screen-header{background:#fff!important;color:#10213A!important;border-bottom:1px solid #DFE8F3!important}
-.full-screen-header button{background:#EAF3FF!important;color:#0755C9!important}
-.full-screen-content{color:#10213A!important}
-@media(max-width:390px){.premium-category-grid{gap:6px!important}.premium-category{min-height:70px!important}.premium-category .category-name{font-size:8px!important}}
-
-/* Reference fidelity pass: Chamae approved three-screen mockup */
-.reference-greeting{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 12px;gap:10px}
-.reference-greeting h1{font-size:18px!important;font-weight:900;margin:0 0 3px!important;color:#10213A!important}
-.reference-greeting p{font-size:11px;color:#52657D;margin:0;max-width:260px;line-height:1.3}
-.reference-notification{position:relative;border:0;border-radius:13px;background:#EAF3FF;color:#0755C9;width:40px;height:40px;font-size:20px}
-.reference-notification i{position:absolute;width:7px;height:7px;border-radius:50%;background:#F2A23A;right:8px;top:7px;border:1px solid white}
-.reference-search{height:48px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#fff;border:1px solid #D7E2EF;border-radius:16px;box-shadow:0 4px 12px #173A6010;margin:0 0 13px}
-.reference-search>span:first-child{font-size:25px;color:#183B68}
-.reference-search input{flex:1;min-width:0;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;padding:0!important;height:42px!important;font-size:12px!important}
-.reference-mic{font-size:15px}
-.reference-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
-.reference-category-grid .premium-category{min-height:73px!important;border-radius:13px!important;padding:7px 3px!important}
-.reference-category-grid .category-icon{width:32px!important;height:32px!important;background:#EDF4FF!important;color:#0755C9!important}
-.reference-verified-banner{min-height:92px!important;padding:14px!important;background:linear-gradient(115deg,#0649B5 0%,#0878D6 66%,#10C5D5 100%)!important}
-.reference-verified-banner .banner-art{font-size:48px!important;opacity:.8}
-.premium-provider-card{min-height:94px!important;padding:9px!important;gap:9px!important;border-radius:14px!important}
-.premium-provider-avatar{width:56px!important;height:56px!important;flex-basis:56px!important;border-radius:50%!important;border:2px solid #D8E9FF!important}
-.premium-provider-info b{font-size:12px!important}
-.premium-provider-info .meta{font-size:9px!important}
-.premium-provider-info .rating,.provider-distance{font-size:9px!important;margin-top:3px!important;color:#687A91!important}
-.provider-blue-check{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#1686DF;color:#fff;font-size:9px}
-.premium-provider-info .verified{display:inline-block;font-size:8px!important;padding:2px 6px;border-radius:9px;margin-top:3px}
-.premium-provider-actions .action{min-width:75px!important}
-.full-screen-header{display:flex!important;align-items:center!important;gap:12px!important}
-.category-heading{margin-left:auto;font-size:12px;color:#0755C9;font-weight:800}
-.premium-profile-head{min-height:120px!important}
-.premium-profile-avatar{border-radius:50%!important}
-@media(max-width:390px){.reference-greeting h1{font-size:17px!important}.reference-category-grid .premium-category{min-height:68px!important}}
-/* Final mobile layout safeguards: keep content clear of the fixed five-item navigation. */
-            @media(max-width:600px){
-              main{padding-left:15px;padding-right:15px;padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
-              nav.top-navigation{min-height:68px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
-              nav.top-navigation button{min-height:52px}
-              nav.top-navigation button .nav-icon{font-size:22px;line-height:24px}
-            }
-            @media(min-width:601px){main{padding-bottom:112px!important}}
-
-/* Correção definitiva: abas internas não podem aparecer na navegação pública. */
-nav.top-navigation button[data-tab="provider"],
-nav.top-navigation button[data-tab="admin"]{
-  display:none!important;
-  visibility:hidden!important;
-  width:0!important;
-  min-width:0!important;
-  flex:0 0 0!important;
-  pointer-events:none!important;
-}
-nav.top-navigation{display:flex!important;}
-nav.top-navigation button[data-tab="home"],
-nav.top-navigation button[data-tab="search"],
-nav.top-navigation button[data-tab="orders"],
-nav.top-navigation button[data-tab="favorites"],
-nav.top-navigation button[data-tab="profile"]{flex:1 1 0!important;}
-
-            /* Defesa extra: apenas os cinco destinos públicos podem aparecer. */
-            nav.top-navigation > button:not([data-tab="home"]):not([data-tab="search"]):not([data-tab="orders"]):not([data-tab="favorites"]):not([data-tab="profile"]):not([data-tab="provider"]):not([data-tab="admin"]){display:none!important}
-            nav.top-navigation > button[data-tab="provider"], nav.top-navigation > button[data-tab="admin"]{display:none!important}
-
-/* Buscar é um atalho para a pesquisa, não uma aba selecionável. */
-nav.top-navigation button[data-focus-search="true"],
-nav.top-navigation button[data-focus-search="true"].active{
- background:transparent!important;
- color:inherit!important;
- outline:none!important;
- box-shadow:none!important;
- border-color:transparent!important;
-}
-
-/* Ajuste de fidelidade do layout aprovado — escopo exclusivo da tela inicial */
-main:has(.reference-greeting){
-  background:#F5F8FC!important;color:#142B46!important;
-  padding:16px 15px 112px!important;max-width:720px!important;
-}
-main:has(.reference-greeting) .reference-greeting{margin:4px 1px 14px!important;align-items:center!important}
-main:has(.reference-greeting) .reference-greeting h1{font-size:20px!important;color:#102A4C!important;letter-spacing:-.45px!important}
-main:has(.reference-greeting) .reference-greeting p{font-size:12px!important;color:#657891!important;line-height:1.4!important}
-main:has(.reference-greeting) .reference-notification{width:42px!important;height:42px!important;background:#E8F1FF!important;color:#0755C9!important}
-main:has(.reference-search) .reference-search{height:49px!important;background:#fff!important;border:1px solid #D9E4F1!important;border-radius:15px!important;box-shadow:0 4px 13px #163B650D!important}
-main:has(.reference-greeting) .premium-category-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:0 0 13px!important}
-main:has(.reference-greeting) .premium-category{min-width:0!important;min-height:78px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:6px!important;padding:8px 3px!important;background:#fff!important;border:1px solid #E0E9F3!important;border-radius:14px!important;color:#17365D!important;box-shadow:0 3px 10px #173A6008!important}
-main:has(.reference-greeting) .premium-category .category-icon{width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:11px!important;background:#EAF3FF!important;color:#0755C9!important;font-size:20px!important}
-main:has(.reference-greeting) .premium-category .category-name{font-size:9px!important;line-height:1.15!important;text-align:center!important;color:#294563!important;font-weight:800!important}
-main:has(.reference-greeting) .premium-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:12px 0 14px!important}
-main:has(.reference-greeting) .premium-shortcut{min-width:0!important;background:#fff!important;border:1px solid #E0E9F3!important;border-radius:14px!important;box-shadow:0 3px 10px #173A6008!important}
-main:has(.reference-greeting) .premium-verified-banner{min-height:94px!important;border-radius:16px!important;background:linear-gradient(112deg,#0755C9 0%,#0878D6 68%,#10BFD0 100%)!important;box-shadow:0 7px 18px #0755C922!important}
-main:has(.reference-greeting) .premium-section-head{margin:18px 1px 10px!important}
-main:has(.reference-greeting) .premium-section-head h2{font-size:16px!important;color:#142F50!important}
-main:has(.reference-greeting) .premium-section-head span{color:#74859B!important}
-main:has(.reference-greeting) .premium-provider-card{background:#fff!important;border:1px solid #E0E9F3!important;border-radius:14px!important;box-shadow:0 3px 11px #173A6009!important}
-main:has(.reference-greeting) .premium-provider-info b{color:#142F50!important}
-main:has(.reference-greeting) .premium-provider-info .meta,main:has(.reference-greeting) .premium-provider-info .rating{color:#718198!important}
-header{background:#fff!important;border-bottom:1px solid #E3EAF2!important}
-nav.top-navigation{background:rgba(255,255,255,.98)!important;border-top:1px solid #DCE6F2!important;box-shadow:0 -5px 18px #173A6010!important}
-nav.top-navigation button{color:#74849B!important}
-nav.top-navigation button.active{color:#0755C9!important;background:#EDF4FF!important;outline:1px solid #BFD7F4!important}
-@media(max-width:390px){
- main:has(.reference-greeting) .premium-category-grid{gap:6px!important}
- main:has(.reference-greeting) .premium-category{min-height:72px!important}
- main:has(.reference-greeting) .premium-category .category-name{font-size:8px!important}
-}
-
-/* Chamaê — mockup aprovado: home, profissionais e perfil */
-body{background:#EAF1FB!important;color:#10284D!important}
-body>header{height:54px!important;min-height:54px!important;padding:8px 16px!important;background:linear-gradient(110deg,#06265C,#063B83)!important;border:0!important;color:#fff!important;box-shadow:0 3px 12px #001C4A22!important}
-body>header .logo{font-size:24px!important;font-weight:950!important;letter-spacing:-1.2px!important;color:#fff!important}
-body>header .logo span{color:#14C5D7!important}
-body>header .city{font-size:9px!important;letter-spacing:1.1px!important;color:#D9EBFF!important;font-weight:800!important}
-main#app{max-width:480px!important;margin:0 auto!important;padding:0 10px 88px!important;min-height:calc(100vh - 115px)!important;background:#F2F6FC!important}
-main#app>.reference-greeting{margin:0 -10px!important;padding:13px 13px 8px!important;background:linear-gradient(120deg,#063578 0%,#075BC4 70%,#05BBD2 100%)!important;color:#fff!important}
-main#app>.reference-greeting h1{font-size:17px!important;color:#fff!important;font-weight:900!important}
-main#app>.reference-greeting p{font-size:10px!important;color:#EAF5FF!important;max-width:240px!important}
-main#app>.reference-greeting .reference-notification{width:31px!important;height:31px!important;background:#FFFFFF20!important;color:#fff!important}
-main#app>.reference-search{height:35px!important;margin:0 -10px 8px!important;padding:0 10px!important;border:0!important;border-radius:0 0 16px 16px!important;background:linear-gradient(120deg,#075BC4,#05BBD2)!important;box-shadow:none!important}
-main#app>.reference-search>span:first-child{font-size:18px!important;color:#173B68!important}
-main#app>.reference-search input{height:31px!important;font-size:10px!important}
-main#app>.reference-search .reference-mic{font-size:14px!important}
-main#app .reference-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;margin:0 0 8px!important}
-main#app .premium-category{min-height:47px!important;padding:4px 2px!important;gap:2px!important;border-radius:9px!important;border:1px solid #D8E4F2!important;box-shadow:0 2px 6px #123A700B!important;background:#fff!important}
-main#app .premium-category .category-icon{width:22px!important;height:22px!important;flex:0 0 22px!important;border-radius:6px!important;background:#EAF3FF!important;font-size:14px!important}
-main#app .premium-category .category-name{font-size:8px!important;line-height:1.05!important;color:#16365E!important;font-weight:850!important}
-main#app .premium-shortcuts{gap:5px!important;margin:0 0 8px!important}
-main#app .premium-shortcut{min-height:39px!important;padding:5px!important;gap:5px!important;border-radius:9px!important;border:1px solid #D8E4F2!important}
-main#app .premium-shortcut .shortcut-icon{width:24px!important;height:24px!important;min-width:24px!important;border-radius:6px!important;background:#08B9C9!important;color:#fff!important;font-size:15px!important}
-main#app .premium-shortcut b{font-size:8px!important;color:#10284D!important}
-main#app .premium-shortcut small{font-size:7px!important;line-height:1.1!important}
-main#app .premium-verified-banner{min-height:58px!important;padding:8px 10px!important;margin:0 0 8px!important;border-radius:12px!important;background:linear-gradient(115deg,#0755C9,#0879D5 70%,#05BBD2)!important}
-main#app .premium-verified-banner .shield{font-size:18px!important}
-main#app .premium-verified-banner b{font-size:11px!important}
-main#app .premium-verified-banner span{font-size:8px!important}
-main#app .premium-verified-banner .banner-art{font-size:25px!important}
-main#app .premium-section-head{margin:9px 2px 5px!important}
-main#app .premium-section-head h2{font-size:12px!important}
-main#app .premium-provider-card{gap:6px!important;padding:6px!important;margin:5px 0!important;border-radius:9px!important}
-main#app .premium-provider-avatar{width:37px!important;height:37px!important;flex:0 0 37px!important;border-radius:8px!important;font-size:13px!important}
-main#app .premium-provider-info b{font-size:9px!important}
-main#app .premium-provider-info .meta,main#app .premium-provider-info .rating,main#app .premium-provider-info .provider-distance{font-size:7px!important;margin-top:2px!important}
-main#app .premium-provider-info .verified{font-size:6px!important;padding:2px 4px!important}
-main#app .premium-provider-actions{gap:3px!important}
-main#app .premium-provider-actions .action{min-width:54px!important;padding:5px 7px!important;font-size:7px!important}
-.full-screen-view{max-width:480px!important;margin:0 auto!important;padding-bottom:85px!important;background:#F2F6FC!important}
-.full-screen-header{height:43px!important;min-height:43px!important;padding:5px 10px!important;background:linear-gradient(110deg,#06265C,#0755C9)!important;color:#fff!important;border:0!important}
-.full-screen-header strong{font-size:12px!important;color:#fff!important}
-.full-screen-header button{background:transparent!important;color:#fff!important;font-size:20px!important;padding:4px 8px!important}
-.full-screen-content{padding:8px 10px!important}
-.full-screen-content .premium-provider-card{padding:8px!important;margin:6px 0!important;gap:8px!important}
-.full-screen-content .premium-provider-avatar{width:46px!important;height:46px!important;flex-basis:46px!important}
-.full-screen-content .premium-provider-info b{font-size:11px!important}
-.full-screen-content .premium-provider-info .meta,.full-screen-content .premium-provider-info .rating,.full-screen-content .premium-provider-info .provider-distance{font-size:9px!important}
-.full-screen-content .premium-provider-actions .action{font-size:9px!important;min-width:70px!important}
-.full-screen-content .premium-profile-head{border-radius:14px!important;padding:12px!important;margin-bottom:7px!important}
-.full-screen-content .premium-profile-avatar{width:55px!important;height:55px!important;flex-basis:55px!important;border-radius:12px!important}
-.full-screen-content .premium-profile-head h1{font-size:14px!important}
-.full-screen-content .premium-profile-head p{font-size:8px!important}
-.full-screen-content .premium-profile-tabs{padding:3px!important;margin-bottom:7px!important}
-.full-screen-content .premium-profile-tabs button{font-size:8px!important;padding:7px 8px!important}
-.full-screen-content .card{padding:9px!important;margin:6px 0!important;border-radius:10px!important}
-.full-screen-content .card h2{font-size:11px!important;margin-bottom:4px!important}
-.full-screen-content .card .sub{font-size:8px!important;line-height:1.25!important}
-.full-screen-content .premium-profile-actions{grid-template-columns:1fr!important;gap:5px!important;margin-top:8px!important}
-.full-screen-content .premium-profile-actions .action{font-size:9px!important;padding:8px!important}
-nav.top-navigation{max-width:480px!important;left:50%!important;transform:translateX(-50%)!important;min-height:49px!important;padding:4px 5px calc(4px + env(safe-area-inset-bottom))!important;background:#fff!important}
-nav.top-navigation button{min-height:38px!important;font-size:8px!important;gap:0!important}
-nav.top-navigation button .nav-icon{font-size:14px!important;line-height:16px!important}
-@media(min-width:700px){main#app{box-shadow:0 0 30px #173A6010!important}}
-@media(max-width:390px){main#app .premium-category{min-height:45px!important}main#app .premium-category .category-name{font-size:7px!important}}
-
-
-/* Refinamento visual baseado na referência aprovada */
-main#app .reference-greeting{position:relative!important;overflow:hidden!important;min-height:82px!important;padding:15px 14px 11px!important;background:linear-gradient(125deg,#063477 0%,#0758C5 65%,#06B9D2 100%)!important}
-main#app .reference-greeting:after{content:"";position:absolute;width:190px;height:145px;right:-65px;top:-72px;border-radius:50%;background:linear-gradient(140deg,#08C7D8AA,#19A9E855);transform:rotate(-18deg);pointer-events:none}
-main#app .reference-greeting h1{font-size:18px!important;letter-spacing:-.4px!important}
-main#app .reference-greeting p{font-size:11px!important;line-height:1.35!important;max-width:250px!important}
-main#app .reference-search{height:42px!important;margin-bottom:10px!important;border-radius:0 0 17px 17px!important}
-main#app .reference-search input{height:37px!important;font-size:11px!important}
-main#app .reference-category-grid{gap:7px!important;margin-bottom:10px!important}
-main#app .premium-category{min-height:54px!important;border-radius:11px!important;padding:5px 3px!important}
-main#app .premium-category .category-icon{width:26px!important;height:26px!important;flex-basis:26px!important;font-size:16px!important}
-main#app .premium-category .category-name{font-size:9px!important}
-main#app .premium-shortcuts{gap:7px!important;margin-bottom:10px!important}
-main#app .premium-shortcut{min-height:48px!important;padding:6px!important;border-radius:11px!important;gap:7px!important}
-main#app .premium-shortcut .shortcut-icon{width:29px!important;height:29px!important;min-width:29px!important;font-size:17px!important}
-main#app .premium-shortcut b{font-size:9px!important}
-main#app .premium-shortcut small{font-size:8px!important}
-main#app .premium-verified-banner{min-height:94px!important;padding:12px!important;margin:0 0 11px!important;border-radius:15px!important;gap:9px!important;background:linear-gradient(112deg,#0752C5 0%,#0878D5 62%,#08BBD0 100%)!important}
-main#app .premium-verified-banner .shield{font-size:23px!important;flex-basis:25px!important}
-main#app .premium-verified-banner .banner-copy{position:relative;z-index:2;max-width:62%}
-main#app .premium-verified-banner b{font-size:12px!important}
-main#app .premium-verified-banner span{font-size:9px!important;line-height:1.3!important}
-main#app .premium-verified-banner .banner-art{position:absolute;right:4px;bottom:-8px;width:112px;height:105px;margin:0!important;opacity:1!important}
-main#app .premium-verified-banner .banner-art svg{width:100%;height:100%;display:block}
-main#app .premium-section-head{margin:13px 2px 7px!important}
-main#app .premium-section-head h2{font-size:14px!important;color:#17365D!important}
-main#app .premium-empty-featured{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:14px!important;border:1px solid #DCE6F2!important;background:#fff!important}
-main#app .premium-empty-featured .empty-people{display:flex;align-items:center;padding-left:2px}
-main#app .premium-empty-featured .empty-people span{width:34px;height:34px;display:grid;place-items:center;margin-right:-5px;border:2px solid #fff;border-radius:50%;background:#EAF3FF;font-size:19px}
-main#app .premium-empty-featured>b{font-size:11px;color:#16365E}
-main#app .premium-empty-featured>span{font-size:9px;line-height:1.4;color:#71839A}
-main#app .premium-empty-featured button{font-size:9px!important;padding:7px 11px!important;margin:2px 0 0!important}
-.full-screen-content .premium-provider-card{border-radius:12px!important;padding:9px!important;box-shadow:0 3px 12px #173A6010!important}
-.full-screen-content .premium-provider-avatar{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:10px!important}
-.full-screen-content .premium-profile-head{min-height:104px!important;background:linear-gradient(125deg,#073B91,#0757C9 62%,#0BBBD4)!important}
-.full-screen-content .premium-profile-tabs button.active{background:#DDF8FC!important;color:#007E9A!important}
-
-
-/* Reference layout — telas internas reconstruídas */
-.reference-list-location{display:flex;align-items:center;justify-content:space-between;padding:7px 2px 9px;color:#142F55;font-size:11px;font-weight:800}
-.reference-list-location button{border:0;background:transparent;color:#0755C9;font-size:10px;font-weight:800}
-.reference-list-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
-.reference-list-tools span{display:grid;place-items:center;height:31px;border:1px solid #D8E3F0;border-radius:18px;background:#fff;color:#19365E;font-size:9px;font-weight:800;box-shadow:0 2px 5px #18385B0B}
-.reference-list-category{font-size:13px;font-weight:900;color:#122D55;margin:0 0 7px}
-.reference-professionals-screen .full-screen-content{padding:8px 12px 95px!important}
-.reference-professionals-screen .premium-provider-card{display:grid!important;grid-template-columns:54px minmax(0,1fr) auto!important;align-items:center!important;gap:9px!important;min-height:80px!important;padding:9px!important;margin:7px 0!important;border:1px solid #DCE6F2!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 9px #173A600D!important}
-.reference-professionals-screen .premium-provider-avatar{width:52px!important;height:52px!important;min-width:52px!important;flex:0 0 52px!important;border-radius:50%!important;object-fit:cover!important;border:2px solid #DCEBFA!important}
-.reference-professionals-screen .premium-provider-info b{font-size:11px!important;color:#142C50!important}
-.reference-professionals-screen .premium-provider-info .meta,.reference-professionals-screen .premium-provider-info .rating,.reference-professionals-screen .premium-provider-info .provider-distance{font-size:8px!important;line-height:1.25!important}
-.reference-professionals-screen .premium-provider-info .verified{font-size:7px!important;padding:2px 5px!important}
-.reference-professionals-screen .premium-provider-actions{display:flex!important;flex-direction:column!important;gap:4px!important;align-items:center!important}
-.reference-professionals-screen .premium-provider-actions .action{min-width:66px!important;padding:6px 8px!important;font-size:8px!important;border-radius:14px!important}
-.reference-professionals-screen .premium-provider-actions .link{font-size:16px!important}
-.reference-profile-screen .full-screen-content{padding:9px 12px 100px!important}
-.reference-profile-screen .premium-profile-head{min-height:120px!important;padding:14px!important;border-radius:15px!important;margin-bottom:8px!important;background:linear-gradient(125deg,#06316F 0%,#075BC7 65%,#08BBD2 100%)!important}
-.reference-profile-screen .premium-profile-top{align-items:center!important;gap:10px!important}
-.reference-profile-screen .premium-profile-avatar{width:66px!important;height:66px!important;flex:0 0 66px!important;border-radius:50%!important;object-fit:cover!important;border:3px solid #fff!important}
-.reference-profile-screen .premium-profile-head h1{font-size:14px!important;margin:0 0 4px!important}
-.reference-profile-screen .premium-profile-head p{font-size:9px!important;margin:2px 0!important}
-.reference-profile-screen .premium-profile-head .verified{font-size:8px!important;padding:3px 7px!important}
-.reference-profile-screen .premium-profile-tabs{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:2px!important;padding:4px!important;border-radius:11px!important;margin-bottom:9px!important}
-.reference-profile-screen .premium-profile-tabs button{font-size:8px!important;padding:8px 3px!important}
-.reference-profile-screen .premium-profile-tabs button.active{background:#09BED3!important;color:#fff!important}
-.reference-profile-screen .card{border-radius:11px!important;padding:11px!important;margin:7px 0!important;background:#fff!important;border:1px solid #DFE8F3!important}
-.reference-profile-screen .card h2{font-size:11px!important;color:#142F55!important}
-.reference-profile-screen .card .sub{font-size:9px!important;line-height:1.4!important}
-.reference-profile-screen .premium-profile-actions{grid-template-columns:1fr!important;gap:6px!important;margin-top:10px!important}
-.reference-profile-screen .premium-profile-actions .action{font-size:9px!important;padding:9px!important;border-radius:9px!important}
-.full-screen-header .header-action{margin-left:auto!important;font-size:17px!important}
-@media(min-width:700px){.reference-professionals-screen,.reference-profile-screen{max-width:480px!important;margin:0 auto!important}}
-
-
-/* Home hero rebuilt to match the approved Chamaê reference */
-.reference-hero{margin:-1px -15px 13px;padding:18px 15px 16px;background:linear-gradient(128deg,#06285E 0%,#0752B9 62%,#08BBD0 100%);border-radius:0 0 20px 20px;box-shadow:0 8px 18px #063B8120}
-.reference-hero .reference-greeting{margin:0 0 14px;align-items:center}
-.reference-hero .reference-greeting h1{color:#fff!important;font-size:20px!important}
-.reference-hero .reference-greeting p{color:#DCEBFF!important;font-size:11px!important;max-width:280px}
-.reference-hero .reference-notification{background:#FFFFFF20;color:#fff;border:1px solid #FFFFFF25}
-.reference-hero .reference-notification i{border-color:#0752B9}
-.reference-hero .reference-search{height:43px;margin:0!important;padding:0 11px;background:#fff;border:1px solid #DDE8F5;border-radius:14px;box-shadow:0 4px 12px #001A4530}
-.reference-hero .reference-search>span:first-child{font-size:22px;color:#173B6B}
-.reference-hero .reference-search input{font-size:11px!important;color:#19365C!important}
-.reference-hero .reference-search input::placeholder{color:#8193AD}
-.reference-hero .reference-mic{font-size:15px}
-@media(min-width:700px){.reference-hero{border-radius:18px;margin:0 0 14px}}
-
-
-/* Fix de contraste e composição do painel principal — referência aprovada */
-#app .reference-hero .reference-greeting{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
-#app .reference-hero .reference-greeting h1,
-#app .reference-hero .reference-greeting h1 *{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;text-shadow:none!important}
-#app .reference-hero .reference-greeting p,
-#app .reference-hero .reference-greeting p *{color:#E7F2FF!important;-webkit-text-fill-color:#E7F2FF!important}
-#app .reference-hero .reference-greeting{color:#FFFFFF!important}
-#app .reference-hero .reference-notification{background:#FFFFFF20!important;color:#FFFFFF!important}
-#app .reference-hero .reference-search{background:#FFFFFF!important}
-#app .reference-hero .reference-search input{color:#19365C!important;-webkit-text-fill-color:#19365C!important}
-#app .reference-verified-banner .banner-art{display:none!important}
-#app .reference-verified-banner{min-height:104px!important;grid-template-columns:30px minmax(0,1fr)!important;padding:20px!important}
-#app .reference-verified-banner .banner-copy b{font-size:15px!important}
-#app .reference-verified-banner .banner-copy span{font-size:11px!important}
-
- 
-/* Ajuste fiel à prancha aprovada: marca integrada ao hero da tela inicial */
-body:has(#app .reference-hero)>header{display:none!important}
-main#app:has(.reference-hero){padding-top:0!important}
-main#app .reference-hero{margin:0 -15px 14px!important;padding:14px 15px 16px!important;border-radius:0 0 22px 22px!important;min-height:220px!important}
-.reference-brandbar{display:flex;align-items:center;justify-content:space-between;min-height:42px;margin:0 0 22px;padding:0 1px}
-.reference-brand-logo{font-size:25px;line-height:1;font-weight:950;letter-spacing:-1.3px;color:#fff}
-.reference-brand-logo span{color:#20D5E7}
-.reference-brand-city{font-size:10px;letter-spacing:2px;font-weight:900;color:#E7F5FF}
-main#app .reference-hero .reference-greeting{min-height:64px!important;margin:0 0 15px!important}
-main#app .reference-hero .reference-search{height:48px!important}
-@media(min-width:700px){body:has(#app .reference-hero)>header{display:flex!important}.reference-brandbar{display:none}}
-
-/* Chamaê — implementação consolidada da referência aprovada */
-header{background:linear-gradient(115deg,#063578 0%,#075BC4 68%,#08BBD0 100%)!important;border:0!important;color:#fff!important;box-shadow:0 5px 18px #06357822!important}
-header .logo,header .logo span{color:#fff!important}
-header .city{color:#EAF6FF!important}
-main#app{background:#F3F7FC!important;color:#142B46!important}
-main#app:has(.reference-hero){padding-top:0!important}
-main#app .reference-hero{margin:0 -15px 14px!important;padding:15px 15px 16px!important;border-radius:0 0 20px 20px!important;background:linear-gradient(115deg,#063578 0%,#075BC4 68%,#08BBD0 100%)!important;box-shadow:0 8px 20px #06357820!important}
-main#app .reference-hero .reference-greeting{margin:0 0 14px!important;min-height:65px!important}
-main#app .reference-hero .reference-greeting h1{font-size:20px!important;color:#fff!important}
-main#app .reference-hero .reference-greeting p{font-size:12px!important;line-height:1.4!important;color:#EAF5FF!important}
-main#app .reference-hero .reference-search{height:48px!important;margin:0!important;border-radius:14px!important;background:#fff!important;border:1px solid #E0EAF6!important}
-main#app .reference-hero .reference-search input{color:#17365D!important;font-size:13px!important}
-main#app .reference-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;margin:0 0 15px!important}
-main#app .reference-category-grid .premium-category{min-height:76px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:7px!important;padding:8px 4px!important;border-radius:14px!important;background:#fff!important;border:1px solid #E0E9F3!important;box-shadow:0 3px 10px #173A6009!important}
-main#app .reference-category-grid .category-icon{width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:11px!important;background:#EAF3FF!important;color:#0755C9!important;font-size:20px!important}
-main#app .reference-category-grid .category-name{font-size:10px!important;color:#17365D!important;text-align:center!important}
-main#app .premium-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:0 0 15px!important}
-main#app .premium-shortcut{display:flex!important;align-items:center!important;gap:9px!important;min-height:66px!important;padding:10px!important;border:1px solid #DFE8F3!important;border-radius:14px!important;background:#fff!important;text-align:left!important;box-shadow:0 3px 10px #173A6009!important}
-main#app .premium-shortcut .shortcut-icon{width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border-radius:11px!important;background:#EAF3FF!important;color:#0755C9!important;font-size:19px!important}
-main#app .premium-shortcut b{display:block!important;font-size:11px!important;color:#17365D!important}
-main#app .premium-shortcut small{display:block!important;font-size:9px!important;color:#718198!important;margin-top:3px!important}
-main#app .reference-verified-banner{position:relative!important;display:grid!important;grid-template-columns:36px minmax(0,1fr) 76px!important;align-items:center!important;gap:10px!important;min-height:94px!important;padding:13px!important;margin:0 0 16px!important;border:1px solid #CBE7F4!important;border-radius:16px!important;background:linear-gradient(110deg,#EAF5FF 0%,#E8FAFC 100%)!important;box-shadow:0 5px 14px #173A600D!important}
-main#app .reference-banner-check{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#D5F5E8;color:#087A50;font-size:20px;font-weight:900}
-main#app .reference-verified-banner .banner-copy{position:relative!important;z-index:1;min-width:0}
-main#app .reference-verified-banner .banner-copy b{display:block!important;font-size:12px!important;color:#123D68!important}
-main#app .reference-verified-banner .banner-copy span{display:block!important;margin-top:4px!important;font-size:9px!important;line-height:1.35!important;color:#58718D!important}
-main#app .reference-banner-image{width:76px;height:76px;overflow:hidden;border-radius:13px;border:2px solid #fff;box-shadow:0 3px 10px #123D6822}
-main#app .reference-banner-image img{width:100%;height:100%;object-fit:cover;display:block}
-main#app .reference-banner-mark{width:70px;height:70px;display:grid;place-items:center;border-radius:50%;background:#D9F4F7;color:#087E9A;font-size:36px;font-weight:900}
-main#app .premium-section-head{margin:14px 1px 8px!important}
-main#app .premium-section-head h2{font-size:15px!important;color:#17365D!important}
-.reference-professionals-screen .full-screen-header{background:linear-gradient(115deg,#063578 0%,#075BC4 68%,#08BBD0 100%)!important;color:#fff!important;border:0!important;box-shadow:0 5px 15px #06357822!important}
-.reference-professionals-screen .full-screen-header strong{color:#fff!important}
-.reference-professionals-screen .full-screen-header button{background:#FFFFFF20!important;color:#fff!important;border:1px solid #FFFFFF35!important}
-.reference-professionals-screen .full-screen-content{background:#F3F7FC!important;padding:12px 14px 100px!important}
-.reference-professionals-screen .reference-list-tools span{height:36px!important;border-radius:12px!important;font-size:10px!important;background:#fff!important;color:#17365D!important}
-.reference-professionals-screen .reference-list-category{font-size:15px!important;color:#123D68!important}
-.reference-professionals-screen .premium-provider-card{grid-template-columns:58px minmax(0,1fr) auto!important;min-height:90px!important;padding:11px!important;border-radius:15px!important}
-.reference-professionals-screen .premium-provider-avatar{width:54px!important;height:54px!important;min-width:54px!important;flex-basis:54px!important}
-.reference-professionals-screen .premium-provider-info b{font-size:12px!important}
-.reference-professionals-screen .premium-provider-info .meta,.reference-professionals-screen .premium-provider-info .rating,.reference-professionals-screen .premium-provider-info .provider-distance{font-size:9px!important}
-.reference-professionals-screen .premium-provider-info .verified{font-size:8px!important;padding:3px 6px!important}
-.reference-professionals-screen .premium-provider-actions .action{font-size:9px!important;min-width:72px!important;padding:8px 9px!important}
-.reference-account{max-width:520px;margin:0 auto;padding:4px 0 18px}
-.reference-account-hero{display:flex;align-items:center;gap:14px;padding:20px 17px;margin:0 0 18px;border-radius:19px;background:linear-gradient(115deg,#063578 0%,#075BC4 68%,#08BBD0 100%);box-shadow:0 8px 20px #06357820}
-.reference-account-avatar{width:66px;height:66px;flex:0 0 66px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#0755C9;border:3px solid #D8F5FA;font-size:22px;font-weight:900}
-.reference-account-identity{min-width:0;color:#fff}
-.reference-account-eyebrow{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#BDECF7}
-.reference-account-identity h1{margin:4px 0!important;font-size:18px!important;color:#fff!important;overflow-wrap:anywhere}
-.reference-account-identity p{margin:0 0 7px!important;font-size:10px;color:#EAF5FF;overflow-wrap:anywhere}
-.reference-account-role{display:inline-flex;padding:4px 9px;border-radius:20px;background:#FFFFFF24;color:#fff;font-size:9px;font-weight:800}
-.reference-account-section-title{margin:16px 3px 8px;font-size:13px;font-weight:900;color:#17365D}
-.reference-account-menu{display:grid;gap:8px}
-.reference-account-item{width:100%;display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #DFE8F3;border-radius:14px;background:#fff;text-align:left;color:#17365D;box-shadow:0 3px 10px #173A6008}
-.reference-account-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#EAF3FF;color:#0755C9;font-size:19px}
-.reference-account-item span:nth-child(2){flex:1;min-width:0}
-.reference-account-item b{display:block;font-size:11px;color:#17365D}
-.reference-account-item small{display:block;margin-top:3px;font-size:9px;color:#718198}
-.reference-account-item strong{font-size:22px;color:#0AAFC6}
-.reference-account .card{padding:15px!important;border-radius:15px!important;background:#fff!important;border:1px solid #DFE8F3!important;color:#17365D!important;box-shadow:0 3px 10px #173A6008!important}
-.reference-account .card h2{font-size:13px!important;color:#17365D!important}
-.reference-account .card .sub{font-size:10px!important;color:#718198!important}
-.reference-account .card input{background:#F8FAFD!important;color:#17365D!important;border:1px solid #DCE6F2!important;font-size:14px!important}
-.reference-account-email{font-size:12px;color:#17365D;overflow-wrap:anywhere}
-.reference-account-logout{width:100%;margin-top:12px;padding:13px;border:1px solid #F4CDCD;border-radius:13px;background:#FFF4F4;color:#B42318;font-weight:850}
-.reference-account-note{font-size:9px;line-height:1.45;text-align:center;color:#8291A5;margin:11px 8px}
-@media(max-width:390px){
- main#app .reference-category-grid .premium-category{min-height:68px!important}
- main#app .reference-category-grid .category-name{font-size:9px!important}
- main#app .reference-verified-banner{grid-template-columns:32px minmax(0,1fr) 62px!important;padding:10px!important}
- main#app .reference-banner-image{width:62px;height:62px}
- main#app .reference-banner-mark{width:58px;height:58px;font-size:30px}
- .reference-account-hero{padding:16px 13px}
-}
-
-
-
-/* CSS de acabamento realocado para dentro do elemento style */
-/* Ajustes finais da referência Mockapp — cabeçalho do perfil profissional */
-.reference-profile-screen .premium-profile-head{position:relative;overflow:hidden;min-height:132px!important;padding:16px!important;border-radius:18px!important;background:linear-gradient(125deg,#07316D 0%,#0757C5 67%,#08BBD0 100%)!important}
-.reference-profile-screen .premium-profile-head:after{content:"";position:absolute;width:190px;height:110px;right:-34px;bottom:-62px;border-radius:50%;background:#11C8E0;opacity:.24;pointer-events:none}
-.reference-profile-screen .premium-profile-top{position:relative;z-index:1}
-.reference-profile-screen .premium-profile-identity{min-width:0;color:#fff}
-.reference-profile-screen .premium-profile-identity h1{display:flex;align-items:center;gap:5px;color:#fff!important}
-.reference-profile-screen .profile-blue-check{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#08BFE0;color:#fff;font-size:10px}
-.reference-profile-screen .premium-profile-identity p{color:#EAF5FF!important}
-.reference-profile-screen .premium-profile-identity .profile-rating{font-weight:800;color:#FFE16B!important}
-.reference-profile-screen .premium-profile-head .premium-profile-avatar{background:#DCEBFA;color:#0755C9}
-.reference-profile-screen #profileAbout .profile-fact{display:flex;align-items:center;gap:8px;margin-top:8px;color:#25415F;font-size:12px}
-.reference-profile-screen #profileAbout .profile-fact>span:first-child{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#EAF3FF;color:#0755C9;font-weight:900}
-.reference-profile-screen .premium-profile-actions{display:grid!important;grid-template-columns:1fr!important;gap:7px!important}
-.reference-profile-screen .premium-profile-actions .action{min-height:42px!important;font-size:12px!important;border-radius:11px!important}
-
-/* ETAPA 1 — tela Início: refinamento isolado conforme a primeira tela do Mockapp */
-main#app:has(.reference-hero){padding-left:15px!important;padding-right:15px!important;padding-bottom:104px!important;background:#F2F6FC!important}
-main#app:has(.reference-hero) .reference-hero{padding:15px 14px 16px!important;margin:0 -15px 13px!important;border-radius:0 0 19px 19px!important}
-main#app:has(.reference-hero) .reference-greeting{min-height:62px!important;margin-bottom:12px!important}
-main#app:has(.reference-hero) .reference-greeting h1{font-size:18px!important;font-weight:850!important;letter-spacing:-.35px!important}
-main#app:has(.reference-hero) .reference-greeting p{font-size:10px!important;line-height:1.35!important;max-width:235px!important}
-main#app:has(.reference-hero) .reference-search{height:39px!important;border-radius:13px!important;padding:0 10px!important}
-main#app:has(.reference-hero) .reference-search input{font-size:10px!important}
-main#app:has(.reference-hero) .reference-category-grid{gap:6px!important;margin:0 0 11px!important}
-main#app:has(.reference-hero) .reference-category-grid .premium-category{min-height:62px!important;padding:6px 3px!important;border-radius:11px!important;gap:4px!important}
-main#app:has(.reference-hero) .reference-category-grid .category-icon{width:27px!important;height:27px!important;flex-basis:27px!important;border-radius:8px!important;font-size:17px!important;background:#EAF2FF!important}
-main#app:has(.reference-hero) .reference-category-grid .category-name{font-size:8px!important;font-weight:750!important}
-main#app:has(.reference-hero) .premium-shortcuts{gap:7px!important;margin:0 0 11px!important}
-main#app:has(.reference-hero) .premium-shortcut{min-height:55px!important;padding:7px!important;gap:7px!important;border-radius:11px!important}
-main#app:has(.reference-hero) .premium-shortcut .shortcut-icon{width:28px!important;height:28px!important;flex:0 0 28px!important;font-size:16px!important;border-radius:8px!important}
-main#app:has(.reference-hero) .premium-shortcut b{font-size:9px!important}
-main#app:has(.reference-hero) .premium-shortcut small{font-size:7px!important;line-height:1.2!important}
-main#app:has(.reference-hero) .reference-verified-banner{grid-template-columns:29px minmax(0,1fr) 65px!important;min-height:78px!important;padding:10px!important;margin:0 0 13px!important;border:0!important;border-radius:13px!important;background:linear-gradient(115deg,#073477 0%,#075BC4 70%,#087CA9 100%)!important;box-shadow:0 5px 13px #07347725!important}
-main#app:has(.reference-hero) .reference-banner-check{width:28px!important;height:28px!important;border-radius:9px!important;background:#0BC3D5!important;color:#fff!important;font-size:17px!important}
-main#app:has(.reference-hero) .reference-verified-banner .banner-copy b{font-size:10px!important;color:#fff!important}
-main#app:has(.reference-hero) .reference-verified-banner .banner-copy span{font-size:8px!important;color:#E5F1FF!important}
-main#app:has(.reference-hero) .reference-banner-mark{width:60px!important;height:60px!important;background:#FFFFFF18!important;border:1px solid #FFFFFF35!important;color:#fff!important;font-size:29px!important}
-main#app:has(.reference-hero) .reference-banner-image{width:65px!important;height:65px!important;border:2px solid #fff!important}
-main#app:has(.reference-hero) .premium-section-head{margin:11px 1px 7px!important}
-main#app:has(.reference-hero) .premium-section-head h2{font-size:12px!important}
-
-/* ETAPA 2 — tela Profissionais: composição fiel à segunda tela do Mockapp */
-.reference-professionals-screen{background:#F2F6FC!important}
-.reference-professionals-screen .full-screen-header{min-height:49px!important;padding:0 13px!important;background:linear-gradient(110deg,#073477 0%,#075BC4 72%,#087FAE 100%)!important}
-.reference-professionals-screen .full-screen-header>button:first-child{width:28px!important;height:28px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;background:#FFFFFF18!important;color:#fff!important;font-size:24px!important;line-height:1!important}
-.reference-professionals-screen .full-screen-header strong{font-size:12px!important;font-weight:800!important;letter-spacing:.1px!important}
-.reference-professionals-screen .full-screen-header .header-action{width:29px!important;height:29px!important;display:grid!important;place-items:center!important;border-radius:50%!important;font-size:15px!important}
-.reference-professionals-screen .full-screen-content{padding:8px 10px 100px!important;background:#F2F6FC!important}
-.reference-professionals-screen .reference-list-location{padding:5px 3px 8px!important;font-size:10px!important;color:#1A365B!important}
-.reference-professionals-screen .reference-list-location span{display:flex;align-items:center;gap:4px}
-.reference-professionals-screen .reference-list-location button{font-size:9px!important;color:#075BC4!important}
-.reference-professionals-screen .reference-list-tools{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:0 0 10px!important}
-.reference-professionals-screen .reference-list-tools span{height:29px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;border:1px solid #DCE6F2!important;border-radius:16px!important;background:#fff!important;color:#263F60!important;font-size:9px!important;font-weight:750!important;box-shadow:0 2px 5px #173A6009!important}
-.reference-professionals-screen .reference-list-category{margin:0 2px 7px!important;font-size:12px!important;font-weight:850!important;color:#18375F!important}
-.reference-professionals-screen .premium-provider-card{position:relative!important;display:grid!important;grid-template-columns:48px minmax(0,1fr) 74px!important;align-items:center!important;gap:8px!important;min-height:76px!important;margin:6px 0!important;padding:8px!important;border:1px solid #DCE6F2!important;border-radius:12px!important;background:#fff!important;box-shadow:0 2px 7px #18385B0D!important}
-.reference-professionals-screen .premium-provider-avatar{width:46px!important;height:46px!important;min-width:46px!important;flex:0 0 46px!important;border:2px solid #E2ECF8!important;border-radius:50%!important;background:#EAF2FF!important;color:#0755C9!important;font-size:14px!important;font-weight:850!important}
-.reference-professionals-screen .premium-provider-info{min-width:0!important;align-self:center!important}
-.reference-professionals-screen .premium-provider-info>b{display:flex!important;align-items:center!important;gap:4px!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;font-size:10px!important;font-weight:850!important;color:#18365C!important}
-.reference-professionals-screen .premium-provider-info .provider-blue-check{width:12px!important;height:12px!important;flex:0 0 12px!important;font-size:8px!important}
-.reference-professionals-screen .premium-provider-info .meta{margin-top:1px!important;font-size:8px!important;line-height:1.2!important;color:#435B78!important}
-.reference-professionals-screen .premium-provider-info .rating,.reference-professionals-screen .premium-provider-info .provider-distance{margin-top:2px!important;font-size:7.5px!important;line-height:1.2!important;color:#526780!important}
-.reference-professionals-screen .premium-provider-info .rating{color:#9A7410!important}
-.reference-professionals-screen .premium-provider-info .verified{display:inline-flex!important;align-items:center!important;margin-top:3px!important;padding:2px 5px!important;border-radius:9px!important;background:#DDF6E8!important;color:#087A4B!important;font-size:7px!important;font-weight:850!important}
-.reference-professionals-screen .premium-provider-actions{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important}
-.reference-professionals-screen .premium-provider-actions .link{width:25px!important;height:21px!important;padding:0!important;color:#435A76!important;font-size:17px!important;line-height:1!important}
-.reference-professionals-screen .premium-provider-actions .action{width:70px!important;min-width:0!important;min-height:25px!important;padding:4px 5px!important;border:0!important;border-radius:14px!important;background:linear-gradient(100deg,#0755C5,#087BD0)!important;color:#fff!important;font-size:8px!important;font-weight:850!important;box-shadow:0 2px 5px #0755C52A!important}
-.reference-professionals-screen .premium-empty{margin:12px 0!important;padding:18px 13px!important;border:1px solid #DCE6F2!important;border-radius:13px!important;background:#fff!important;color:#536A84!important;font-size:11px!important;text-align:center!important}
-@media(max-width:360px){
- .reference-professionals-screen .premium-provider-card{grid-template-columns:42px minmax(0,1fr) 66px!important;gap:6px!important;padding:7px!important}
- .reference-professionals-screen .premium-provider-avatar{width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}
- .reference-professionals-screen .premium-provider-actions .action{width:63px!important}
-}
-
-/* ETAPA 3 — Perfil profissional: acabamento isolado conforme a terceira tela do Mockapp */
-.reference-profile-screen{background:#F2F6FC!important}
-.reference-profile-screen .full-screen-header{min-height:48px!important;padding:0 12px!important;background:linear-gradient(110deg,#073477 0%,#075BC4 72%,#087FAE 100%)!important;color:#fff!important}
-.reference-profile-screen .full-screen-header>button:first-child{width:28px!important;height:28px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;background:#FFFFFF18!important;color:#fff!important;font-size:23px!important;line-height:1!important}
-.reference-profile-screen .full-screen-header strong{font-size:12px!important;font-weight:800!important}
-.reference-profile-screen .full-screen-header .header-action{width:29px!important;height:29px!important;display:grid!important;place-items:center!important;border:1px solid #FFFFFF30!important;border-radius:50%!important;background:#FFFFFF18!important;color:#fff!important;font-size:15px!important}
-.reference-profile-screen .full-screen-content{padding:8px 10px 100px!important;background:#F2F6FC!important}
-.reference-profile-screen .premium-profile-head{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:112px!important;margin:0 -10px 8px!important;padding:14px 12px!important;border:0!important;border-radius:0 0 17px 17px!important;background:linear-gradient(120deg,#073477 0%,#075BC4 68%,#087FAE 100%)!important;box-shadow:0 5px 15px #07347720!important}
-.reference-profile-screen .premium-profile-head:after{content:"";position:absolute;z-index:-1;width:190px;height:105px;right:-48px;bottom:-62px;border-radius:50%;background:#13C8DC;opacity:.32;pointer-events:none}
-.reference-profile-screen .premium-profile-top{gap:10px!important;align-items:center!important}
-.reference-profile-screen .premium-profile-avatar{width:66px!important;height:66px!important;min-width:66px!important;flex:0 0 66px!important;border:2px solid #E8F5FF!important;border-radius:18px!important;background:#DCEBFA!important;color:#0755C9!important;font-size:21px!important}
-.reference-profile-screen .premium-profile-identity{min-width:0!important}
-.reference-profile-screen .premium-profile-identity h1{display:flex!important;align-items:center!important;gap:4px!important;margin:0 0 3px!important;color:#fff!important;font-size:14px!important;font-weight:850!important;white-space:nowrap!important}
-.reference-profile-screen .premium-profile-identity>p{margin:0 0 3px!important;color:#E7F3FF!important;font-size:9px!important}
-.reference-profile-screen .premium-profile-identity .profile-rating{color:#FFE16B!important;font-size:9px!important;font-weight:850!important}
-.reference-profile-screen .profile-blue-check{width:13px!important;height:13px!important;flex:0 0 13px!important;font-size:8px!important}
-.reference-profile-screen .premium-profile-head .verified{display:inline-flex!important;margin-top:2px!important;padding:3px 7px!important;border-radius:12px!important;background:#DDF7E9!important;color:#08784A!important;font-size:8px!important;font-weight:850!important}
-.reference-profile-screen .premium-profile-head .link{width:28px!important;height:28px!important;flex:0 0 28px!important;padding:0!important;border:1px solid #FFFFFF45!important;border-radius:50%!important;background:#FFFFFF18!important;color:#fff!important;font-size:17px!important}
-.reference-profile-screen .premium-profile-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:2px!important;margin:0 -2px 10px!important;padding:4px!important;border:1px solid #DFE8F3!important;border-radius:13px!important;background:#fff!important;box-shadow:0 2px 6px #173A6009!important}
-.reference-profile-screen .premium-profile-tabs button{min-width:0!important;padding:8px 2px!important;border-radius:10px!important;color:#60748E!important;font-size:9px!important;font-weight:800!important}
-.reference-profile-screen .premium-profile-tabs button.active{background:#E4F5FF!important;color:#0755C5!important}
-.reference-profile-screen .full-screen-content>.card{margin:0 0 9px!important;padding:12px!important;border:1px solid #DFE8F3!important;border-radius:13px!important;background:#fff!important;box-shadow:0 2px 7px #173A6009!important}
-.reference-profile-screen .full-screen-content>.card h2{margin:0 0 7px!important;color:#17365D!important;font-size:12px!important;font-weight:850!important}
-.reference-profile-screen .full-screen-content>.card .sub{font-size:9px!important;line-height:1.45!important;color:#5D718B!important}
-.reference-profile-screen #profileAbout .profile-fact{margin-top:6px!important;font-size:9px!important;color:#304A68!important}
-.reference-profile-screen #profileAbout .profile-fact>span:first-child{width:21px!important;height:21px!important;flex:0 0 21px!important;border-radius:7px!important;font-size:11px!important}
-.reference-profile-screen #profileServices .service-row{padding:9px 0!important;border-top:1px solid #E8EEF5!important}
-.reference-profile-screen #profileServices .service-row>b{font-size:10px!important;color:#1A385D!important}
-.reference-profile-screen #profileServices .service-row .action{min-height:30px!important;padding:6px 10px!important;border-radius:9px!important;font-size:9px!important}
-.reference-profile-screen #profileReviews,#profilePhotos{scroll-margin-top:12px}
-.reference-profile-screen .full-screen-content>.card:last-child{margin-bottom:8px!important}
-.reference-profile-screen .full-screen-content>.card:last-child label{display:block!important;margin:7px 0 4px!important;font-size:9px!important;color:#506783!important}
-.reference-profile-screen .full-screen-content>.card:last-child input,
-.reference-profile-screen .full-screen-content>.card:last-child select,
-.reference-profile-screen .full-screen-content>.card:last-child textarea{min-height:35px!important;border:1px solid #DCE6F2!important;border-radius:9px!important;font-size:10px!important}
-.reference-profile-screen .premium-profile-actions{display:grid!important;grid-template-columns:1fr!important;gap:6px!important;margin-top:10px!important}
-.reference-profile-screen .premium-profile-actions .action{min-height:38px!important;padding:8px 10px!important;border:1px solid #075BC4!important;border-radius:10px!important;background:#075BC4!important;color:#fff!important;font-size:10px!important;font-weight:850!important}
-.reference-profile-screen .premium-profile-actions .action.secondary{background:#fff!important;color:#075BC4!important}
-@media(max-width:360px){
- .reference-profile-screen .premium-profile-avatar{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important}
- .reference-profile-screen .premium-profile-identity h1{font-size:12px!important}
- .reference-profile-screen .premium-profile-tabs button{font-size:8px!important}
-}
-
 </style>
             </head>
             <body>
             <header><div class="logo">chama<span>ê</span></div><div class="city">JOINVILLE • SC</div></header>
             <nav aria-label="Navegação principal" class="top-navigation">
-            <button data-tab="home" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Início</span></button>
-            <button data-tab="search" data-focus-search="true"><span class="nav-icon" aria-hidden="true">⌕</span><span>Buscar</span></button>
-            <button data-tab="orders"><span class="nav-icon" aria-hidden="true">▣</span><span>Serviços</span></button>
-            <button data-tab="favorites"><span class="nav-icon" aria-hidden="true">♡</span><span>Favoritos</span></button>
-            <button data-tab="profile"><span class="nav-icon" aria-hidden="true">♙</span><span>Perfil</span></button>
-            <button data-tab="provider" id="providerTab" style="display:none"></button>
-            <button data-tab="admin" id="adminTab" style="display:none"></button>
+            <button data-tab="home" class="active"><span class="nav-icon" aria-hidden="true">🏠</span><span>Início</span></button>
+            <button data-tab="orders"><span class="nav-icon" aria-hidden="true">📋</span><span>Serviços</span></button>
+            <button data-tab="favorites"><span class="nav-icon" aria-hidden="true">⭐</span><span>Favoritos</span></button>
+            <button data-tab="chat"><span class="nav-icon" aria-hidden="true">💬</span><span>Chat</span></button>
+            <button data-tab="provider"><span class="nav-icon" aria-hidden="true">🧰</span><span>Profissional</span></button>
+            <button data-tab="admin" id="adminTab" style="display:none"><span class="nav-icon" aria-hidden="true">⚙️</span><span>Administração</span></button>
+            <button data-tab="profile"><span class="nav-icon" aria-hidden="true">👤</span><span>Perfil</span></button>
             </nav>
             <main id="app"><p>Carregando Chamaê...</p></main>
             <div id="screenLayer" aria-live="polite"></div>
@@ -738,7 +83,7 @@ main#app:has(.reference-hero) .premium-section-head h2{font-size:12px!important}
             const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
             const $=id=>document.getElementById(id);
             const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-            let session=null,user=null,profile=null,tab='home',selected=null,selectedServiceId=null,selectedCategory=null,selectedProviderId=null,activeBooking=null,pendingProviderCategory='';
+            let session=null,user=null,profile=null,tab='home',selected=null,selectedServiceId=null,selectedCategory=null,selectedProviderId=null,activeBooking=null;
             let providers=[],services=[],bookings=[],messages=[],notifications=[],ratedBookingIds=[],loyaltyBonuses=[],loyaltyProgress={},bookingPins={};let providersLoadError='',servicesLoadError='';
             let favorites=[];try{favorites=JSON.parse(localStorage.getItem('chamae_favorites')||'[]');if(!Array.isArray(favorites))favorites=[]}catch{favorites=[]}
             let chatRealtime=null,bookingRealtime=null,notificationRealtime=null;
@@ -753,7 +98,7 @@ main#app:has(.reference-hero) .premium-section-head h2{font-size:12px!important}
             function btn(t,fn,k=''){return `<button class="action ${k}" onclick="${fn}">${t}</button>`}
             function notice(s,k='notice'){return `<div class="${k}">${esc(s)}</div>`}
             function dateToday(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-            function icon(c=''){c=String(c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(/diarist|limpeza|faxin/.test(c))return'🧹';if(/manicur|unha/.test(c))return'💅';if(/eletric/.test(c))return'⚡';if(/encan|hidraul/.test(c))return'🔧';if(/cuidador.*pet|pet|animal/.test(c))return'🐶';if(/idoso/.test(c))return'👴';if(/bab|cuidador/.test(c))return'👶';if(/jardin/.test(c))return'🌷';if(/pintor/.test(c))return'🖌️';if(/pedreir|reforma/.test(c))return'🧱';if(/mecan|autom/.test(c))return'🚗';if(/fotograf/.test(c))return'📷';if(/personal/.test(c))return'🏋️';if(/professor.*musica|musica/.test(c))return'🎸';if(/professor|aula/.test(c))return'📚';return'🧰'}
+            function icon(c=''){c=String(c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(/diarist|limpeza|faxin/.test(c))return'🧹';if(/manicur|unha/.test(c))return'💅';if(/eletric/.test(c))return'⚡';if(/encan|hidraul/.test(c))return'🔧';if(/cuidador.*pet|pet|animal/.test(c))return'🐶';if(/idoso/.test(c))return'👴';if(/bab|cuidador/.test(c))return'🧸';if(/jardina/.test(c))return'🌷';if(/pintor/.test(c))return'🖌️';if(/pedreir|reforma/.test(c))return'🧱';if(/mecan|autom/.test(c))return'🚗';if(/fotograf/.test(c))return'📷';if(/personal/.test(c))return'🏋️';if(/professor.*musica|musica/.test(c))return'🎸';if(/professor|aula/.test(c))return'📚';return'🧰'}
             async function clearChannel(ch){if(ch)try{await db.removeChannel(ch)}catch(e){console.warn('Falha ao encerrar canal realtime:',e)}}
             async function clearRealtime(){await Promise.all([clearChannel(chatRealtime),clearChannel(bookingRealtime),clearChannel(notificationRealtime)]);chatRealtime=bookingRealtime=notificationRealtime=null}
             async function loadProfile(){if(!user)return;let{data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;profile=data}
@@ -770,7 +115,7 @@ main#app:has(.reference-hero) .premium-section-head h2{font-size:12px!important}
              }
              profile=data;return profile;
             }
-            async function loadProviders(){let{data,error}=await db.from('providers').select('id,user_id,name,category,categories,area,rating,service_price,half_day_price,full_day_price,about,available,profile_photo_path,show_profile_photo').order('created_at',{ascending:false});if(error){console.warn('Falha ao carregar profissionais:',error);providers=[];providersLoadError=error.message||'Não foi possível carregar os profissionais.'}else{providers=data||[];providersLoadError=''}}
+            async function loadProviders(){let{data,error}=await db.from('providers').select('id,user_id,name,category,area,rating,half_day_price,full_day_price,about,available').order('created_at',{ascending:false});if(error){console.warn('Falha ao carregar profissionais:',error);providers=[];providersLoadError=error.message||'Não foi possível carregar os profissionais.'}else{providers=data||[];providersLoadError=''}}
             async function loadServices(){let{data,error}=await db.from('services').select('*').order('created_at',{ascending:false});if(error){console.warn('Falha ao carregar serviços:',error);services=[];servicesLoadError=error.message||'Não foi possível carregar os serviços.'}else{services=data||[];servicesLoadError=''}}
             async function loadBookings(){if(!user){bookings=[];bookingPins={};bookingsLoadError='';return}let{data,error}=await db.from('bookings').select('*').order('created_at',{ascending:false});if(error){console.warn(error);bookings=[];bookingsLoadError=error.message||'Falha ao carregar contratações.'}else{bookings=data||[];bookingsLoadError='';bookingPins={};const ownIds=bookings.filter(b=>b.client_id===user.id).map(b=>b.id);if(ownIds.length){const pinResult=await db.from('booking_start_pins').select('booking_id,pin').eq('client_id',user.id).in('booking_id',ownIds);if(pinResult.error)console.warn('Não foi possível carregar os PINs do contratante:',pinResult.error);else bookingPins=Object.fromEntries((pinResult.data||[]).map(x=>[x.booking_id,x.pin]));}}}
             async function loadNotifications(){if(!user){notifications=[];return}let{data,error}=await db.from('notifications').select('*').eq('recipient_id',user.id).order('created_at',{ascending:false}).limit(30);if(error){console.warn('Falha ao carregar notificações:',error);notifications=[];notificationLoadError=error.message||'Não foi possível carregar as notificações.'}else{notifications=data||[];notificationLoadError=''}}
@@ -860,97 +205,60 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
             function providerMatchesCategory(provider,category){
              const target=normalizeCategory(category);
              if(!target)return false;
-             const terms=[...(Array.isArray(provider.categories)?provider.categories:[]),provider.category,provider.name,...services.filter(s=>s.provider_id===provider.id&&(s.available===true||s.available===undefined)).flatMap(s=>[s.category,s.title,s.description])].map(normalizeCategory).filter(Boolean);
+             const terms=[provider.category,provider.name,...services.filter(s=>s.provider_id===provider.id&&(s.available===true||s.available===undefined)).flatMap(s=>[s.category,s.title,s.description])].map(normalizeCategory).filter(Boolean);
              return terms.some(term=>term===target||term.startsWith(target+' ')||target.startsWith(term+' ')||term.includes(target)||target.includes(term));
             }
             function providerMatchesSearch(provider,query=''){
              const q=normalizeCategory(query);
              if(!q)return true;
-             const terms=[provider.name,provider.area,...(Array.isArray(provider.categories)?provider.categories:[]),provider.category,...services.filter(s=>s.provider_id===provider.id&&s.available===true).flatMap(s=>[s.title,s.category,s.description])].map(normalizeCategory).filter(Boolean);
+             const terms=[provider.name,provider.area,provider.category,...services.filter(s=>s.provider_id===provider.id&&s.available===true).flatMap(s=>[s.title,s.category,s.description])].map(normalizeCategory).filter(Boolean);
              return terms.some(term=>term.includes(q));
             }
-            function publicProviderPhoto(p,extraClass=''){if(p?.show_profile_photo&&p?.profile_photo_path){const u=db.storage.from('profile-photos').getPublicUrl(p.profile_photo_path).data.publicUrl;return `<img class="${extraClass}" src="${esc(u)}" alt="Foto de ${esc(p.name||'profissional')}" loading="lazy">`}return ''}
-function providerCard(p){
- const cats=Array.isArray(p.categories)&&p.categories.length?p.categories:[p.category].filter(Boolean);
- const initials=String(p.name||'').trim().split(/\\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'P';
- const distance=p.distance_label||p.distance||p.area||'Joinville';
- return `<article class="premium-provider-card">${p.show_profile_photo&&p.profile_photo_path?publicProviderPhoto(p,'premium-provider-avatar premium-provider-photo'): `<div class="premium-provider-avatar" aria-label="Foto não cadastrada">${esc(initials)}</div>`}<div class="premium-provider-info"><b>${esc(p.name)} <span class="provider-blue-check">✓</span></b><div class="meta">${esc(cats[0]||'Profissional')}</div><div class="rating">★ ${Number(p.rating)>0?Number(p.rating).toFixed(1):'Novo'} ${Number(p.review_count)>0?'('+Number(p.review_count)+' avaliações)':''}</div><div class="provider-distance">⌖ ${esc(distance)}</div><span class="verified">✓ Verificado</span></div><div class="premium-provider-actions"><button class="link" aria-label="Favoritar" onclick="toggleFavorite(${arg(p.id)})">${favorites.includes(p.id)?'♥':'♡'}</button><button class="action" onclick="selectProvider(${arg(p.id)})">Contratar</button></div></article>`;
-}
-async function home(){
- if(!user)return authView();
- const q=(window.searchQuery||'').trim();
- const cats=[...new Set([...BASE_CATEGORIES,...providers.flatMap(p=>[...(Array.isArray(p.categories)?p.categories:[]),p.category]).filter(Boolean),...services.filter(s=>s.available===true).map(s=>s.category).filter(Boolean)])];
- if(selected){
-  const p=providers.find(x=>x.id===selected);
-  if(p&&p.available===true){const detail=await providerDetail(p);return `<section class="full-screen-view reference-profile-screen"><div class="full-screen-header"><button aria-label="Voltar" onclick="selected=null;selectedServiceId=null;render()">‹</button><strong>Perfil profissional</strong><button class="header-action" aria-label="Compartilhar" onclick="navigator.share?.({title:'Perfil no Chamaê',url:location.href})">↗</button></div><div class="full-screen-content">${detail}</div></section>`;}
-  selected=null;selectedServiceId=null;
- }
- if(selectedCategory){
-  let list=providers.filter(p=>p.available===true&&providerMatchesCategory(p,selectedCategory)&&providerMatchesSearch(p,q));
-  list=await verifiedProviders(list);
-  const results=list.length?list.map(providerCard).join(''):'<div class="premium-empty">Ainda não encontramos profissionais verificados nesta categoria.</div>';
-  const registrationCard=profile?.role==='prestador'?card(`<h2>Cadastrar serviço</h2><p class="sub">Oferece serviços nesta categoria?</p><button class="action" onclick="openCategoryServiceRegistration(${arg(selectedCategory)})">+ Cadastrar serviço</button>`):'';
-  return `<section class="full-screen-view reference-professionals-screen"><div class="full-screen-header"><button aria-label="Voltar" onclick="selectedCategory=null;selected=null;render()">‹</button><strong>Profissionais</strong><button class="header-action" aria-label="Compartilhar" onclick="navigator.share?.({title:'Profissionais no Chamaê',url:location.href})">↗</button></div><div class="full-screen-content"><div class="reference-list-location"><span>⌖ Joinville - SC</span><button onclick="tab='profile';render()">Alterar</button></div><div class="reference-list-tools" aria-label="Critérios da lista"><span>☷ Filtrar</span><span>⇅ Ordenar</span><span>☆ Avaliação</span></div><div class="reference-list-category">${esc(selectedCategory)}</div>${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${registrationCard}${results}</div></section>`;
- }
- const first=esc((profile?.full_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'').split(' ')[0]);
- let html=`<section class="reference-hero"><div class="reference-brandbar"><div class="reference-brand-logo">chama<span>ê</span></div><div class="reference-brand-city">JOINVILLE · SC</div></div><div class="reference-greeting"><div><h1>Olá, ${first}! 👋</h1><p>Encontre profissionais de confiança para o que você precisa.</p></div><button class="reference-notification" onclick="tab='notifications';render()" aria-label="Notificações">♧<i></i></button></div>
- <div class="reference-search"><span>⌕</span><input id="providerSearch" placeholder="Qual serviço você precisa?" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)"><span class="reference-mic">🎙</span></div></section>`;
- if(providersLoadError||servicesLoadError)html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
- const referenceCats=[['Reformas','🛠️'],['Elétrica','⚡'],['Hidráulica','🚰'],['Pintura','🖌️'],['Climatização','❄️'],['Montagem','🔧'],['Jardinagem','🌿']];
- const visibleCats=q?cats.filter(c=>normalizeCategory(c).includes(normalizeCategory(q))||providers.some(p=>providerMatchesCategory(p,c)&&providerMatchesSearch(p,q))):referenceCats.map(x=>x[0]);
- const catItems=visibleCats;
- html+=`<div class="premium-category-grid reference-category-grid">${catItems.map(c=>`<button class="premium-category" onclick="openCategory(${arg(c)})"><span class="category-icon">${q?icon(c):referenceCats.find(x=>x[0]===c)?.[1]}</span><span class="category-name">${esc(c)}</span></button>`).join('')}${!q?'<button class="premium-category" data-target="providerSearch" onclick="document.getElementById(this.dataset.target).focus()"><span class="category-icon">▦</span><span class="category-name">Ver mais</span></button>':''}</div>`;
- html+=`<div class="premium-shortcuts"><button class="premium-shortcut" onclick="tab='favorites';render()"><span class="shortcut-icon">♡</span><span><b>Favoritos</b><small>Seus profissionais salvos</small></span></button><button class="premium-shortcut" onclick="tab='orders';render()"><span class="shortcut-icon">▣</span><span><b>Meus Serviços</b><small>Acompanhe seus agendamentos</small></span></button></div>`;
- const bannerProvider=providers.find(p=>p.available===true&&p.show_profile_photo&&p.profile_photo_path);
- const bannerPhoto=bannerProvider?publicProviderPhoto(bannerProvider,'reference-banner-photo'):'';
- html+=`<div class="premium-verified-banner reference-verified-banner"><div class="reference-banner-check">✓</div><div class="banner-copy"><b>Profissionais Verificados</b><span>Mais segurança, qualidade e confiança para contratar.</span></div>${bannerPhoto?'<div class="reference-banner-image">'+bannerPhoto+'</div>':'<div class="reference-banner-mark" aria-hidden="true">✓</div>'}</div>`;
- if(q){
-  const list=await verifiedProviders(providers.filter(p=>p.available===true&&providerMatchesSearch(p,q)));
-  html+=`<div class="premium-section-head"><h2>Resultados da busca</h2><span>${list.length} encontrados</span></div>`;
-  html+=list.length?list.map(providerCard).join(''):'<div class="premium-empty">Nenhum profissional verificado encontrado. Experimente outro termo.</div>';
- }else{
-  const featured=await verifiedProviders(providers.filter(p=>p.available===true).slice(0,3));
-  html+=`<div class="premium-section-head"><h2>Profissionais em destaque</h2><span>Verificados</span></div>`;
-  html+=featured.length?featured.map(providerCard).join(''):'<div class="premium-empty premium-empty-featured"><div class="empty-people" aria-hidden="true"><span>👨🏻‍🔧</span><span>👩🏽‍🔧</span><span>👨🏾‍💼</span></div><b>Estamos preparando sua lista de profissionais</b><span>Assim que profissionais cadastrarem serviços e ficarem disponíveis, os perfis aparecerão aqui.</span><button class="secondary" onclick="document.querySelector(\'[data-tab=search]\').click()">Explorar categorias</button></div>';
- }
- return html;
-}
-function searchAndRender(input){window.searchQuery=input.value;const start=input.selectionStart,end=input.selectionEnd;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(async()=>{await render();const next=$('providerSearch');if(next){next.focus({preventScroll:true});try{next.setSelectionRange(start,end)}catch(_){}}},180)}
+            function providerCard(p){let count=services.filter(s=>s.provider_id===p.id&&s.available===true).length;return card(`<div class="row"><div class="avatar">${icon(p.category)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${esc(p.category)} · ${esc(p.area||'Joinville')}</div><div class="rating">${Number(p.rating)>0?'★ '+Number(p.rating).toFixed(1):'Sem avaliações'}</div>${p._verified?'<span class="verified">✓ Perfil Verificado</span>':''}</div></div><div class="between"><span class="price">${count} serviço(s)</span><button class="link" onclick="toggleFavorite(${arg(p.id)})">${favorites.includes(p.id)?'♥ Salvo':'♡ Favoritar'}</button><button class="link" onclick="selectProvider(${arg(p.id)})">Ver serviços ›</button></div>`)}
+            async function home(){
+             if(!user)return authView();
+             const q=(window.searchQuery||'').trim();
+             const cats=[...new Set([...BASE_CATEGORIES,...providers.map(p=>p.category).filter(Boolean),...services.filter(s=>s.available===true).map(s=>s.category).filter(Boolean)])];
+             if(selected){
+              const p=providers.find(x=>x.id===selected);
+              if(p&&p.available===true){
+               const detail=await providerDetail(p);
+               return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selected=null;selectedServiceId=null;render()">← Voltar</button><strong>Perfil do profissional</strong></div><div class="full-screen-content">${detail}</div></section>`;
+              }
+              selected=null;selectedServiceId=null;
+             }
+             if(selectedCategory){
+              let list=providers.filter(p=>p.available===true&&providerMatchesCategory(p,selectedCategory)&&providerMatchesSearch(p,q));
+              list=await verifiedProviders(list);
+              const results=list.length?list.map(providerCard).join(''):card('<p class="sub">Não encontramos profissionais verificados nesta categoria. Confira se há profissionais cadastrados, disponíveis e com verificação aprovada no Chamaê.</p>');
+              return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selectedCategory=null;selected=null;render()">← Voltar</button><strong>${icon(selectedCategory)} ${esc(selectedCategory)}</strong></div><div class="full-screen-content">${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${results}</div></section>`;
+             }
+             let html=`<h1>Encontre profissionais</h1><p class="sub">Escolha uma categoria e encontre profissionais em Joinville e região.</p><input id="providerSearch" placeholder="Buscar serviço, profissional ou bairro" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)">`;
+             if(providersLoadError||servicesLoadError){
+              html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
+             }
+             html+=`<div class="category-list">${cats.filter(c=>!q||normalizeCategory(c).includes(normalizeCategory(q))||providers.some(p=>providerMatchesCategory(p,c)&&providerMatchesSearch(p,q))).map(c=>`<button class="category-item" onclick="openCategory(${arg(c)})"><span class="category-icon">${icon(c)}</span>${esc(c)}<span class="category-arrow">›</span></button>`).join('')}</div>`;
+             const matches=providers.filter(p=>p.available===true&&providerMatchesSearch(p,q));
+             if(q){
+              const verified=await verifiedProviders(matches);
+              html+='<h2>Resultados da busca</h2>';
+              html+=verified.length?verified.map(providerCard).join(''):card('<p class="sub">Nenhum profissional verificado encontrado para essa busca.</p>');
+             }else{
+              html+=card('<p class="sub">Selecione uma categoria para visualizar os profissionais correspondentes.</p>');
+             }
+             return html;
+            }
+            function searchAndRender(input){window.searchQuery=input.value;const start=input.selectionStart,end=input.selectionEnd;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(async()=>{await render();const next=$('providerSearch');if(next){next.focus({preventScroll:true});try{next.setSelectionRange(start,end)}catch(_){}}},180)}
             function openCategory(c){
              selectedCategory=c;selected=null;selectedServiceId=null;tab='home';
              const layer=$('screenLayer');
              if(layer&&layer.parentElement!==document.body)document.body.appendChild(layer);
              render();
             }
-            async function openCategoryServiceRegistration(category){
-             if(!user)return alert('Entre na sua conta para cadastrar serviços.');
-             if(profile?.role!=='prestador')return alert('Esta opção é exclusiva para contas profissionais. Entre com uma conta do tipo “Quero oferecer serviços”.');
-             const mine=providers.filter(p=>p.user_id===user.id);
-             const chosen=mine.find(p=>p.category===category||(Array.isArray(p.categories)&&p.categories.includes(category)));
-             pendingProviderCategory=category;
-             selectedProviderId=chosen?.id||null;
-             tab='provider';await render();
-             if(chosen)newServiceForm(chosen.id,category);else newProviderForm(category);
-            }
             function closeFullScreen(){selected=null;selectedServiceId=null;selectedCategory=null;render()}
             function selectProvider(id){selected=id;selectedServiceId=null;render()}
             function selectService(pid,sid){selected=pid;selectedServiceId=sid;render()}
-            async function providerDetail(p){
- let verified=!!p.available&&await isVerified(p.id);
- if(!verified)return card(`<button class="link" onclick="selected=null;render()">‹ Voltar</button><h2>Perfil indisponível</h2><p class="sub">Este profissional não está disponível para novas solicitações no momento.</p>`);
- let list=services.filter(s=>s.provider_id===p.id&&s.available===true);
- let chosenService=list.find(x=>x.id===selectedServiceId);
- let bookingOptions=chosenService?[['single','Serviço por unidade',chosenService.price],['half','Meia diária (4 horas)',chosenService.half_day_price],['full','Diária completa (8 horas)',chosenService.full_day_price]].filter(x=>x[2]!==null&&x[2]!==undefined&&x[2]!==''&&Number(x[2])>0):[];
- const initials=String(p.name||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'P';
- return `<section class="premium-profile-head"><div class="premium-profile-top">${p.show_profile_photo&&p.profile_photo_path?publicProviderPhoto(p,'premium-profile-avatar premium-profile-photo'):`<div class="premium-profile-avatar">${esc(initials)}</div>`}<div class="premium-profile-identity"><h1>${esc(p.name)} <span class="profile-blue-check" aria-label="Perfil verificado">✓</span></h1><p>${esc(p.category||'Profissional')}</p><p class="profile-rating">★ ${Number(p.rating)>0?Number(p.rating).toFixed(1):'Novo'} ${Number(p.review_count)>0?'('+Number(p.review_count)+' avaliações)':''}</p><span class="verified">✓ Verificado</span></div><button class="link" style="margin-left:auto;color:#fff!important" onclick="toggleFavorite(${arg(p.id)});render()" aria-label="Adicionar aos favoritos">${favorites.includes(p.id)?'♥':'♡'}</button></div></section>
- <div class="premium-profile-tabs"><button class="active" onclick="document.getElementById('profileAbout').scrollIntoView({behavior:'smooth'})">Sobre</button><button onclick="document.getElementById('profileServices').scrollIntoView({behavior:'smooth'})">Serviços</button><button onclick="document.getElementById('profileReviews').scrollIntoView({behavior:'smooth'})">Avaliações</button><button onclick="document.getElementById('profilePhotos').scrollIntoView({behavior:'smooth'})">Fotos</button></div>
- <section class="card" id="profileAbout"><h2>Sobre o profissional</h2><p class="sub">${esc(p.about||'Profissional disponível para atendimento na região informada.')}</p><div class="profile-fact"><span>⌖</span><span>Atende em ${esc(p.area||'Joinville')} - SC</span></div><div class="profile-fact"><span>♢</span><span>Profissional verificado pelo Chamaê</span></div></section>
- <section class="card" id="profileServices"><h2>Serviços disponíveis</h2>${list.map(s=>{let opts=[['single','Serviço avulso',s.price],['half','Meia diária (4 horas)',s.half_day_price],['full','Diária completa (8 horas)',s.full_day_price]].filter(x=>Number(x[2])>0);return `<div class="service-row"><b>${esc(s.title)}</b><p class="sub">${esc(s.description||s.category||'')}</p><p class="sub">${opts.map(x=>x[1]+': '+money(x[2])).join(' · ')||'Preço não definido'}</p><button class="action secondary" ${opts.length?'':'disabled'} onclick="selectService(${arg(p.id)},${arg(s.id)})">${selectedServiceId===s.id?'Selecionado':'Selecionar serviço'}</button></div>`}).join('')||'<p class="sub">Nenhum serviço disponível.</p>'}</section>
- <section class="card" id="profileReviews"><h2>Avaliações</h2><p class="sub">★ ${Number(p.rating)>0?Number(p.rating).toFixed(1):'Ainda sem avaliações registradas'}</p></section>
- <section class="card" id="profilePhotos"><h2>Fotos</h2><p class="sub">As fotos serão exibidas aqui quando o profissional cadastrar imagens autorizadas.</p></section>
- <section class="card"><h2>Solicitar contratação</h2><p class="sub">Escolha um serviço e uma modalidade disponível.</p><label class="sub" for="bookingDuration">Modalidade e valor</label><select id="bookingDuration" onchange="updateBookingPrice()" ${bookingOptions.length?'':'disabled'}>${bookingOptions.map(x=>'<option value="'+x[0]+'">'+x[1]+' — '+money(x[2])+'</option>').join('')||'<option value="">Selecione primeiro um serviço com preço cadastrado</option>'}</select><p id="bookingPricePreview" class="notice">${bookingOptions.length?'Valor selecionado: '+money(bookingOptions[0][2]):'Selecione um serviço para ver os valores disponíveis.'}</p><label class="sub">Data</label><input id="serviceDate" type="date" min="${dateToday()}"><label class="sub">Horário</label><input id="serviceTime" type="time"><textarea id="serviceNotes" placeholder="Observações"></textarea><div class="premium-profile-actions">${btn('▣ Solicitar serviço','createBooking()')}${btn('☏ Conversar','tab=\'chat\';render()','secondary')}</div></section>`;
-}
-function updateBookingPrice(){const p=providers.find(x=>x.id===selected),s=services.find(x=>x.id===selectedServiceId&&x.provider_id===p?.id),duration=$('bookingDuration')?.value,raw=s?(duration==='half'?s.half_day_price:duration==='full'?s.full_day_price:s.price):null,el=$('bookingPricePreview');if(el)el.textContent=raw!==null&&raw!==undefined&&raw!==''&&Number(raw)>0?'Valor selecionado: '+money(raw):'Esta modalidade não possui preço cadastrado.';}
+            async function providerDetail(p){let verified=!!p.available&&await isVerified(p.id);if(!verified)return card(`<button class="link" onclick="selected=null;render()">‹ Voltar</button><h2>Perfil indisponível</h2><p class="sub">Este profissional não está disponível para novas solicitações no momento.</p>`);let list=services.filter(s=>s.provider_id===p.id&&s.available===true);return card(`<button class="link" onclick="selected=null;render()">‹ Voltar</button><div class="row"><div class="avatar">${icon(p.category)}</div><div><h1>${esc(p.name)}</h1><p class="sub">${esc(p.category)} · ${esc(p.area||'Joinville')}</p><div class="rating">${Number(p.rating)>0?'★ '+Number(p.rating).toFixed(1):'Sem avaliações'}</div>${verified?'<span class="verified">✓ Perfil Verificado</span>':''}</div></div><p class="sub">${esc(p.about||'')}</p><h2>Serviços disponíveis</h2>${list.map(s=>{let opts=[['single','Serviço avulso',s.price],['half','Meia diária (4 horas)',s.half_day_price],['full','Diária completa (8 horas)',s.full_day_price]].filter(x=>Number(x[2])>0);return `<div class="service-row"><div class="row"><span class="service-icon" aria-hidden="true">${icon(s.category||s.title)}</span><b>${esc(s.title)}</b></div><p class="sub">${esc(s.description||s.category||'')}</p><p class="sub">${opts.map(x=>x[1]+': '+money(x[2])).join(' · ')||'Preço não definido'}</p><button class="action" ${opts.length?'':'disabled'} onclick="selectService(${arg(p.id)},${arg(s.id)})">${selectedServiceId===s.id?'Selecionado':'Selecionar serviço'}</button></div>`}).join('')||'<p class="sub">Nenhum serviço disponível.</p>'}<h2>Solicitar contratação</h2><label class="sub">Modalidade</label><select id="bookingDuration"><option value="single">Serviço avulso</option><option value="half">Meia diária (4 horas)</option><option value="full">Diária completa (8 horas)</option></select><label class="sub">Data</label><input id="serviceDate" type="date" min="${dateToday()}"><label class="sub">Horário</label><input id="serviceTime" type="time"><textarea id="serviceNotes" placeholder="Observações"></textarea><p class="notice">A solicitação depende do aceite do profissional. Somente modalidades com preço cadastrado podem ser contratadas.</p>${btn('Solicitar serviço','createBooking()')}`)}
             function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem('chamae_favorites',JSON.stringify(favorites))}catch(e){console.warn('Não foi possível salvar favoritos neste aparelho:',e);alert('O navegador bloqueou o armazenamento local. Seus favoritos podem não ficar salvos após fechar a página.')}render()}
             async function createBooking(){
              if(!user)return alert('Entre na sua conta.');
@@ -982,17 +290,7 @@ function updateBookingPrice(){const p=providers.find(x=>x.id===selected),s=servi
             function durationLabel(d){return({single:'Serviço avulso',half:'Meia diária · até 4 horas',full:'Diária completa · até 8 horas'})[d]||d||'Modalidade não informada'}
             function timeline(b){return[['Solicitado',b.created_at],['Aceito',b.accepted_at],['Iniciado',b.started_at],['Concluído',b.completed_at],['Cancelado',b.cancelled_at],['Recusado',b.rejected_at]].filter(x=>x[1]).map(x=>`<div class="sub">• ${x[0]}: ${new Date(x[1]).toLocaleString('pt-BR')}</div>`).join('')}
             function canAccessBooking(b){return !!user&&!!b&&(b.client_id===user.id||providers.some(p=>p.id===b.provider_id&&p.user_id===user.id))}
-            function bookingActions(b){let isP=providers.some(p=>p.id===b.provider_id&&p.user_id===user.id),isC=b.client_id===user.id,h='';if(isP&&b.status==='pending')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'accepted')">Aceitar serviço</button><button class="action secondary" onclick="changeStatus(${arg(b.id)},'rejected')">Rejeitar serviço</button>`;if(isP&&b.status==='accepted')h+=`<label class="sub" for="start-pin-${esc(b.id)}">Digite o PIN de 6 dígitos fornecido pelo contratante</label><input id="start-pin-${esc(b.id)}" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="PIN de início"><button class="action orange" onclick="validateBookingStartPin(${arg(b.id)})">Validar PIN e iniciar serviço</button>`;if(isP&&b.status==='in_progress')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'completed')">Concluir atendimento</button>`;if(isC&&['pending','accepted'].includes(b.status))h+=`<button class="action secondary" onclick="changeStatus(${arg(b.id)},'cancelled')">Cancelar solicitação</button>`;if(b.status==='cancelled'&&(isC||isP))h+=`<button class="action danger" onclick="deleteCancelledBooking(${arg(b.id)})">Excluir serviço cancelado</button>`;return h}
-            async function deleteCancelledBooking(id){
-             if(!user)return alert('Entre na sua conta novamente.');
-             const booking=bookings.find(b=>b.id===id);
-             if(!booking||booking.status!=='cancelled'||!canAccessBooking(booking))return alert('Somente participantes podem excluir uma contratação cancelada.');
-             if(!confirm('Excluir esta contratação cancelada do histórico? Esta ação não pode ser desfeita.'))return;
-             const{error}=await db.from('bookings').delete().eq('id',id);
-             if(error){console.error('Erro ao excluir contratação cancelada:',error);return alert('Não foi possível excluir: '+error.message);}
-             bookings=bookings.filter(b=>b.id!==id);
-             await render();
-            }
+            function bookingActions(b){let isP=providers.some(p=>p.id===b.provider_id&&p.user_id===user.id),isC=b.client_id===user.id,h='';if(isP&&b.status==='pending')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'accepted')">Aceitar serviço</button><button class="action secondary" onclick="changeStatus(${arg(b.id)},'rejected')">Rejeitar serviço</button>`;if(isP&&b.status==='accepted')h+=`<label class="sub" for="start-pin-${esc(b.id)}">Digite o PIN de 6 dígitos fornecido pelo contratante</label><input id="start-pin-${esc(b.id)}" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="PIN de início"><button class="action orange" onclick="validateBookingStartPin(${arg(b.id)})">Validar PIN e iniciar serviço</button>`;if(isP&&b.status==='in_progress')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'completed')">Concluir atendimento</button>`;if(isC&&['pending','accepted'].includes(b.status))h+=`<button class="action secondary" onclick="changeStatus(${arg(b.id)},'cancelled')">Cancelar solicitação</button>`;return h}
             async function validateBookingStartPin(id){
              try{
               if(!user)return alert('Entre na sua conta profissional novamente.');
@@ -1051,10 +349,7 @@ function updateBookingPrice(){const p=providers.find(x=>x.id===selected),s=servi
               alert('Avaliação enviada. Obrigado!');
              }catch(e){console.error('Erro ao enviar avaliação:',e);alert('Não foi possível enviar a avaliação: '+(e.message||e))}
             }
-            function isCancellationNotification(n){
- return /cancelad[oa]|cancelamento/i.test(String(n.title||'')+' '+String(n.body||''));
-}
-function notificationsView(){
+            function notificationsView(){
  const unread=notifications.filter(n=>!n.read_at).length;
  return card(`<div class="between"><h2>Notificações</h2><span class="tag">${unread} não lida(s)</span></div>
  ${notificationLoadError?notice(notificationLoadError,'error'):''}
@@ -1062,17 +357,7 @@ function notificationsView(){
  <b>${esc(n.title)}</b><p class="sub">${esc(n.body)}</p>
  <small class="sub">${new Date(n.created_at).toLocaleString('pt-BR')}</small>
  <p class="sub">${n.read_at?'Lida':'Toque para abrir a contratação relacionada'}</p>
- ${isCancellationNotification(n)?`<button type="button" class="action danger" style="width:auto;padding:8px 13px;margin-top:4px" onclick="event.stopPropagation();deleteNotification(${arg(n.id)})">Excluir notificação</button>`:''}
  </div>`).join('')||'<p class="sub">Nenhuma notificação.</p>'}`)}
-async function deleteNotification(id){
- if(!user)return alert('Entre na sua conta novamente.');
- const n=notifications.find(x=>x.id===id&&x.recipient_id===user.id);
- if(!n||!isCancellationNotification(n))return alert('Somente notificações de cancelamento podem ser excluídas por esta opção.');
- if(!confirm('Excluir esta notificação de cancelamento? Esta ação não pode ser desfeita.'))return;
- const{error}=await db.from('notifications').delete().eq('id',id).eq('recipient_id',user.id);
- if(error){console.error('Erro ao excluir notificação:',error);return alert('Não foi possível excluir a notificação: '+error.message);}
- await loadNotifications();await render();
-}
 async function markRead(id){
  if(!user)return;
  const {error}=await db.from('notifications').update({read_at:new Date().toISOString()})
@@ -1182,16 +467,13 @@ async function subscribeNotifications(){
             function providerArea(){
              if(!user)return authView();
              if(profile?.role!=='prestador')return `<h1>Área profissional</h1>${card('<p class="sub">Sua conta está configurada como cliente. Use uma conta profissional para publicar serviços.</p>')}`;
-             const allMine=providers.filter(p=>p.user_id===user.id);
-             const mine=pendingProviderCategory?allMine.filter(p=>p.category===pendingProviderCategory||(Array.isArray(p.categories)&&p.categories.includes(pendingProviderCategory))):allMine;
-             const current=mine.find(p=>p.id===selectedProviderId)||(pendingProviderCategory?null:mine[0])||null;
+             const mine=providers.filter(p=>p.user_id===user.id);
+             const current=mine.find(p=>p.id===selectedProviderId)||mine[0]||null;
              if(current)selectedProviderId=current.id;
              let html=`<h1>Área profissional</h1><p class="sub">Gerencie seu perfil profissional, seus serviços e sua disponibilidade.</p>`;
-             if(!pendingProviderCategory&&mine.length>1){
-              html+=card(`<h2>Perfis vinculados à sua conta</h2><p class="sub">Selecione qual perfil deseja administrar. Nenhum cadastro foi excluído.</p>${mine.map(p=>`<button class="option ${current?.id===p.id?'selected':''}" onclick="selectedProviderId=${arg(p.id)};render()"><b>${esc(p.name)}</b><div class="sub">${esc(p.category)} · ${esc(p.area||'')}</div></button>`).join('')}`);
+             if(mine.length>1){
+              html+=card(`<h2>Perfis vinculados à sua conta</h2><p class="sub">Foram encontrados ${mine.length} registros antigos. Selecione qual perfil deseja administrar. Nenhum cadastro foi excluído.</p>${mine.map(p=>`<button class="option ${current?.id===p.id?'selected':''}" onclick="selectedProviderId=${arg(p.id)};render()"><b>${esc(p.name)}</b><div class="sub">${esc(p.category)} · ${esc(p.area||'')}</div></button>`).join('')}`);
              }
-             if(pendingProviderCategory){html+=card(`<button class="link" onclick="pendingProviderCategory='';selectedProviderId=null;tab='home';render()">‹ Voltar às profissões</button><h2>${icon(pendingProviderCategory)} ${esc(pendingProviderCategory)}</h2><p class="sub">Este espaço mostra somente o perfil desta profissão.</p>`);}
-             
              if(current){
               const list=services.filter(s=>s.provider_id===current.id);
               html+=loyaltyView([current.id]);
@@ -1202,25 +484,23 @@ async function subscribeNotifications(){
              html+='<div id="providerEditor"></div><div id="serviceEditor"></div>';
              return html;
             }
-            function providerForm(p=null,category=''){const chosen=p?.category||category||pendingProviderCategory||'';const options=[...new Set([...BASE_CATEGORIES,...(chosen?[chosen]:[])])];return card(`<h2>${p?'Editar perfil profissional':'Cadastrar perfil profissional'}</h2><h3>Informações profissionais</h3><input id="provName" placeholder="Nome profissional" value="${esc(p?.name||profile?.full_name||'')}" required><p class="sub">Este cadastro corresponde a uma única profissão. Para oferecer outra profissão, crie outro perfil.</p><label class="sub">Profissão</label><select id="provCategory" required><option value="">Selecione a profissão</option>${options.map(c=>`<option value="${esc(c)}" ${chosen===c?'selected':''}>${esc(c)}</option>`).join('')}</select><input id="provArea" placeholder="Bairro/região" value="${esc(p?.area||'')}" required><textarea id="provAbout" placeholder="Experiência, especialidades e apresentação">${esc(p?.about||'')}</textarea><h3>Foto no perfil público (opcional)</h3><label class="sub"><input id="showProfilePhoto" type="checkbox" ${p?.show_profile_photo?'checked':''}> Quero exibir minha foto no perfil público e nos cartões de profissionais</label><input id="profilePhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><p class="sub">Se não selecionar uma foto ou desmarcar a opção, seu perfil exibirá apenas as iniciais. Você pode alterar essa escolha quando quiser.</p><h3>Dados para verificação (privados)</h3><input id="docLegalName" placeholder="Nome completo conforme documento" autocomplete="name" required><input id="docCPF" inputmode="numeric" placeholder="CPF (somente números)" maxlength="14" required><input id="docBirth" type="date" aria-label="Data de nascimento" required><input id="docPhone" type="tel" placeholder="Telefone / WhatsApp" autocomplete="tel" required><input id="docAddress" placeholder="Endereço completo" autocomplete="street-address" required><input id="docExperience" placeholder="Tempo de experiência (ex.: 3 anos)"><label class="sub">Foto para análise interna (opcional — nunca aparece no perfil público)</label><input id="docPhoto" type="file" accept="image/jpeg,image/png,image/webp"><label class="sub">Documento de identidade — RG ou CNH</label><input id="docIdentity" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><label class="sub">Comprovante de endereço</label><input id="docAddressProof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><p class="notice">Na primeira solicitação, envie RG/CNH e comprovante. Ao editar, os documentos já enviados são mantidos se você não selecionar novos arquivos. Os dados e arquivos passam por validação automática no Supabase. A validação confere consistência e disponibilidade dos arquivos, mas não comprova autenticidade documental nem realiza biometria. O perfil só fica ativo quando o Supabase confirma o status verificado. A foto, se enviada, fica privada e nunca é exibida no perfil público. O acesso aos documentos depende das permissões privadas do Supabase.</p><h3>Preços de referência</h3><label class="sub" for="provServicePrice">Valor por serviço (R$)</label><input id="provServicePrice" type="number" min="0" step=".01" placeholder="Valor de referência por serviço" value="${p?.service_price??''}"><input id="provHalf" type="number" min="0" step=".01" placeholder="Preço referência meia diária" value="${p?.half_day_price??''}"><input id="provFull" type="number" min="0" step=".01" placeholder="Preço referência diária completa" value="${p?.full_day_price??''}"><button class="action" onclick="saveProvider(${arg(p?.id||'')})">Salvar cadastro e verificar automaticamente</button><button class="action secondary" onclick="render()">Cancelar</button>`)}
-            function newProviderForm(category=''){if(!user||profile?.role!=='prestador')return alert('Somente contas profissionais podem cadastrar seu perfil.');const chosen=category||pendingProviderCategory; if(chosen&&providers.some(p=>p.user_id===user.id&&(p.category===chosen||(Array.isArray(p.categories)&&p.categories.includes(chosen)))))return alert('Você já possui um perfil para esta profissão. Selecione esse perfil para administrar seus serviços.');let el=$('providerEditor');if(el){el.innerHTML=providerForm(null,chosen);el.scrollIntoView({behavior:'smooth'})}}
+            function providerForm(p=null){return card(`<h2>${p?'Editar meu perfil profissional':'Cadastrar meu perfil profissional'}</h2><h3>Informações profissionais</h3><input id="provName" placeholder="Nome profissional" value="${esc(p?.name||profile?.full_name||'')}" required><input id="provCategory" list="cats" placeholder="Categoria principal" value="${esc(p?.category||'')}" required><datalist id="cats">${BASE_CATEGORIES.map(c=>`<option value="${esc(c)}">`).join('')}</datalist><input id="provArea" placeholder="Bairro/região" value="${esc(p?.area||'')}" required><textarea id="provAbout" placeholder="Experiência, especialidades e apresentação">${esc(p?.about||'')}</textarea><h3>Dados para verificação (privados)</h3><input id="docLegalName" placeholder="Nome completo conforme documento" autocomplete="name" required><input id="docCPF" inputmode="numeric" placeholder="CPF (somente números)" maxlength="14" required><input id="docBirth" type="date" aria-label="Data de nascimento" required><input id="docPhone" type="tel" placeholder="Telefone / WhatsApp" autocomplete="tel" required><input id="docAddress" placeholder="Endereço completo" autocomplete="street-address" required><input id="docExperience" placeholder="Tempo de experiência (ex.: 3 anos)"><label class="sub">Foto para análise interna (opcional — nunca aparece no perfil público)</label><input id="docPhoto" type="file" accept="image/jpeg,image/png,image/webp"><label class="sub">Documento de identidade — RG ou CNH</label><input id="docIdentity" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><label class="sub">Comprovante de endereço</label><input id="docAddressProof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><p class="notice">Na primeira solicitação, envie RG/CNH e comprovante. Ao editar, os documentos já enviados são mantidos se você não selecionar novos arquivos. Os dados e arquivos passam por validação automática no Supabase. A validação confere consistência e disponibilidade dos arquivos, mas não comprova autenticidade documental nem realiza biometria. O perfil só fica ativo quando o Supabase confirma o status verificado. A foto, se enviada, fica privada e nunca é exibida no perfil público. O acesso aos documentos depende das permissões privadas do Supabase.</p><h3>Preços de referência</h3><input id="provHalf" type="number" min="0" step=".01" placeholder="Preço referência meia diária" value="${p?.half_day_price??''}"><input id="provFull" type="number" min="0" step=".01" placeholder="Preço referência diária completa" value="${p?.full_day_price??''}"><button class="action" onclick="saveProvider(${arg(p?.id||'')})">Salvar cadastro e verificar automaticamente</button><button class="action secondary" onclick="render()">Cancelar</button>`)}
+            function newProviderForm(){if(!user||profile?.role!=='prestador')return alert('Somente contas profissionais podem cadastrar seu perfil.');if(providers.some(p=>p.user_id===user.id))return alert('Sua conta já possui um perfil profissional. Use “Editar meu perfil” para alterá-lo.');let el=$('providerEditor');if(el){el.innerHTML=providerForm();el.scrollIntoView({behavior:'smooth'})}}
             async function editProviderForm(id){if(!user||profile?.role!=='prestador')return alert('Entre em uma conta profissional para editar.');let p=providers.find(x=>x.id===id&&x.user_id===user.id),el=$('providerEditor');if(!p||!el)return alert('Você não tem permissão para editar este cadastro.');el.innerHTML=providerForm(p);let{data,error}=await db.from('provider_documents').select('legal_name,cpf,birth_date,phone,address,experience').eq('provider_id',id).eq('user_id',user.id).maybeSingle();if(error){console.warn('Não foi possível carregar dados documentais:',error);alert('Não foi possível carregar os dados privados do cadastro: '+error.message);return}if(data){for(let[field,value]of Object.entries({docLegalName:data.legal_name,docCPF:data.cpf,docBirth:data.birth_date,docPhone:data.phone,docAddress:data.address,docExperience:data.experience})){let input=$(field);if(input)input.value=value||''}}}
             async function saveProvider(id=''){
-             let uploadedPaths=[],publicUploadedPaths=[],createdProviderId=null,keepUploaded=false,forceUnavailable=false;
+             let uploadedPaths=[],createdProviderId=null,keepUploaded=false,forceUnavailable=false;
              try{
               if(!user)throw new Error('Entre na sua conta novamente.');
               if(profile?.role!=='prestador')throw new Error('Esta função está disponível somente para contas profissionais.');
-              let val=x=>$(x)?.value?.trim()||'',file=x=>$(x)?.files?.[0]||null,service=val('provServicePrice'),half=val('provHalf'),full=val('provFull');
+              let val=x=>$(x)?.value?.trim()||'',file=x=>$(x)?.files?.[0]||null,half=val('provHalf'),full=val('provFull');
               const cpf=val('docCPF').replace(/\D/g,'');
               const newPersonal={legal_name:val('docLegalName'),cpf,birth_date:val('docBirth'),phone:val('docPhone'),address:val('docAddress'),experience:val('docExperience')||null};
-              const primaryCategory=val('provCategory');const categories=primaryCategory?[primaryCategory]:[];if(!val('provName')||!primaryCategory||!val('provArea'))return alert('Preencha nome profissional, selecione uma profissão e informe o bairro.');if(!id&&providers.some(p=>p.user_id===user.id&&(p.category===primaryCategory||(Array.isArray(p.categories)&&p.categories.includes(primaryCategory)))))return alert('Você já possui um perfil para esta profissão. Abra o perfil existente para cadastrar outro serviço.');
+              if(!val('provName')||!val('provCategory')||!val('provArea'))return alert('Preencha nome profissional, categoria e bairro.');
               if(!newPersonal.legal_name||!validCPF(cpf)||!newPersonal.birth_date||!newPersonal.phone||!newPersonal.address)return alert('Preencha todos os dados e informe um CPF válido.');
               const birthDate=new Date(newPersonal.birth_date+'T00:00:00');if(!/^\d{4}-\d{2}-\d{2}$/.test(newPersonal.birth_date)||Number.isNaN(birthDate.getTime())||birthDate.toISOString().slice(0,10)!==newPersonal.birth_date)return alert('Informe uma data de nascimento válida.');if(newPersonal.birth_date>dateToday())return alert('A data de nascimento não pode ser futura.');
-              const servicePrice=service===''?0:Number(service),halfPrice=half===''?0:Number(half),fullPrice=full===''?0:Number(full);
-              if([servicePrice,halfPrice,fullPrice].some(x=>!Number.isFinite(x)||x<0))return alert('Informe preços válidos (zero é permitido).');
-              const selectedFiles={identity:file('docIdentity'),address:file('docAddressProof'),photo:file('docPhoto'),profilePhoto:file('profilePhotoFile')};
-              const showProfilePhoto=!!$('showProfilePhoto')?.checked;
-              if(selectedFiles.profilePhoto){if(!['image/jpeg','image/png','image/webp'].includes(selectedFiles.profilePhoto.type))throw new Error('A foto pública deve ser JPG, PNG ou WEBP.');if(selectedFiles.profilePhoto.size>5*1024*1024)throw new Error('A foto pública deve ter no máximo 5 MB.')}
+              const halfPrice=half===''?0:Number(half),fullPrice=full===''?0:Number(full);
+              if([halfPrice,fullPrice].some(x=>!Number.isFinite(x)||x<0))return alert('Informe preços válidos (zero é permitido).');
+              const selectedFiles={identity:file('docIdentity'),address:file('docAddressProof'),photo:file('docPhoto')};
               const validFile=f=>{if(!f)return;if(f.size>8*1024*1024)throw new Error('Cada arquivo deve ter no máximo 8 MB.');if(!['image/jpeg','image/png','image/webp','application/pdf'].includes(f.type))throw new Error('Use JPG, PNG, WEBP ou PDF.')};
               validFile(selectedFiles.identity);validFile(selectedFiles.address);if(selectedFiles.photo){if(!['image/jpeg','image/png','image/webp'].includes(selectedFiles.photo.type))throw new Error('A foto de análise deve ser JPG, PNG ou WEBP.');validFile(selectedFiles.photo)}
 
@@ -1244,8 +524,8 @@ async function subscribeNotifications(){
 
               if(!id){
                const created=await db.from('providers').insert({
-                user_id:user.id,name:val('provName'),category:primaryCategory,categories,area:val('provArea'),
-                service_price:servicePrice,half_day_price:halfPrice,full_day_price:fullPrice,about:val('provAbout'),available:false,profile_photo_path:null,show_profile_photo:false
+                user_id:user.id,name:val('provName'),category:val('provCategory'),area:val('provArea'),
+                half_day_price:halfPrice,full_day_price:fullPrice,about:val('provAbout'),available:false
                }).select('id').single();
                if(created.error)throw created.error;
                pid=created.data.id;createdProviderId=pid;
@@ -1262,19 +542,17 @@ async function subscribeNotifications(){
               const identityPath=await upload(selectedFiles.identity,'identity')||existing?.identity_path;
               const addressPath=await upload(selectedFiles.address,'address')||existing?.address_proof_path;
               const photoPath=await upload(selectedFiles.photo,'photo')||existing?.photo_path;
-              let profilePhotoPath=id?provider?.profile_photo_path||null:null;
-              if(selectedFiles.profilePhoto&&showProfilePhoto){const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'})[selectedFiles.profilePhoto.type];profilePhotoPath=`${user.id}/${pid}/profile-${crypto.randomUUID()}.${ext}`;const pub=await db.storage.from('profile-photos').upload(profilePhotoPath,selectedFiles.profilePhoto,{upsert:false,contentType:selectedFiles.profilePhoto.type});if(pub.error)throw pub.error;publicUploadedPaths.push(profilePhotoPath)}
-              if(!showProfilePhoto)profilePhotoPath=null;
               if(!identityPath||!addressPath)throw new Error('Documentos obrigatórios ausentes.');
 
-              const updated=await db.from('providers').update({
-               user_id:user.id,name:val('provName'),category:primaryCategory,categories,area:val('provArea'),
-               service_price:servicePrice,half_day_price:halfPrice,full_day_price:fullPrice,about:val('provAbout'),
-               profile_photo_path:profilePhotoPath,show_profile_photo:showProfilePhoto,
-               available:needsVerification?false:(provider?.available??false)
-              }).eq('id',pid).eq('user_id',user.id).select('id').single();
-              if(updated.error)throw updated.error;
-              if(needsVerification)forceUnavailable=true;
+              if(id){
+               const updated=await db.from('providers').update({
+                user_id:user.id,name:val('provName'),category:val('provCategory'),area:val('provArea'),
+                half_day_price:halfPrice,full_day_price:fullPrice,about:val('provAbout'),
+                available:needsVerification?false:(provider.available??false)
+               }).eq('id',id).eq('user_id',user.id).select('id').single();
+               if(updated.error)throw updated.error;
+               if(needsVerification)forceUnavailable=true;
+              }
 
               const docPayload={
                provider_id:pid,user_id:user.id,...newPersonal,
@@ -1285,8 +563,6 @@ async function subscribeNotifications(){
               if(saved.error)throw saved.error;
               keepUploaded=true;
 
-              const oldPublicPhoto=provider?.profile_photo_path||null;
-              if(oldPublicPhoto&&oldPublicPhoto!==profilePhotoPath){const removedPublic=await db.storage.from('profile-photos').remove([oldPublicPhoto]);if(removedPublic.error)console.warn('Foto pública antiga não removida:',removedPublic.error)}
               const oldPaths=existing?[existing.identity_path,existing.address_proof_path,existing.photo_path].filter(Boolean):[];
               const ownPrefix=`${user.id}/${pid}/`;const replaced=oldPaths.filter(path=>typeof path==='string'&&path.startsWith(ownPrefix)&&![identityPath,addressPath,photoPath].includes(path));
               if(replaced.length){
@@ -1311,7 +587,6 @@ async function subscribeNotifications(){
                const cleanup=await db.storage.from('provider-documents').remove(uploadedPaths);
                if(cleanup.error)console.warn('Falha ao limpar arquivos enviados parcialmente:',cleanup.error);
               }
-              if(publicUploadedPaths.length&&!keepUploaded){const cleanupPublic=await db.storage.from('profile-photos').remove(publicUploadedPaths);if(cleanupPublic.error)console.warn('Falha ao limpar foto pública enviada:',cleanupPublic.error)}
               if(createdProviderId&&!keepUploaded){
                const rollback=await db.from('providers').delete().eq('id',createdProviderId).eq('user_id',user.id);
                if(rollback.error)console.warn('Falha ao remover cadastro incompleto:',rollback.error);
@@ -1332,13 +607,13 @@ async function subscribeNotifications(){
              if(selected===id){selected=null;selectedServiceId=null}
              await render();alert('Perfil desativado. O histórico foi preservado.');
             }
-            function serviceForm(pid,s=null,category=''){
-             return card(`<h2>${s?'Editar serviço':'Novo serviço'}</h2><input id="svcTitle" placeholder="Nome do serviço" value="${esc(s?.title||'')}"><input id="svcCat" placeholder="Categoria/especialidade" value="${esc(s?.category||category)}"><textarea id="svcDesc" placeholder="Descrição">${esc(s?.description||'')}</textarea><label class="sub" for="svcPrice">Valor por serviço (R$)</label><input id="svcPrice" type="number" min="0" step=".01" placeholder="Informe o valor deste serviço" value="${s?.price??''}"><label class="sub" for="svcHalf">Valor da meia diária (4 horas) (R$)</label><input id="svcHalf" type="number" min="0" step=".01" placeholder="Opcional — meia diária" value="${s?.half_day_price??''}"><label class="sub" for="svcFull">Valor da diária completa (8 horas) (R$)</label><input id="svcFull" type="number" min="0" step=".01" placeholder="Opcional — diária completa" value="${s?.full_day_price??''}"><button class="action" onclick="saveService(${arg(pid)},${arg(s?.id||'')})">Salvar serviço</button><button class="action secondary" onclick="render()">Cancelar</button>`)
+            function serviceForm(pid,s=null){
+             return card(`<h2>${s?'Editar serviço':'Novo serviço'}</h2><input id="svcTitle" placeholder="Nome do serviço" value="${esc(s?.title||'')}"><input id="svcCat" placeholder="Categoria/especialidade" value="${esc(s?.category||'')}"><textarea id="svcDesc" placeholder="Descrição">${esc(s?.description||'')}</textarea><input id="svcPrice" type="number" min="0" step=".01" placeholder="Preço avulso" value="${s?.price??''}"><input id="svcHalf" type="number" min="0" step=".01" placeholder="Meia diária (4h)" value="${s?.half_day_price??''}"><input id="svcFull" type="number" min="0" step=".01" placeholder="Diária completa (8h)" value="${s?.full_day_price??''}"><button class="action" onclick="saveService(${arg(pid)},${arg(s?.id||'')})">Salvar serviço</button><button class="action secondary" onclick="render()">Cancelar</button>`)
             }
-            function newServiceForm(pid,category=''){
+            function newServiceForm(pid){
              if(!user||profile?.role!=='prestador'||!providers.some(p=>p.id===pid&&p.user_id===user.id))return alert('Somente o titular de uma conta profissional pode adicionar serviços a este perfil.');
              const el=$('serviceEditor');
-             if(el){el.innerHTML=serviceForm(pid,null,category);el.scrollIntoView({behavior:'smooth'})}
+             if(el){el.innerHTML=serviceForm(pid);el.scrollIntoView({behavior:'smooth'})}
             }
             function editServiceForm(id){
              const s=services.find(x=>x.id===id),el=$('serviceEditor');
@@ -1384,31 +659,8 @@ async function subscribeNotifications(){
              if(metaError)console.warn('Os dados foram salvos no perfil, mas não foi possível atualizar os metadados:',metaError);
              await render();alert('Perfil atualizado.');
             }
-            function profileView(){
- if(!user)return authView();
- const fullName=profile?.full_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'Usuário Chamaê';
- const initials=String(fullName).trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'C';
- const roleLabel=profile?.role==='prestador'?'Profissional':'Cliente';
- return `
- <section class="reference-account">
-  <div class="reference-account-hero">
-   <div class="reference-account-avatar">${esc(initials)}</div>
-   <div class="reference-account-identity"><span class="reference-account-eyebrow">MINHA CONTA</span><h1>${esc(fullName)}</h1><p>${esc(user.email||'')}</p><span class="reference-account-role">${esc(roleLabel)}</span></div>
-  </div>
-  <div class="reference-account-section-title">Minha área</div>
-  <div class="reference-account-menu">
-   <button class="reference-account-item" onclick="tab='orders';render()"><span class="reference-account-icon">▣</span><span><b>Meus serviços</b><small>Acompanhe suas solicitações</small></span><strong>›</strong></button>
-   <button class="reference-account-item" onclick="tab='favorites';render()"><span class="reference-account-icon">♡</span><span><b>Favoritos</b><small>Profissionais que você salvou</small></span><strong>›</strong></button>
-   ${profile?.role==='prestador'?'<button class="reference-account-item" onclick="tab=\'provider\';render()"><span class="reference-account-icon">✚</span><span><b>Cadastro de serviços</b><small>Gerencie seus serviços</small></span><strong>›</strong></button>':''}
-  </div>
-  <div class="reference-account-section-title">Dados pessoais</div>
-  ${card(`<label class="sub" for="profileName">Nome completo</label><input id="profileName" maxlength="100" value="${esc(profile?.full_name||user.user_metadata?.full_name||'')}" autocomplete="name"><label class="sub" for="profilePhone">Telefone / WhatsApp</label><input id="profilePhone" type="tel" maxlength="25" value="${esc(profile?.phone||user.user_metadata?.phone||'')}" autocomplete="tel"><label class="sub">E-mail da conta</label><p class="reference-account-email">${esc(user.email||'')}</p>${btn('Salvar alterações','saveProfile()')}`)}
-  <button class="reference-account-logout" onclick="logout()">Sair da conta</button>
-  <p class="reference-account-note">Seus dados são utilizados para identificar sua conta e facilitar suas contratações no Chamaê.</p>
- </section>`;
-}
+            function profileView(){if(!user)return authView();return `<h1>Meu perfil</h1>${card(`<h2>Dados pessoais</h2><label class="sub" for="profileName">Nome completo</label><input id="profileName" maxlength="100" value="${esc(profile?.full_name||user.user_metadata?.full_name||'')}" autocomplete="name"><label class="sub" for="profilePhone">Telefone / WhatsApp</label><input id="profilePhone" type="tel" maxlength="25" value="${esc(profile?.phone||user.user_metadata?.phone||'')}" autocomplete="tel"><label class="sub">E-mail da conta</label><p>${esc(user.email||'')}</p><label class="sub">Tipo de conta</label><p>${esc(profile?.role||'não definido')}</p>${btn('Salvar alterações','saveProfile()')}${btn('Sair da conta','logout()','secondary')}`)}<p class="notice">Seus dados pessoais são usados para identificar sua conta. A alteração do tipo de conta não é feita nesta tela.</p>`}
             async function render(){
-             if(tab==='provider'&&(!user||profile?.role!=='prestador')){tab='home';pendingProviderCategory='';selectedProviderId=null;}
              const version=++renderVersion,currentTab=tab;
              const layer=$('screenLayer'),app=$('app');
              if(recoveryMode){layer.innerHTML='';layer.style.display='none';document.body.classList.remove('screen-open');app.innerHTML=authView();return}
@@ -1439,12 +691,11 @@ async function subscribeNotifications(){
               document.body.style.removeProperty('overflow');document.body.style.removeProperty('height');
               app.innerHTML=result;
              }
-             document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab&&b.dataset.focusSearch!=='true'));
+             document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
              const adminButton=$('adminTab');if(adminButton)adminButton.style.display=isAdmin?'':'none';
-             const providerButton=document.querySelector('nav button[data-tab="provider"]');if(providerButton)providerButton.style.display=profile?.role==='prestador'?'':'none';
              updateNotificationBadge();
             }
-            document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const requestedTab=b.dataset.tab;const nextTab=requestedTab==='search'?'home':requestedTab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab==='provider'&&profile?.role!=='prestador'){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else{await render();if(b.dataset.focusSearch==='true'){const search=$('providerSearch');if(search){search.focus({preventScroll:true});search.scrollIntoView({behavior:'smooth',block:'center'})}}}}));
+            document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const nextTab=b.dataset.tab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else await render()}));
             db.auth.onAuthStateChange((event,nextSession)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;render()}authQueue=authQueue.then(()=>applyAuthSession(nextSession)).catch(e=>{console.error('Erro ao atualizar autenticação:',e);$('app').innerHTML=notice('Erro ao atualizar sua sessão: '+e.message,'error')})});
             async function init(){const{data,error}=await db.auth.getSession();if(error)throw error;authQueue=authQueue.then(()=>applyAuthSession(data.session));await authQueue}
             init().catch(e=>{$('app').innerHTML=notice('Erro ao iniciar o Chamaê: '+e.message,'error')});
