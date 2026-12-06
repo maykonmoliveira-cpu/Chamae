@@ -368,30 +368,25 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
  <linearGradient id="pinGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#F2A900"/></linearGradient>
  <linearGradient id="steelFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E4F1FC"/><stop offset="1" stop-color="#A9C9E8"/></linearGradient>
  <radialGradient id="pinBlue"><stop offset="0" stop-color="#176DB5"/><stop offset="1" stop-color="#092B60"/></radialGradient>
- <filter id="toolShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
 </defs>
-<!-- Marcador de localização -->
 <path d="M110 12C63 12 27 48 27 94c0 57 83 112 83 112s83-55 83-112c0-46-36-82-83-82Z" fill="url(#pinBlue)" stroke="url(#pinGold)" stroke-width="8"/>
 <circle cx="110" cy="91" r="65" fill="none" stroke="#DCEEFF" stroke-opacity=".28" stroke-width="2"/>
-<!-- Sombra discreta das ferramentas -->
-<g fill="none" stroke="#061D43" stroke-opacity=".45" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" filter="url(#toolShadow)">
- <path d="M58 153 126 85"/>
- <path d="M160 158 91 91"/>
+<!-- Chave de grifo: cabo longo, corpo robusto e mordentes abertos -->
+<g stroke="url(#steelFace)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="M58 157 126 88" stroke-width="17"/>
+ <path d="M111 73 133 51Q151 36 169 48L181 58 163 76 151 65 138 78" stroke-width="13"/>
+ <path d="m151 65 13 12 18-18" stroke-width="10"/>
+ <path d="m126 88 13 13" stroke-width="5" opacity=".8"/>
 </g>
-<!-- Chave de boca ajustável: cabo e cabeça aberta -->
-<g stroke="url(#steelFace)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
- <path d="M58 153 126 85"/>
- <path d="M116 58c15-14 37-14 52-1l-20 20 15 15 20-20c12 19 7 43-11 55-16 10-37 7-49-7l17-17-15-15-17 17c-11-14-8-34 8-47Z"/>
+<!-- Martelo: cabeça com face plana e garra; cabo em diagonal oposta -->
+<g stroke="url(#steelFace)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="M91 99 160 166" stroke-width="13"/>
+ <path d="m49 63 15-15 28 28-15 15Z" stroke-width="11"/>
+ <path d="m77 77 13-13 15 15-13 13" stroke-width="10"/>
+ <path d="m49 63-11 11 12 12 14-13" stroke-width="9"/>
 </g>
-<path d="M58 153 126 85" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".75"/>
-<!-- Martelo cruzado: cabo e cabeça com garra -->
-<g stroke="url(#steelFace)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
- <path d="M160 158 91 91"/>
- <path d="m91 91-11-12-17-1-12-13 13-13 13 12 1 17 13 11"/>
- <path d="m91 91 13-13 15 15-13 13"/>
-</g>
-<path d="M160 158 91 91" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
-<!-- Base luminosa -->
+<!-- Separação visual no cruzamento -->
+<circle cx="94" cy="99" r="8" fill="#0B3975" opacity=".8"/>
 <path d="M48 199h124" stroke="url(#pinGold)" stroke-width="7" stroke-linecap="round"/>
 <ellipse cx="110" cy="204" rx="67" ry="7" fill="none" stroke="#FFD34D" stroke-width="3"/>
 </svg></div><span class="hero-spark hero-spark-one">✦</span><span class="hero-spark hero-spark-two">✦</span></div></section><input id="providerSearch" placeholder="Buscar serviço, profissional ou bairro" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)">`;
