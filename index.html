@@ -363,33 +363,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
               const registrationCard=profile?.role==='prestador'?card(`<h2>É profissional desta categoria?</h2><p class="sub">Cadastre aqui o serviço que você oferece em ${esc(selectedCategory)}. O cadastro ficará vinculado ao seu perfil profissional.</p><button class="action orange" onclick="openCategoryServiceRegistration(${arg(selectedCategory)})">+ Cadastrar serviço em ${esc(selectedCategory)}</button>`):'';
               return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selectedCategory=null;selected=null;render()">← Voltar</button><strong>${icon(selectedCategory)} ${esc(selectedCategory)}</strong></div><div class="full-screen-content">${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${registrationCard}${results}</div></section>`;
              }
-             let html=`<section class="providers-hero" style="position:relative!important;isolation:isolate!important;overflow:hidden!important;display:block!important;box-sizing:border-box!important;width:100%!important;min-height:230px!important;padding:24px 20px!important;border-radius:22px!important;background:#102A50!important;background-image:linear-gradient(115deg,#102A50 0%,#14569B 58%,#2479C5 100%)!important;color:#FFFFFF!important;box-shadow:0 12px 26px rgba(18,63,112,.24)!important"><div class="providers-hero-copy" style="position:relative!important;z-index:4!important;width:68%!important;max-width:68%!important;color:#FFFFFF!important"><span class="providers-hero-kicker">CHAMAÊ • SERVIÇOS PERTO DE VOCÊ</span><h1 style="color:#FFFFFF!important;text-shadow:0 2px 8px rgba(0,0,0,.25)">Encontre quem resolve.</h1><p style="color:#F1F7FF!important;text-shadow:0 1px 5px rgba(0,0,0,.2)">Os profissionais certos para facilitar o seu dia.</p></div><div class="providers-hero-art" aria-hidden="true" style="position:absolute!important;right:0!important;top:0!important;bottom:0!important;width:36%!important;height:100%!important;z-index:2!important;overflow:hidden!important;pointer-events:none!important"><span class="hero-orbit hero-orbit-one"></span><span class="hero-orbit hero-orbit-two"></span><div class="hero-professional-avatar" aria-label="Símbolo de ferramentas e serviços" style="position:absolute!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;max-width:220px!important;max-height:220px!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important"><svg viewBox="0 0 220 220" role="img" aria-hidden="true">
-<defs>
- <linearGradient id="pinGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#F2A900"/></linearGradient>
- <linearGradient id="steelFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E4F1FC"/><stop offset="1" stop-color="#A9C9E8"/></linearGradient>
- <radialGradient id="pinBlue"><stop offset="0" stop-color="#176DB5"/><stop offset="1" stop-color="#092B60"/></radialGradient>
-</defs>
-<path d="M110 12C63 12 27 48 27 94c0 57 83 112 83 112s83-55 83-112c0-46-36-82-83-82Z" fill="url(#pinBlue)" stroke="url(#pinGold)" stroke-width="8"/>
-<circle cx="110" cy="91" r="65" fill="none" stroke="#DCEEFF" stroke-opacity=".28" stroke-width="2"/>
-<!-- Chave de grifo: cabo longo, corpo robusto e mordentes abertos -->
-<g stroke="url(#steelFace)" stroke-linecap="round" stroke-linejoin="round" fill="none">
- <path d="M58 157 126 88" stroke-width="17"/>
- <path d="M111 73 133 51Q151 36 169 48L181 58 163 76 151 65 138 78" stroke-width="13"/>
- <path d="m151 65 13 12 18-18" stroke-width="10"/>
- <path d="m126 88 13 13" stroke-width="5" opacity=".8"/>
-</g>
-<!-- Martelo: cabeça com face plana e garra; cabo em diagonal oposta -->
-<g stroke="url(#steelFace)" stroke-linecap="round" stroke-linejoin="round" fill="none">
- <path d="M91 99 160 166" stroke-width="13"/>
- <path d="m49 63 15-15 28 28-15 15Z" stroke-width="11"/>
- <path d="m77 77 13-13 15 15-13 13" stroke-width="10"/>
- <path d="m49 63-11 11 12 12 14-13" stroke-width="9"/>
-</g>
-<!-- Separação visual no cruzamento -->
-<circle cx="94" cy="99" r="8" fill="#0B3975" opacity=".8"/>
-<path d="M48 199h124" stroke="url(#pinGold)" stroke-width="7" stroke-linecap="round"/>
-<ellipse cx="110" cy="204" rx="67" ry="7" fill="none" stroke="#FFD34D" stroke-width="3"/>
-</svg></div><span class="hero-spark hero-spark-one">✦</span><span class="hero-spark hero-spark-two">✦</span></div></section><input id="providerSearch" placeholder="Buscar serviço, profissional ou bairro" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)">`;
+             let html=`<section class="providers-hero" style="position:relative!important;isolation:isolate!important;overflow:hidden!important;display:block!important;box-sizing:border-box!important;width:100%!important;min-height:230px!important;padding:24px 20px!important;border-radius:22px!important;background:#102A50!important;background-image:linear-gradient(115deg,#102A50 0%,#14569B 58%,#2479C5 100%)!important;color:#FFFFFF!important;box-shadow:0 12px 26px rgba(18,63,112,.24)!important"><div class="providers-hero-copy" style="position:relative!important;z-index:4!important;width:68%!important;max-width:68%!important;color:#FFFFFF!important"><span class="providers-hero-kicker">CHAMAÊ • SERVIÇOS PERTO DE VOCÊ</span><h1 style="color:#FFFFFF!important;text-shadow:0 2px 8px rgba(0,0,0,.25)">Encontre quem resolve.</h1><p style="color:#F1F7FF!important;text-shadow:0 1px 5px rgba(0,0,0,.2)">Os profissionais certos para facilitar o seu dia.</p></div></section><input id="providerSearch" placeholder="Buscar serviço, profissional ou bairro" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)">`;
              if(providersLoadError||servicesLoadError){
               html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
              }
