@@ -273,18 +273,13 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
               const results=list.length?list.map(providerCard).join(''):card('<p class="sub">Não encontramos profissionais verificados nesta categoria.</p>');
               return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selectedCategory=null;selected=null;render()">← Voltar</button><strong>${icon(selectedCategory)} ${esc(selectedCategory)}</strong></div><div class="full-screen-content">${results}</div></section>`;
              }
-             const categorySpecs=[
-              {label:'Reparos',emoji:'🔧',match:/repar|montag|marcene|pedreir|manuten/i},
-              {label:'Elétrica',emoji:'💡',match:/eletric/i},
-              {label:'Limpeza',emoji:'🧹',match:/limpez|diarist|faxin/i},
-              {label:'Hidráulica',emoji:'🚿',match:/hidraul|encan/i}
-             ];
+             const categorySpecs=cats;
              const featured=services.filter(x=>x.available===true).slice(0,4);
              const providersAvailable=providers.filter(p=>p.available===true);
              let html=`<section class="hero-home"><h1>Contrate com confiança</h1><h2>Encontre quem resolve.</h2><p>Profissionais verificados e contratação segura.</p><button class="action" onclick="window.searchQuery='';tab='home';render()">Buscar profissionais</button></section>
              <input id="providerSearch" placeholder="⌕  Qual serviço você precisa?" value="${esc(q)}" oninput="searchAndRender(this)">
              <div class="between"><h2 style="margin:8px 0">Explore serviços</h2><button class="link" onclick="window.searchQuery='';render()">Ver todos</button></div>
-             <div class="category-list">${categorySpecs.map(c=>{const found=cats.find(x=>c.match.test(x));const target=found||c.label;return `<button class="category-item" onclick="openCategory(${arg(target)})"><span class="category-icon">${c.emoji}</span><span>${c.label}</span></button>`}).join('')}</div>
+             <div class="category-list">${categorySpecs.map(c=>`<button class="category-item" onclick="openCategory(${arg(c)})"><span class="category-icon">${icon(c)}</span><span>${esc(c)}</span><span class="category-arrow">›</span></button>`).join('')}</div>
              <div class="between"><h2 style="margin:8px 0">Em destaque</h2><button class="link" onclick="window.searchQuery='';render()">Ver mais</button></div>
              <div class="featured-grid">${featured.length?featured.map(s=>`<button class="featured-card" onclick="selectProvider(${arg(s.provider_id)})"><div class="featured-art">${icon(s.category||s.title)}</div><b>${esc(s.title)}</b><span>${esc(s.description||'Profissionais verificados')}</span><strong>A partir de ${money(s.price||s.half_day_price||s.full_day_price||0)}</strong></button>`).join(''):providersAvailable.slice(0,4).map(p=>`<button class="featured-card" onclick="selectProvider(${arg(p.id)})"><div class="featured-art">${icon(p.category)}</div><b>${esc(p.category)}</b><span>${esc(p.name)}</span><strong>Ver profissional</strong></button>`).join('')}</div>
              ${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}
