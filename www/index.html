@@ -284,11 +284,22 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              <div class="featured-grid">${featured.length?featured.map(s=>`<button class="featured-card" onclick="selectProvider(${arg(s.provider_id)})"><div class="featured-art">${icon(s.category||s.title)}</div><b>${esc(s.title)}</b><span>${esc(s.description||'Profissionais verificados')}</span><strong>A partir de ${money(s.price||s.half_day_price||s.full_day_price||0)}</strong></button>`).join(''):providersAvailable.slice(0,4).map(p=>`<button class="featured-card" onclick="selectProvider(${arg(p.id)})"><div class="featured-art">${icon(p.category)}</div><b>${esc(p.category)}</b><span>${esc(p.name)}</span><strong>Ver profissional</strong></button>`).join('')}</div>
              ${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}
              `;
-             if(q){const nq=normalizeCategory(q);const matchedCats=cats.filter(c=>categoryMatchesQuery(c,q));let list=await verifiedProviders(providers.filter(p=>p.available===true&&providerMatchesSearch(p,q)));html+=`<h2>Categorias encontradas</h2>${matchedCats.length?`<div class="category-list">${matchedCats.map(c=>`<button class="category-item" onclick="openCategory(${arg(c)})"><span class="category-icon">${icon(c)}</span><span>${esc(c)}</span><span class="category-arrow">›</span></button>`).join('')}</div>`:card('<p class="sub">Nenhuma categoria corresponde à busca.</p>')}<h2>Profissionais encontrados</h2>${list.map(providerCard).join('')||card('<p class="sub">Ainda não há profissionais verificados cadastrados para este termo. Você pode selecionar a categoria acima.</p>')}`;}
+             html+=`<div id="searchResults" aria-live="polite"></div>`;
              return html;
             }
-            function categoryMatchesQuery(category,query){const q=normalizeCategory(query);if(!q)return false;const name=normalizeCategory(category);return name.startsWith(q)||name.split(' ').some(word=>word.startsWith(q))||name.includes(' '+q)}
-            function searchAndRender(input){window.searchQuery=input.value;const start=input.selectionStart,end=input.selectionEnd;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(async()=>{await render();const next=$('providerSearch');if(next){next.focus({preventScroll:true});try{next.setSelectionRange(start,end)}catch(_){}}},60)}
+            function categoryMatchesQuery(category,query){const q=normalizeCategory(query);if(!q)return false;const name=normalizeCategory(category);return name.split(' ').some(word=>word.startsWith(q))}
+            let searchResultsVersion=0;
+            async function updateSearchResults(query=''){
+             const target=$('searchResults');if(!target)return;
+             const version=++searchResultsVersion,q=String(query||'').trim();
+             if(!q){target.innerHTML='';return}
+             const cats=[...new Set([...BASE_CATEGORIES,...providers.map(p=>p.category).filter(Boolean),...services.filter(s=>s.available===true).map(s=>s.category).filter(Boolean)])];
+             const matchedCats=cats.filter(c=>categoryMatchesQuery(c,q));
+             const found=await verifiedProviders(providers.filter(p=>p.available===true&&providerMatchesSearch(p,q)));
+             if(version!==searchResultsVersion||!$('searchResults'))return;
+             target.innerHTML=`<h2>Categorias encontradas</h2>${matchedCats.length?`<div class="category-list">${matchedCats.map(c=>`<button class="category-item" onclick="openCategory(${arg(c)})"><span class="category-icon">${icon(c)}</span><span>${esc(c)}</span><span class="category-arrow">›</span></button>`).join('')}</div>`:card('<p class="sub">Nenhuma categoria corresponde à busca.</p>')}<h2>Profissionais encontrados</h2>${found.map(providerCard).join('')||card('<p class="sub">Ainda não há profissionais verificados cadastrados para este termo. Você pode selecionar a categoria acima.</p>')}`;
+            }
+            function searchAndRender(input){window.searchQuery=input.value;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(()=>updateSearchResults(input.value),120)}
             function openCategory(c){
              selectedCategory=c;selected=null;selectedServiceId=null;tab='home';
              const layer=$('screenLayer');
@@ -734,6 +745,7 @@ async function subscribeNotifications(){
              document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
              const adminButton=$('adminTab');if(adminButton)adminButton.style.display=isAdmin?'':'none';
              updateNotificationBadge();
+             if(currentTab==='home'&&!useScreenLayer)updateSearchResults(window.searchQuery||'');
             }
             document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const nextTab=b.dataset.tab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else await render()}));
             db.auth.onAuthStateChange((event,nextSession)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;render()}authQueue=authQueue.then(()=>applyAuthSession(nextSession)).catch(e=>{console.error('Erro ao atualizar autenticação:',e);$('app').innerHTML=notice('Erro ao atualizar sua sessão: '+e.message,'error')})});
