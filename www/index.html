@@ -254,8 +254,8 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
             function providerMatchesSearch(provider,query=''){
              const q=normalizeCategory(query);
              if(!q)return true;
-             const terms=[provider.name,provider.area,provider.category,...services.filter(s=>s.provider_id===provider.id&&s.available===true).flatMap(s=>[s.title,s.category,s.description])].map(normalizeCategory).filter(Boolean);
-             return terms.some(term=>term.includes(q));
+             const terms=[provider.name,provider.area,provider.category,...services.filter(s=>s.provider_id===provider.id&&(s.available===true||s.available===undefined)).flatMap(s=>[s.title,s.category,s.description])].map(normalizeCategory).filter(Boolean);
+             return terms.some(term=>term.includes(q)||term.split(' ').some(word=>word.startsWith(q)));
             }
             function providerCard(p){let count=services.filter(s=>s.provider_id===p.id&&s.available===true).length;return card(`<div class="row"><div class="avatar">${icon(p.category)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${esc(p.category)} · ${esc(p.area||'Joinville')}</div><div class="rating">${Number(p.rating)>0?'★ '+Number(p.rating).toFixed(1):'Sem avaliações'}</div>${p._verified?'<span class="verified">✓ Perfil Verificado</span>':''}</div></div><div class="between"><span class="price">${count} serviço(s)</span><button class="link" onclick="toggleFavorite(${arg(p.id)})">${favorites.includes(p.id)?'♥ Salvo':'♡ Favoritar'}</button><button class="link" onclick="selectProvider(${arg(p.id)})">Ver serviços ›</button></div>`)}
             async function home(){
@@ -287,15 +287,16 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              html+=`<div id="searchResults" aria-live="polite"></div>`;
              return html;
             }
-            function categoryMatchesQuery(category,query){const q=normalizeCategory(query);if(!q)return false;const name=normalizeCategory(category);return name.split(' ').some(word=>word.startsWith(q))}
+            function categoryMatchesQuery(category,query){const q=normalizeCategory(query);if(!q)return false;const name=normalizeCategory(category);return name.includes(q)||name.split(' ').some(word=>word.startsWith(q))}
             let searchResultsVersion=0;
             async function updateSearchResults(query=''){
              const target=$('searchResults');if(!target)return;
              const version=++searchResultsVersion,q=String(query||'').trim();
              if(!q){target.innerHTML='';return}
-             const cats=[...new Set([...BASE_CATEGORIES,...providers.map(p=>p.category).filter(Boolean),...services.filter(s=>s.available===true).map(s=>s.category).filter(Boolean)])];
+             const cats=[...new Set([...BASE_CATEGORIES,...providers.filter(p=>p.available===true).map(p=>p.category).filter(Boolean),...services.filter(s=>s.available===true||s.available===undefined).flatMap(s=>[s.category,s.title]).filter(Boolean)])];
              const matchedCats=cats.filter(c=>categoryMatchesQuery(c,q));
-             const found=await verifiedProviders(providers.filter(p=>p.available===true&&providerMatchesSearch(p,q)));
+             const candidateProviders=providers.filter(p=>p.available===true&&providerMatchesSearch(p,q));
+             const found=await verifiedProviders(candidateProviders);
              if(version!==searchResultsVersion||!$('searchResults'))return;
              target.innerHTML=`<h2>Categorias encontradas</h2>${matchedCats.length?`<div class="category-list">${matchedCats.map(c=>`<button class="category-item" onclick="openCategory(${arg(c)})"><span class="category-icon">${icon(c)}</span><span>${esc(c)}</span><span class="category-arrow">›</span></button>`).join('')}</div>`:card('<p class="sub">Nenhuma categoria corresponde à busca.</p>')}<h2>Profissionais encontrados</h2>${found.map(providerCard).join('')||card('<p class="sub">Ainda não há profissionais verificados cadastrados para este termo. Você pode selecionar a categoria acima.</p>')}`;
             }
