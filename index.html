@@ -357,7 +357,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              return terms.some(term=>term===target||term.startsWith(target+' ')||target.startsWith(term+' ')||term.includes(target)||target.includes(term));
             }
             function providerMatchesSearch(provider,query=''){
-             const words=normalizeCategory(query).split(/\\s+/).filter(Boolean);
+             const words=normalizeCategory(query).split(/\s+/).filter(Boolean);
              if(!words.length)return true;
              const searchable=[provider.name,provider.area,...(Array.isArray(provider.categories)?provider.categories:[]),provider.category,...services.filter(s=>s.provider_id===provider.id&&s.available===true).flatMap(s=>[s.title,s.category,s.description])].map(normalizeCategory).filter(Boolean);
              const haystack=searchable.join(' ');
