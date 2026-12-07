@@ -357,10 +357,11 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              return terms.some(term=>term===target||term.startsWith(target+' ')||target.startsWith(term+' ')||term.includes(target)||target.includes(term));
             }
             function providerMatchesSearch(provider,query=''){
-             const q=normalizeCategory(query);
-             if(!q)return true;
-             const terms=[provider.name,provider.area,...(Array.isArray(provider.categories)?provider.categories:[]),provider.category,...services.filter(s=>s.provider_id===provider.id&&s.available===true).flatMap(s=>[s.title,s.category,s.description])].map(normalizeCategory).filter(Boolean);
-             return terms.some(term=>term.includes(q));
+             const words=normalizeCategory(query).split(/\s+/).filter(Boolean);
+             if(!words.length)return true;
+             const searchable=[provider.name,provider.area,...(Array.isArray(provider.categories)?provider.categories:[]),provider.category,...services.filter(s=>s.provider_id===provider.id&&s.available===true).flatMap(s=>[s.title,s.category,s.description])].map(normalizeCategory).filter(Boolean);
+             const haystack=searchable.join(' ');
+             return words.every(word=>haystack.includes(word));
             }
             function providerCard(p){let count=services.filter(s=>s.provider_id===p.id&&s.available===true).length;const cats=Array.isArray(p.categories)&&p.categories.length?p.categories:[p.category].filter(Boolean);const profileServices=services.filter(s=>s.provider_id===p.id&&s.available===true);const profileIconText=[p.about||"",...profileServices.flatMap(s=>[s.description,s.title,s.category]),...cats].filter(Boolean).join(" ");return card(`<div class="row"><div class="avatar">${icon(profileIconText||p.category)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${cats.map(esc).join(' · ')} · ${esc(p.area||'Joinville')}</div><div class="rating">${Number(p.rating)>0?'★ '+Number(p.rating).toFixed(1):'Sem avaliações'}</div>${p._verified?'<span class="verified">✓ Perfil Verificado</span>':''}</div></div><div class="between"><span class="price">${count} serviço(s)</span><button class="link" onclick="toggleFavorite(${arg(p.id)})">${favorites.includes(p.id)?'♥ Salvo':'♡ Favoritar'}</button><button class="link" onclick="selectProvider(${arg(p.id)})">Ver serviços ›</button></div>`)}
             async function home(){
