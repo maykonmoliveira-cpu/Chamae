@@ -261,7 +261,7 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
               if(publicResult.error)throw publicResult.error;
               let rows=publicResult.data||[];
               if(user){
-               const ownResult=await db.from('providers').select('id,user_id,name,category,categories,area,rating,service_price,half_day_price,full_day_price,about,available,created_at,show_profile_photo').eq('user_id',user.id);
+               const ownResult=await db.rpc('chamae_get_my_providers');
                if(ownResult.error)throw ownResult.error;
                const merged=new Map(rows.map(p=>[p.id,p]));
                for(const p of (ownResult.data||[]))merged.set(p.id,{...merged.get(p.id),...p});
@@ -774,9 +774,11 @@ async function subscribeNotifications(){
               if(docCheck.error)throw docCheck.error;
               const verifyCheck=await db.from('provider_verifications').select('status').eq('provider_id',pid).maybeSingle();
               if(verifyCheck.error)throw verifyCheck.error;
-              const providerCheck=await db.from('providers').select('available').eq('id',pid).eq('user_id',user.id).single();
+              const providerCheck=await db.rpc('chamae_get_my_providers');
               if(providerCheck.error)throw providerCheck.error;
-              const autoVerified=docCheck.data?.status==='verified'&&verifyCheck.data?.status==='verified'&&providerCheck.data?.available===true;
+              const ownProvider=(providerCheck.data||[]).find(p=>p.id===pid);
+              if(!ownProvider)throw new Error('Perfil profissional não encontrado na sua conta.');
+              const autoVerified=docCheck.data?.status==='verified'&&verifyCheck.data?.status==='verified'&&ownProvider.available===true;
               forceUnavailable=!autoVerified;
               await loadProviders();
               selectedProviderId=pid;await render();
