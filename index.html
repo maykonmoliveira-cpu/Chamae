@@ -7,7 +7,7 @@
             <meta name="apple-mobile-web-app-capable" content="yes">
             <meta name="apple-mobile-web-app-title" content="Chamaê">
             <title>Chamaê — MVP conectado</title>
-            <style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">\n            <style>
             :root{--blue:#124B91;--orange:#F07822;--bg:#F4F7FB;--muted:#65758B;--line:#E3EAF2;--green:#168653;--red:#B42318}
             *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172B45}
             header{background:#102A50;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:4;box-shadow:0 1px 5px #0001}
@@ -158,7 +158,7 @@ button:focus-visible{outline:3px solid rgba(69,185,232,.45);outline-offset:2px}
 
 
 /* Ícones vetoriais consistentes no lugar de emojis */
-.chamae-icon{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chamae-category-symbol{font-size:23px;line-height:1;display:inline-flex;align-items:center;justify-content:center;color:inherit}\n.chamae-icon{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.top-navigation button .nav-icon{width:27px;height:25px;min-width:27px;color:inherit}
 nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .category-icon{display:grid;place-items:center;width:30px;flex:0 0 30px;color:#1763A8}
@@ -229,65 +229,13 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
             function notice(s,k='notice'){return `<div class="${k}">${esc(s)}</div>`}
             function dateToday(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
             function icon(c=''){
- const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(de|da|do|das|dos|e)\b/g,' ').replace(/\s+/g,' ').trim();
- const key=normalize(c);
- const icons={
-  'diarista':'M4 20h16M7 17l2-7h6l2 7M9 10l3-6 3 6M9 10h6',
-  'manicure':'M8 3h8l-1 5H9zM9 8l-3 12h12L15 8M10 12h4',
-  'eletricista':'M13 2 5 13h6l-1 9 9-12h-6l1-8z',
-  'encanador':'M4 3v6a4 4 0 0 0 8 0V3M8 7v5m4-4h4a4 4 0 0 1 4 4v8m-4-4 4 4 4-4',
-  'baba':'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0M8 16l4 3 4-3',
-  'cuidador de idosos':'M12 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM4 21a8 8 0 0 1 16 0M8 14l4 3 4-3M12 10v4',
-  'personal trainer':'M3 9v6m3-9v12m12-12v12m3-9v6M6 12h12',
-  'professor de musica':'M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z',
-  'professor de idiomas':'M3 5h18v14H3zM7 9h10M7 13h7m-7 3h5',
-  'pedreiro':'M3 6h8v6H3zM13 6h8v6h-8zM8 14h8v6H8zM3 12h18',
-  'jardineiro':'M12 21V11m0 4C4 15 3 9 4 5c5 0 8 2 8 7m0 1c0-6 4-9 8-9 1 5-1 9-8 9',
-  'servicos gerais':'M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4z',
-  'multi servicos':'M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4',
-  'pintor':'M3 21l3-1 13-13-2-2L4 18zM15 5l2 2m-9 11 2 2',
-  'mecanico':'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z',
-  'marceneiro':'M3 5h18v4H3zM5 9v11m14-11v11M8 13h8m-8 4h8M7 5V2m10 3V2',
-  'fotografo':'M4 7h4l2-3h4l2 3h4v13H4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
-  'professor particular':'M3 5h18v14H3zM7 9h10M7 13h7m-7 3h5',
-  'cuidador de pets':'M12 13c-3-4-8-2-8 2 0 3 3 5 8 5s8-2 8-5c0-4-5-6-8-2ZM5 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm7-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm7 2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
-  'instalacao manutencao ar condicionado':'M3 4h18v10H3zM12 6v6m-3-3 3-3 3 3M7 17c1 1 1 2 0 3m5-3c1 1 1 2 0 3m5-3c1 1 1 2 0 3',
-  'chaveiro':'M7.5 14a5.5 5.5 0 1 1 5.3-7h8.7v4h-3v3h-3v-3h-3.1a5.5 5.5 0 0 1-4.9 3Zm0-4a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z',
-  'conserto eletrodomesticos':'M4 3h16v18H4zM7 6h10v12H7zM12 7v4m-2-2h4M9 15h.01M15 15h.01',
-  'vidraceiro':'M4 3h16v18H4zM7 6h10v12H7zM12 6v12',
-  'mudancas fretes':'M3 7h11v11H3zM14 11h4l3 3v4h-7zM7 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
-  'desentupimento':'M4 3v7a4 4 0 0 0 8 0V8m-4 2V3m4 5h4a4 4 0 0 1 4 4v9m-4-4 4 4 4-4',
-  'assistencia tecnica informatica':'M3 4h18v13H3zM1 20h22M8 17l-1 3m9-3 1 3M9 9h6M9 12h6',
-  'conserto celulares':'M7 2h10v20H7zM10 5h4m-4 13h4',
-  'instalacao cortinas persianas':'M3 4h18M5 4v16m14-16v16M8 7v10m4-10v10m4-10v10',
-  'higienizacao estofados':'M4 12V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M3 12h18v7H3zM6 19v2m12-2v2M8 9h8',
-  'paisagismo':'M12 21V11m0 4C4 15 3 9 4 5c5 0 8 2 8 7m0 1c0-6 4-9 8-9 1 5-1 9-8 9',
-  'lavagem estetica automotiva':'M3 14l2-6h14l2 6v5H3zM5 14h14M7 19v2m10-2v2M7 11h.01M17 11h.01',
-  'maquiadora':'M6 3h5v11H6zM7 3V1h3v2m-4 11h7l-1 8H7zM16 4l3 2-5 11-3-2z',
-  'massagista':'M3 13c3-3 5-3 7 0l2 2 2-2c2-3 4-3 7 0l-3 6H6zM7 11l2-3m8 3-2-3M9 16h6',
-  'banho tosa':'M12 10c-3-4-8-2-8 2 0 4 3 7 8 7s8-3 8-7c0-4-5-6-8-2ZM5 5a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 5 5Zm7-2a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 12 3Zm7 2a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 19 5'
- };
- const alias=[
-  [/assistencia tecnica.*informatica/,'assistencia tecnica informatica'],
-  [/banho.*tosa/,'banho tosa'],
-  [/conserto.*celular/,'conserto celulares'],
-  [/conserto.*eletrodomestico/,'conserto eletrodomesticos'],
-  [/cuidador.*idoso/,'cuidador de idosos'],
-  [/cuidador.*pet/,'cuidador de pets'],
-  [/instalacao.*ar condicionado/,'instalacao manutencao ar condicionado'],
-  [/instalacao.*cortina|persiana/,'instalacao cortinas persianas'],
-  [/higienizacao.*estofado/,'higienizacao estofados'],
-  [/lavagem.*automotiva/,'lavagem estetica automotiva'],
-  [/mudanca.*frete/,'mudancas fretes'],
-  [/professor.*musica/,'professor de musica'],
-  [/professor.*idioma/,'professor de idiomas'],
-  [/professor.*particular/,'professor particular'],
-  [/multi.*servico/,'multi servicos']
+ const key=String(c||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\\b(de|da|do|das|dos|e)\\b/g,' ').replace(/\\s+/g,' ').trim();
+ const items=[
+  [/diarista/,'house-gear'],[/manicure/,'hand-index-thumb'],[/eletricista/,'lightning-charge'],[/encanador/,'wrench-adjustable'],[/baba/,'person-hearts'],[/cuidador de idosos/,'heart-pulse'],[/personal trainer/,' dumbbell'],[/professor de musica/,'music-note-beamed'],[/professor de idiomas/,'translate'],[/pedreiro/,'bricks'],[/jardineiro/,'flower1'],[/professor particular/,'book'],[/cuidador de pets/,'paw'],[/ar condicionado/,'snow'],[/chaveiro/,'key'],[/eletrodomesticos/,'plug'],[/vidraceiro/,'window'],[/mudancas fretes/,'truck'],[/desentupimento/,'water'],[/informatica/,'laptop'],[/celulares/,'phone'],[/cortinas persianas/,'window-dock'],[/estofados/,'sofa'],[/paisagismo/,'tree'],[/automotiva/,'car-front'],[/maquiadora/,'brush'],[/massagista/,'hand-thumbs-up'],[/banho tosa/,'scissors'],[/fotografo/,'camera'],[/mecanico/,'gear'],[/marceneiro/,'hammer'],[/pintor/,'paint-bucket'],[/multi servicos/,'tools'],[/servicos gerais/,'tools']
  ];
- const matched=alias.find(([re])=>re.test(key));
- const normalizedIcons=Object.fromEntries(Object.entries(icons).map(([name,path])=>[normalize(name),path]));
- const path=normalizedIcons[matched?normalize(matched[1]):key]||normalizedIcons[normalize('servicos gerais')];
- return '<svg class="chamae-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+ const found=items.find(([re])=>re.test(key));
+ const name=found?found[1]:'tools';
+ return '<i class="bi bi-'+name.trim()+' chamae-category-symbol" aria-hidden="true"></i>';
 }
 
             async function clearChannel(ch){if(ch)try{await db.removeChannel(ch)}catch(e){console.warn('Falha ao encerrar canal realtime:',e)}}
