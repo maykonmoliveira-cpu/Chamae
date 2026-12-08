@@ -283,9 +283,26 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
   'servicos gerais':'M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4z',
   'vidraceiro':'M4 3h16v18H4zM7 6h10v12H7z'
  };
- const exactKey=s.replace(/[^a-z0-9]+/g,' ').trim();
- const normalizedExactIcons=Object.fromEntries(Object.entries(exactIcons).map(([key,value])=>[key.replace(/[^a-z0-9]+/g,' ').trim(),value]));
- if(normalizedExactIcons[exactKey])p=normalizedExactIcons[exactKey];
+ const normalizeIconKey=value=>String(value).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\\b(de|da|do|das|dos|e)\\b/g,' ').replace(/\\s+/g,' ').trim();
+ const exactKey=normalizeIconKey(c);
+ const normalizedExactIcons=Object.fromEntries(Object.entries(exactIcons).map(([key,value])=>[normalizeIconKey(key),value]));
+ const matchedExactKey=Object.keys(normalizedExactIcons).find(key=>key===exactKey || (key.length>5 && exactKey.includes(key)));
+ if(matchedExactKey)p=normalizedExactIcons[matchedExactKey];
+ // Slugs and labels shortened by the UI are mapped to the same category-specific artwork.
+ const categoryAliases=[
+  [/\\b(ar condicionado|climatizacao)\\b/,'instalacao e manutencao de ar condicionado'],
+  [/\\b(cortinas|persianas)\\b/,'instalacao de cortinas e persianas'],
+  [/\\b(maquiagem|maquiadora)\\b/,'maquiadora'],
+  [/\\b(marcenaria|marceneiro|carpintaria)\\b/,'marceneiro'],
+  [/\\b(massagem|massagista)\\b/,'massagista'],
+  [/\\b(eletrodomesticos)\\b/,'conserto de eletrodomesticos'],
+  [/\\b(celular|celulares)\\b/,'conserto de celulares'],
+  [/\\b(vidraceiro|vidros)\\b/,'vidraceiro'],
+  [/\\b(estofados|higienizacao)\\b/,'higienizacao de estofados'],
+  [/\\b(lavagem automotiva|estetica automotiva)\\b/,'lavagem e estetica automotiva']
+ ];
+ const alias=categoryAliases.find(([re])=>re.test(exactKey));
+ if(alias && normalizedExactIcons[alias[1]])p=normalizedExactIcons[alias[1]];
  return '<svg class="chamae-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';
 }
 
