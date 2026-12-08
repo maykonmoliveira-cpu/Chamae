@@ -285,7 +285,8 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
   [/multi.*servico/,'multi servicos']
  ];
  const matched=alias.find(([re])=>re.test(key));
- const path=icons[matched?matched[1]:key]||icons['servicos gerais'];
+ const normalizedIcons=Object.fromEntries(Object.entries(icons).map(([name,path])=>[normalize(name),path]));
+ const path=normalizedIcons[matched?normalize(matched[1]):key]||normalizedIcons[normalize('servicos gerais')];
  return '<svg class="chamae-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
 }
 
