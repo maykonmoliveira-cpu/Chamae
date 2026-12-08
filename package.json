@@ -4,10 +4,10 @@
   "private": true,
   "description": "Chamaê - versão Web e Android com Capacitor",
   "scripts": {
-    "web": "npx serve www",
-    "build": "echo 'Chamaê web files are in www/'",
-    "cap:sync": "npx cap sync",
-    "android": "npx cap open android"
+    "web": "npm run build && npx serve .",
+    "build": "node -e \"require('fs').copyFileSync('index.html','www/index.html')\"",
+    "cap:sync": "npm run build && npx cap sync android",
+    "android": "npm run cap:sync && npx cap open android"
   },
   "dependencies": {
     "@capacitor/core": "^7.4.3"
