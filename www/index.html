@@ -1,13 +1,14 @@
 <!doctype html>
             <html lang="pt-BR">
             <head>
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0">
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
             <meta name="theme-color" content="#124B91">
             <meta name="apple-mobile-web-app-capable" content="yes">
             <meta name="apple-mobile-web-app-title" content="Chamaê">
             <title>Chamaê — MVP conectado</title>
-            <style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">\n            <style>
             :root{--blue:#124B91;--orange:#F07822;--bg:#F4F7FB;--muted:#65758B;--line:#E3EAF2;--green:#168653;--red:#B42318}
             *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172B45}
             header{background:#102A50;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:4;box-shadow:0 1px 5px #0001}
@@ -37,9 +38,9 @@
             .notice{padding:11px;border-radius:12px;background:#FFF6E8;color:#84500B;font-size:12px;line-height:1.45;margin:12px 0}
             .error{color:#B42318;background:#FEF3F2;padding:10px;border-radius:10px;font-size:13px}.option{display:block;width:100%;text-align:left;background:white;border:1px solid #E1E7EF;border-radius:12px;padding:13px;margin:8px 0}
             .option.selected{border:2px solid var(--blue);background:#EDF4FF}.service-row{border-top:1px solid var(--line);padding:11px 0}
-            .category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 20px}.category-item{min-width:0;min-height:76px;padding:12px 10px;gap:8px;justify-content:flex-start}.category-item .category-icon{flex:0 0 34px;width:34px;height:34px;font-size:21px}.category-item .category-arrow{margin-left:auto}
-            .category-item{width:100%;display:flex;align-items:center;gap:15px;padding:13px 15px;background:#D6E7F8;border:1px solid #B3CDEA;border-radius:13px;color:#173B68;text-align:left;font-weight:850}
-            .category-icon{width:42px;font-size:27px;text-align:center;flex:0 0 42px}.category-arrow{margin-left:auto;color:var(--blue);font-size:22px}
+            .category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+            .category-item{min-width:0;min-height:58px;display:flex;align-items:center;gap:9px;padding:9px 10px;background:#fff;border:1px solid #DCE5F1;border-radius:11px;color:#172B45;text-align:left;font-size:13px;font-weight:800;line-height:1.2}
+            .category-icon{width:27px;font-size:21px;text-align:center;flex:0 0 27px}.category-arrow{margin-left:auto;color:var(--blue);font-size:18px}
             .category-item.selected{border:2px solid var(--blue);background:#EDF4FF}
             .service-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#EDF4FF;display:inline-grid;place-items:center;font-size:20px;margin-right:8px;vertical-align:middle}.nav-icon{display:inline-grid;place-items:center;min-width:24px}
             #screenLayer{position:fixed;inset:0;z-index:9999;display:none;background:var(--bg);overflow:hidden}
@@ -58,18 +59,146 @@
 .chamae-notification-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:5px;border-radius:99px;background:#e65b35;color:#fff;font-size:11px;font-weight:800;line-height:18px}
 .notification-row{cursor:pointer}
 .notification-row:focus{outline:2px solid var(--primary,#2463a6);outline-offset:2px}
+
+/* Chamaê visual refresh — camada visual, sem alterar fluxos ou funcionalidades */
+:root{
+ --blue:#1456A0;--orange:#F07822;--bg:#F3F6FC;--muted:#718096;--line:#E4EAF3;
+ --navy:#0B1F3A;--cyan:#45B9E8;--surface:#FFFFFF;--green:#168653;--red:#B42318;
+}
+body{
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(69,185,232,.10),transparent 32rem),
+  radial-gradient(ellipse at 100% 12%,rgba(20,86,160,.08),transparent 28rem),
+  var(--bg);
+ color:#142944;
+}
+header{
+ min-height:62px;padding:12px 18px;
+ background:linear-gradient(115deg,#081A32 0%,#103B70 62%,#1456A0 100%);
+ border-bottom:1px solid rgba(255,255,255,.12);
+ box-shadow:0 8px 24px rgba(8,26,50,.18);
+}
+.logo{font-size:29px;letter-spacing:-1.4px;text-shadow:0 2px 14px rgba(69,185,232,.22)}
+.logo span{color:#FF9A45}
+.city{font-size:10px;letter-spacing:1.25px;color:#D9E9FA}
+nav.top-navigation{
+ top:62px;background:rgba(255,255,255,.94);
+ border-bottom:1px solid rgba(210,222,238,.9);
+ box-shadow:0 8px 22px rgba(20,48,82,.07);
+ padding:8px 10px;gap:7px;backdrop-filter:blur(14px);
+}
+nav.top-navigation button{
+ min-height:49px;border:1px solid transparent;border-radius:13px;
+ color:#718096;font-size:10px;transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+nav.top-navigation button.active{
+ color:#124B91;background:linear-gradient(135deg,#EAF4FF,#F2F8FF);
+ border-color:#D5E7FA;box-shadow:inset 0 1px 0 #fff;
+}
+nav.top-navigation button .nav-icon{font-size:18px}
+main{padding-top:20px}
+h1{font-size:26px;letter-spacing:-.7px;color:#102B4D}
+h2{font-size:18px;letter-spacing:-.25px;color:#16375E}
+.sub{color:#73839A}
+.card{
+ background:rgba(255,255,255,.96);border:1px solid #E1E9F3;border-radius:19px;
+ padding:17px;margin:14px 0;box-shadow:0 7px 22px rgba(24,55,92,.055);
+}
+.action{
+ min-height:47px;border-radius:13px;padding:13px 16px;
+ background:linear-gradient(135deg,#1456A0,#1975BD);
+ box-shadow:0 5px 13px rgba(20,86,160,.16);
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+.action:active{transform:scale(.985);filter:brightness(.97)}
+.secondary{background:#EAF3FD;color:#1456A0;box-shadow:none;border:1px solid #D7E6F6}
+.orange{background:linear-gradient(135deg,#F07822,#FF984B);box-shadow:0 5px 13px rgba(240,120,34,.16)}
+.danger{background:#FFF0EF;color:#B42318;box-shadow:none;border:1px solid #F6D8D5}
+input,select,textarea{
+ border:1px solid #DCE5F0;border-radius:13px;background:#fff;
+ box-shadow:0 1px 2px rgba(16,43,77,.025);transition:border-color .15s ease,box-shadow .15s ease;
+}
+input:focus,select:focus,textarea:focus{
+ outline:none;border-color:#58A6DF;box-shadow:0 0 0 3px rgba(69,185,232,.15);
+}
+.category-list{gap:10px;margin:14px 0 20px}
+.category-item{
+ min-height:62px;border:1px solid #DFE8F3;border-radius:14px;
+ background:linear-gradient(145deg,#fff,#F9FBFE);
+ box-shadow:0 3px 10px rgba(20,48,82,.035);
+}
+.category-item.selected{border:1.5px solid #2D82C7;background:#EDF6FF;box-shadow:0 0 0 3px rgba(69,185,232,.10)}
+.category-icon{color:#1456A0}
+.avatar{background:linear-gradient(145deg,#E6F3FF,#DCEBFA);color:#1456A0}
+.tag{background:#EAF4FF;color:#1456A0;border:1px solid #D8E9FA}
+.verified{background:#E9F8F0;border:1px solid #CDEEDB}
+.option{border-color:#DFE8F3;border-radius:14px;box-shadow:0 2px 8px rgba(20,48,82,.03)}
+.option.selected{border:1.5px solid #2D82C7;background:#EDF6FF}
+.full-screen-header{
+ background:linear-gradient(110deg,#fff,#F7FAFE);border-bottom:1px solid #E1EAF4;
+ box-shadow:0 5px 16px rgba(20,48,82,.06);
+}
+.full-screen-header button{background:#EAF4FF;border:1px solid #D8E9FA}
+.chat{border:1px solid #DCE8F5;background:#EDF4FC}
+.chat.mine{background:#E8F7EF;border-color:#D4EFDF}
+.notice{border:1px solid #F4E4C9;border-radius:13px}
+.error{border:1px solid #F2D5D2;border-radius:13px}
+button:focus-visible{outline:3px solid rgba(69,185,232,.45);outline-offset:2px}
+@media(max-width:520px){
+ header{min-height:58px;padding:10px 16px}
+ nav.top-navigation{top:58px;padding:7px 6px;gap:3px}
+ nav.top-navigation button{min-width:55px;padding:6px 8px}
+ main{padding:17px 13px 30px}
+ .card{padding:15px;border-radius:17px}
+ h1{font-size:24px}
+}
+@media(min-width:900px){
+ header{padding-left:max(24px,calc((100vw - 1080px)/2));padding-right:max(24px,calc((100vw - 1080px)/2))}
+ nav.top-navigation{justify-content:center}
+}
+
+
+/* Ícones vetoriais consistentes no lugar de emojis */
+.chamae-category-symbol{font-size:27px;line-height:1;display:inline-flex;align-items:center;justify-content:center;color:inherit;font-weight:normal;font-style:normal;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";-webkit-font-smoothing:antialiased}\n.chamae-icon{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.top-navigation button .nav-icon{width:27px;height:25px;min-width:27px;color:inherit}
+nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.category-icon{display:grid;place-items:center;width:30px;flex:0 0 30px;color:#1763A8}
+.category-icon .chamae-icon{width:23px;height:23px}
+.avatar .chamae-icon{width:25px;height:25px}
+.full-screen-header strong .chamae-icon{display:inline-block;vertical-align:middle;margin-right:6px;color:#1763A8}
+.service-icon .chamae-icon{width:20px;height:20px}
+\n/* Banner principal da busca de profissionais */\n.providers-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:190px!important;margin:4px 0 16px!important;padding:24px 20px!important;border-radius:22px!important;background-color:#102A50!important;background-image:linear-gradient(118deg,#102A50 0%,#14569B 58%,#2479C5 100%)!important;color:#FFFFFF!important;box-shadow:0 12px 26px rgba(18,63,112,.24)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;opacity:1!important}.providers-hero-copy{position:relative!important;z-index:3!important;max-width:75%!important;opacity:1!important;color:#FFFFFF!important}.providers-hero-kicker{display:inline-block!important;font-size:9px!important;font-weight:900!important;letter-spacing:1.15px!important;color:#FFFFFF!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.38)!important;border-radius:30px!important;padding:6px 9px!important;opacity:1!important}.providers-hero h1{font-size:27px!important;line-height:1.08!important;letter-spacing:-.7px!important;font-weight:950!important;color:#FFFFFF!important;text-shadow:0 2px 8px rgba(0,0,0,.18)!important;margin:13px 0 7px!important;opacity:1!important}.providers-hero p{font-size:13px!important;line-height:1.45!important;color:#F1F7FF!important;text-shadow:0 1px 5px rgba(0,0,0,.18)!important;margin:0!important;max-width:245px!important;opacity:1!important}.providers-hero-art{position:absolute!important;z-index:2!important;right:0!important;top:0!important;bottom:0!important;width:42%!important;height:100%!important;pointer-events:none!important;overflow:hidden!important}.hero-orbit{position:absolute;border:1px solid #FFFFFF28;border-radius:50%;transform:rotate(-25deg)}.hero-orbit-one{width:132px;height:132px;right:-21px;top:17px}.hero-orbit-two{width:94px;height:94px;right:1px;top:37px}.hero-search-icon{position:absolute;right:31px;top:48px;width:58px;height:58px;border-radius:19px;background:#FFFFFF20;border:1px solid #FFFFFF55;display:grid;place-items:center;transform:rotate(8deg);box-shadow:0 8px 18px #071d3d40;backdrop-filter:blur(5px)}.hero-search-icon svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.hero-spark{position:absolute;color:#FFB45F;font-size:20px}.hero-spark-one{right:18px;top:24px}.hero-spark-two{right:108px;bottom:22px;font-size:13px}@media(max-width:380px){.providers-hero{padding:18px 15px;min-height:155px}.providers-hero h1{font-size:22px}.providers-hero-copy{max-width:78%}.providers-hero-art{right:-15px;opacity:.85}}\n.hero-professional-avatar{position:absolute!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;max-width:220px!important;max-height:220px!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:center!important;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}.hero-professional-avatar svg{width:100%!important;height:100%!important;display:block;overflow:visible}@media(max-width:380px){.providers-hero-art{right:0!important;width:42%!important;height:100%!important}.hero-professional-avatar{right:0!important;width:100%!important;height:100%!important;max-width:160px!important;max-height:160px!important}.providers-hero-copy{max-width:62%!important}.providers-hero h1{font-size:23px!important}}
+/* Home restaurada conforme referência, preservando o banner azul atual */
+.ch-home-greeting{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 14px;padding:4px 2px;color:#14243F}
+.ch-home-greeting h1{font-size:21px;line-height:1.2;margin:0 0 5px;font-weight:850;color:#14243F}
+.ch-home-greeting p{font-size:12px;line-height:1.4;margin:0;color:#63748E;max-width:290px}
+.ch-home-notification{width:48px;height:48px;border:0;border-radius:16px;background:#EDF4FF;color:#245AC4;font-size:25px;flex:0 0 48px}
+.ch-home-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.ch-home-category{min-width:0;min-height:104px;height:auto;padding:12px 10px;border:1px solid #DCE6F3;border-radius:16px;background:#fff;box-shadow:0 3px 10px #173A600A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#1B3154;font-size:13px;line-height:1.25;font-weight:800;text-align:center;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.ch-home-category-icon{width:38px;height:38px;flex:0 0 38px;border-radius:13px;background:#EDF4FF;color:#1763A8;display:grid;place-items:center;font-size:22px}
+.ch-home-category>span:last-child{display:block;width:100%;min-width:0;max-width:100%;padding:0 2px;box-sizing:border-box;font-size:13px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-align:center}
+.ch-home-category-icon .chamae-icon{width:23px;height:23px}
+.ch-home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.ch-home-shortcuts button{min-width:0;min-height:76px;padding:10px;border:1px solid #DCE6F3;border-radius:17px;background:#fff;display:flex;align-items:center;gap:9px;text-align:left;color:#172A49;box-shadow:0 3px 10px #173A600A}
+.ch-home-shortcuts button>span:first-child{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#EAF7FA;color:#2584A8;display:grid;place-items:center;font-size:23px}
+.ch-home-shortcuts b,.ch-home-shortcuts small{display:block}.ch-home-shortcuts b{font-size:12px}.ch-home-shortcuts small{font-size:9px;line-height:1.3;color:#7A8BA3;margin-top:3px}
+.ch-home-verified{min-height:92px;margin:14px 0 20px;padding:15px;border-radius:20px;background:linear-gradient(115deg,#0649B5 0%,#0878D6 66%,#10AFCB 100%);color:#fff;display:flex;align-items:center;gap:12px;box-shadow:0 8px 20px #0755C92A}
+.ch-home-verified>b{font-size:31px;font-weight:500}.ch-home-verified strong,.ch-home-verified small{display:block}.ch-home-verified strong{font-size:14px}.ch-home-verified small{font-size:11px;color:#E9F7FF;margin-top:4px}.ch-home-verified i{margin-left:auto;font-size:36px;font-style:normal;color:#C9F4FF}
+.ch-home-featured-head{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}.ch-home-featured-head h2{margin:0;font-size:17px;color:#172A49}.ch-home-featured-head span{font-size:11px;color:#7A8BA3}
+#providerSearch{width:100%;box-sizing:border-box;margin:0 0 12px;padding:15px 16px;border:1px solid #DCE6F3;border-radius:16px;background:#fff;color:#172A49;font-size:14px;box-shadow:0 3px 12px #173A6010}
+@media(max-width:380px){.ch-home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ch-home-category{min-height:98px;font-size:12px;padding:10px 8px}.ch-home-category>span:last-child{font-size:12px}.ch-home-category-icon{width:34px;height:34px;flex-basis:34px}}
 </style>
             </head>
             <body>
             <header><div class="logo">chama<span>ê</span></div><div class="city">JOINVILLE • SC</div></header>
             <nav aria-label="Navegação principal" class="top-navigation">
-            <button data-tab="home" class="active"><span class="nav-icon" aria-hidden="true">🏠</span><span>Início</span></button>
-            <button data-tab="orders"><span class="nav-icon" aria-hidden="true">📋</span><span>Serviços</span></button>
-            <button data-tab="favorites"><span class="nav-icon" aria-hidden="true">⭐</span><span>Favoritos</span></button>
-            <button data-tab="chat"><span class="nav-icon" aria-hidden="true">💬</span><span>Chat</span></button>
-            <button data-tab="provider"><span class="nav-icon" aria-hidden="true">🧰</span><span>Profissional</span></button>
-            <button data-tab="admin" id="adminTab" style="display:none"><span class="nav-icon" aria-hidden="true">⚙️</span><span>Administração</span></button>
-            <button data-tab="profile"><span class="nav-icon" aria-hidden="true">👤</span><span>Perfil</span></button>
+            <button data-tab="home" class="active"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Início</span></button>
+            <button data-tab="orders"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M8 10h8M8 14h8M8 18h5"/></svg></span><span>Serviços</span></button>
+            <button data-tab="favorites"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span>Favoritos</span></button>
+            <button data-tab="chat"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2 1.4-4.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>Chat</span></button>
+            <button data-tab="provider"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg></span><span>Profissional</span></button>
+            <button data-tab="admin" id="adminTab" style="display:none"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/></svg></span><span>Administração</span></button>
+            <button data-tab="profile"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Perfil</span></button>
             </nav>
             <main id="app"><p>Carregando Chamaê...</p></main>
             <div id="screenLayer" aria-live="polite"></div>
@@ -83,14 +212,16 @@
             const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
             const $=id=>document.getElementById(id);
             const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-            let session=null,user=null,profile=null,tab='home',selected=null,selectedServiceId=null,selectedCategory=null,selectedProviderId=null,activeBooking=null;
+            let session=null,user=null,profile=null,tab='home',selected=null,selectedServiceId=null,selectedCategory=null,selectedProviderId=null,activeBooking=null,pendingProviderCategory='';
             let providers=[],services=[],bookings=[],messages=[],notifications=[],ratedBookingIds=[],loyaltyBonuses=[],loyaltyProgress={},bookingPins={};let providersLoadError='',servicesLoadError='';
             let favorites=[];try{favorites=JSON.parse(localStorage.getItem('chamae_favorites')||'[]');if(!Array.isArray(favorites))favorites=[]}catch{favorites=[]}
             let chatRealtime=null,bookingRealtime=null,notificationRealtime=null;
             let renderVersion=0,bookingsLoadError='',chatLoadError='',notificationLoadError='';
             let searchRenderTimer=null;
             let isAdmin=false;
-            const BASE_CATEGORIES=['Diarista','Manicure','Eletricista','Encanador','Babá','Cuidador de idosos','Personal trainer','Professor de música','Professor de idiomas','Pedreiro','Jardineiro','Serviços gerais','Multi serviços','Pintor','Mecânico','Marceneiro','Fotógrafo','Professor particular','Cuidador de pets'];
+            let BASE_CATEGORIES=['Diarista','Manicure','Eletricista','Encanador','Babá','Cuidador de idosos','Personal trainer','Professor de música','Professor de idiomas','Pedreiro','Jardineiro','Serviços gerais','Multi serviços','Pintor','Mecânico','Marceneiro','Fotógrafo','Professor particular','Cuidador de pets'];
+            let categoriesLoadError='';
+            async function loadServiceCategories(){const{data,error}=await db.from('service_categories').select('id,name,slug,is_active,display_order').eq('is_active',true).order('display_order',{ascending:true});if(error){categoriesLoadError=error.message||'Não foi possível carregar as categorias.';console.warn('Falha ao carregar categorias do Supabase:',error);return}BASE_CATEGORIES=(data||[]).map(x=>x.name).filter(Boolean).sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));categoriesLoadError=''}
             function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
             function validCPF(value){let c=String(value||'').replace(/\D/g,'');if(c.length!==11||/^(\d)\1{10}$/.test(c))return false;let calc=(base,factor)=>{let sum=0;for(let n of base)sum+=Number(n)*factor--;let r=(sum*10)%11;return r===10?0:r};return calc(c.slice(0,9),10)===Number(c[9])&&calc(c.slice(0,10),11)===Number(c[10])}
             function arg(s=''){return JSON.stringify(String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
@@ -98,7 +229,16 @@
             function btn(t,fn,k=''){return `<button class="action ${k}" onclick="${fn}">${t}</button>`}
             function notice(s,k='notice'){return `<div class="${k}">${esc(s)}</div>`}
             function dateToday(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-            function icon(c=''){c=String(c).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(/diarist|limpeza|faxin/.test(c))return'🧹';if(/manicur|unha/.test(c))return'💅';if(/eletric/.test(c))return'⚡';if(/encan|hidraul/.test(c))return'🔧';if(/cuidador.*pet|pet|animal/.test(c))return'🐶';if(/idoso/.test(c))return'👴';if(/bab|cuidador/.test(c))return'🧸';if(/jardina/.test(c))return'🌷';if(/pintor/.test(c))return'🖌️';if(/pedreir|reforma/.test(c))return'🧱';if(/mecan|autom/.test(c))return'🚗';if(/fotograf/.test(c))return'📷';if(/personal/.test(c))return'🏋️';if(/professor.*musica|musica/.test(c))return'🎸';if(/professor|aula/.test(c))return'📚';return'🧰'}
+            function icon(c=''){
+ const key=String(c||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(de|da|do|das|dos|e)\b/g,' ').replace(/\s+/g,' ').trim();
+ const items=[
+  [/diarista/,'cleaning_services'],[/manicure/,'content_cut'],[/eletricista/,'electrical_services'],[/encanador/,'plumbing'],[/baba/,'child_care'],[/cuidador idosos/,'elderly'],[/personal trainer/,'fitness_center'],[/professor musica/,'music_note'],[/professor idiomas/,'translate'],[/pedreiro/,'construction'],[/jardineiro/,'yard'],[/professor particular/,'menu_book'],[/cuidador pets/,'pets'],[/ar condicionado/,'ac_unit'],[/chaveiro/,'vpn_key'],[/eletrodomesticos/,'home_repair_service'],[/vidraceiro/,'window'],[/mudancas fretes/,'local_shipping'],[/desentupimento/,'water_drop'],[/informatica/,'computer'],[/celulares/,'smartphone'],[/cortinas persianas/,'curtains'],[/estofados/,'weekend'],[/paisagismo/,'park'],[/automotiva/,'car_repair'],[/maquiadora/,'face'],[/massagista/,'spa'],[/banho tosa/,'content_cut'],[/fotografo/,'photo_camera'],[/mecanico/,'settings'],[/marceneiro/,'carpenter'],[/pintor/,'format_paint'],[/multi servicos/,'handyman'],[/servicos gerais/,'home_repair_service']
+ ];
+ const found=items.find(([re])=>re.test(key));
+ const name=found?found[1]:'handyman';
+ return '<span class="material-symbols-outlined chamae-category-symbol" aria-hidden="true">'+name+'</span>';
+}
+
             async function clearChannel(ch){if(ch)try{await db.removeChannel(ch)}catch(e){console.warn('Falha ao encerrar canal realtime:',e)}}
             async function clearRealtime(){await Promise.all([clearChannel(chatRealtime),clearChannel(bookingRealtime),clearChannel(notificationRealtime)]);chatRealtime=bookingRealtime=notificationRealtime=null}
             async function loadProfile(){if(!user)return;let{data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;profile=data}
@@ -115,7 +255,7 @@
              }
              profile=data;return profile;
             }
-            async function loadProviders(){let{data,error}=await db.from('providers').select('id,user_id,name,category,area,rating,half_day_price,full_day_price,about,available').order('created_at',{ascending:false});if(error){console.warn('Falha ao carregar profissionais:',error);providers=[];providersLoadError=error.message||'Não foi possível carregar os profissionais.'}else{providers=data||[];providersLoadError=''}}
+            async function loadProviders(){let{data,error}=await db.from('providers').select('id,user_id,name,category,categories,area,rating,service_price,half_day_price,full_day_price,about,available').order('created_at',{ascending:false});if(error){console.warn('Falha ao carregar profissionais:',error);providers=[];providersLoadError=error.message||'Não foi possível carregar os profissionais.'}else{providers=data||[];providersLoadError=''}}
             async function loadServices(){let{data,error}=await db.from('services').select('*').order('created_at',{ascending:false});if(error){console.warn('Falha ao carregar serviços:',error);services=[];servicesLoadError=error.message||'Não foi possível carregar os serviços.'}else{services=data||[];servicesLoadError=''}}
             async function loadBookings(){if(!user){bookings=[];bookingPins={};bookingsLoadError='';return}let{data,error}=await db.from('bookings').select('*').order('created_at',{ascending:false});if(error){console.warn(error);bookings=[];bookingsLoadError=error.message||'Falha ao carregar contratações.'}else{bookings=data||[];bookingsLoadError='';bookingPins={};const ownIds=bookings.filter(b=>b.client_id===user.id).map(b=>b.id);if(ownIds.length){const pinResult=await db.from('booking_start_pins').select('booking_id,pin').eq('client_id',user.id).in('booking_id',ownIds);if(pinResult.error)console.warn('Não foi possível carregar os PINs do contratante:',pinResult.error);else bookingPins=Object.fromEntries((pinResult.data||[]).map(x=>[x.booking_id,x.pin]));}}}
             async function loadNotifications(){if(!user){notifications=[];return}let{data,error}=await db.from('notifications').select('*').eq('recipient_id',user.id).order('created_at',{ascending:false}).limit(30);if(error){console.warn('Falha ao carregar notificações:',error);notifications=[];notificationLoadError=error.message||'Não foi possível carregar as notificações.'}else{notifications=data||[];notificationLoadError=''}}
@@ -205,20 +345,20 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
             function providerMatchesCategory(provider,category){
              const target=normalizeCategory(category);
              if(!target)return false;
-             const terms=[provider.category,provider.name,...services.filter(s=>s.provider_id===provider.id&&(s.available===true||s.available===undefined)).flatMap(s=>[s.category,s.title,s.description])].map(normalizeCategory).filter(Boolean);
+             const terms=[...(Array.isArray(provider.categories)?provider.categories:[]),provider.category,provider.name,...services.filter(s=>s.provider_id===provider.id&&(s.available===true||s.available===undefined)).flatMap(s=>[s.category,s.title,s.description])].map(normalizeCategory).filter(Boolean);
              return terms.some(term=>term===target||term.startsWith(target+' ')||target.startsWith(term+' ')||term.includes(target)||target.includes(term));
             }
             function providerMatchesSearch(provider,query=''){
              const q=normalizeCategory(query);
              if(!q)return true;
-             const terms=[provider.name,provider.area,provider.category,...services.filter(s=>s.provider_id===provider.id&&s.available===true).flatMap(s=>[s.title,s.category,s.description])].map(normalizeCategory).filter(Boolean);
+             const terms=[provider.name,provider.area,...(Array.isArray(provider.categories)?provider.categories:[]),provider.category,...services.filter(s=>s.provider_id===provider.id&&s.available===true).flatMap(s=>[s.title,s.category,s.description])].map(normalizeCategory).filter(Boolean);
              return terms.some(term=>term.includes(q));
             }
-            function providerCard(p){let count=services.filter(s=>s.provider_id===p.id&&s.available===true).length;return card(`<div class="row"><div class="avatar">${icon(p.category)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${esc(p.category)} · ${esc(p.area||'Joinville')}</div><div class="rating">${Number(p.rating)>0?'★ '+Number(p.rating).toFixed(1):'Sem avaliações'}</div>${p._verified?'<span class="verified">✓ Perfil Verificado</span>':''}</div></div><div class="between"><span class="price">${count} serviço(s)</span><button class="link" onclick="toggleFavorite(${arg(p.id)})">${favorites.includes(p.id)?'♥ Salvo':'♡ Favoritar'}</button><button class="link" onclick="selectProvider(${arg(p.id)})">Ver serviços ›</button></div>`)}
+            function providerCard(p){let count=services.filter(s=>s.provider_id===p.id&&s.available===true).length;const cats=Array.isArray(p.categories)&&p.categories.length?p.categories:[p.category].filter(Boolean);const profileServices=services.filter(s=>s.provider_id===p.id&&s.available===true);const profileIconText=[p.about||"",...profileServices.flatMap(s=>[s.description,s.title,s.category]),...cats].filter(Boolean).join(" ");return card(`<div class="row"><div class="avatar">${icon(profileIconText||p.category)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${cats.map(esc).join(' · ')} · ${esc(p.area||'Joinville')}</div><div class="rating">${Number(p.rating)>0?'★ '+Number(p.rating).toFixed(1):'Sem avaliações'}</div>${p._verified?'<span class="verified">✓ Perfil Verificado</span>':''}</div></div><div class="between"><span class="price">${count} serviço(s)</span><button class="link" onclick="toggleFavorite(${arg(p.id)})">${favorites.includes(p.id)?'♥ Salvo':'♡ Favoritar'}</button><button class="link" onclick="selectProvider(${arg(p.id)})">Ver serviços ›</button></div>`)}
             async function home(){
              if(!user)return authView();
              const q=(window.searchQuery||'').trim();
-             const cats=[...new Set([...BASE_CATEGORIES,...providers.map(p=>p.category).filter(Boolean),...services.filter(s=>s.available===true).map(s=>s.category).filter(Boolean)])];
+             const cats=[...new Set(BASE_CATEGORIES)].sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
              if(selected){
               const p=providers.find(x=>x.id===selected);
               if(p&&p.available===true){
@@ -231,20 +371,27 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
               let list=providers.filter(p=>p.available===true&&providerMatchesCategory(p,selectedCategory)&&providerMatchesSearch(p,q));
               list=await verifiedProviders(list);
               const results=list.length?list.map(providerCard).join(''):card('<p class="sub">Não encontramos profissionais verificados nesta categoria. Confira se há profissionais cadastrados, disponíveis e com verificação aprovada no Chamaê.</p>');
-              return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selectedCategory=null;selected=null;render()">← Voltar</button><strong>${icon(selectedCategory)} ${esc(selectedCategory)}</strong></div><div class="full-screen-content">${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${results}</div></section>`;
+              const registrationCard=profile?.role==='prestador'?card(`<h2>É profissional desta categoria?</h2><p class="sub">Cadastre aqui o serviço que você oferece em ${esc(selectedCategory)}. O cadastro ficará vinculado ao seu perfil profissional.</p><button class="action orange" onclick="openCategoryServiceRegistration(${arg(selectedCategory)})">+ Cadastrar serviço em ${esc(selectedCategory)}</button>`):'';
+              return `<section class="full-screen-view"><div class="full-screen-header"><button onclick="selectedCategory=null;selected=null;render()">← Voltar</button><strong>${icon(selectedCategory)} ${esc(selectedCategory)}</strong></div><div class="full-screen-content">${providersLoadError||servicesLoadError?notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error'):''}${registrationCard}${results}</div></section>`;
              }
-             let html=`<h1>Encontre profissionais</h1><p class="sub">Escolha uma categoria e encontre profissionais em Joinville e região.</p><input id="providerSearch" placeholder="Buscar serviço, profissional ou bairro" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)">`;
-             if(providersLoadError||servicesLoadError){
-              html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
-             }
-             html+=`<div class="category-list">${cats.filter(c=>!q||normalizeCategory(c).includes(normalizeCategory(q))||providers.some(p=>providerMatchesCategory(p,c)&&providerMatchesSearch(p,q))).map(c=>`<button class="category-item" onclick="openCategory(${arg(c)})"><span class="category-icon">${icon(c)}</span>${esc(c)}<span class="category-arrow">›</span></button>`).join('')}</div>`;
+             const first=esc((profile?.full_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'').split(' ')[0]);
+             let html=`<section class="ch-home-greeting"><div><h1>Olá, ${first}! 👋</h1><p>Encontre profissionais de confiança para o que você precisa.</p></div><button class="ch-home-notification" onclick="tab='notifications';render()" aria-label="Notificações">♧</button></section>
+             <section class="providers-hero" style="position:relative!important;isolation:isolate!important;overflow:hidden!important;display:block!important;box-sizing:border-box!important;width:100%!important;min-height:190px!important;padding:24px 20px!important;border-radius:22px!important;background:#102A50!important;background-image:linear-gradient(115deg,#102A50 0%,#14569B 58%,#2479C5 100%)!important;color:#FFFFFF!important;box-shadow:0 12px 26px rgba(18,63,112,.24)!important"><div class="providers-hero-copy" style="position:relative!important;z-index:4!important;width:72%!important;max-width:72%!important;color:#FFFFFF!important"><span class="providers-hero-kicker">CHAMAÊ • SERVIÇOS PERTO DE VOCÊ</span><h1 style="color:#FFFFFF!important;text-shadow:0 2px 8px rgba(0,0,0,.25)">Encontre quem resolve.</h1><p style="color:#F1F7FF!important;text-shadow:0 1px 5px rgba(0,0,0,.2)">Os profissionais certos para facilitar o seu dia.</p></div></section>
+             <input id="providerSearch" placeholder="Qual serviço você precisa?" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)">`;
+             if(providersLoadError||servicesLoadError)html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
+             const normalizedQuery=normalizeCategory(q);const visibleCats=normalizedQuery?cats.filter(c=>normalizeCategory(c).startsWith(normalizedQuery)):cats;
+             html+=`<div class="ch-home-category-grid">${visibleCats.map(c=>`<button class="ch-home-category" onclick="openCategory(${arg(c)})"><span class="ch-home-category-icon">${icon(c)}</span><span>${esc(c)}</span></button>`).join('')}</div>`;
+             html+=`<div class="ch-home-shortcuts"><button onclick="tab='favorites';render()"><span>♡</span><span><b>Favoritos</b><small>Seus profissionais salvos</small></span></button><button onclick="tab='orders';render()"><span>▣</span><span><b>Meus Serviços</b><small>Acompanhe seus agendamentos</small></span></button></div>`;
+             html+=`<div class="ch-home-verified"><b>✓</b><span><strong>Profissionais Verificados</strong><small>Mais segurança, qualidade e confiança.</small></span><i>✦</i></div>`;
              const matches=providers.filter(p=>p.available===true&&providerMatchesSearch(p,q));
              if(q){
               const verified=await verifiedProviders(matches);
               html+='<h2>Resultados da busca</h2>';
               html+=verified.length?verified.map(providerCard).join(''):card('<p class="sub">Nenhum profissional verificado encontrado para essa busca.</p>');
              }else{
-              html+=card('<p class="sub">Selecione uma categoria para visualizar os profissionais correspondentes.</p>');
+              const featured=await verifiedProviders(providers.filter(p=>p.available===true).slice(0,3));
+              html+='<div class="ch-home-featured-head"><h2>Profissionais em destaque</h2><span>Verificados</span></div>';
+              html+=featured.length?featured.map(providerCard).join(''):card('<p class="sub">Selecione uma categoria para visualizar os profissionais correspondentes.</p>');
              }
              return html;
             }
@@ -255,10 +402,21 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              if(layer&&layer.parentElement!==document.body)document.body.appendChild(layer);
              render();
             }
+            async function openCategoryServiceRegistration(category){
+             if(!user)return alert('Entre na sua conta para cadastrar serviços.');
+             if(profile?.role!=='prestador')return alert('Esta opção é exclusiva para contas profissionais. Entre com uma conta do tipo “Quero oferecer serviços”.');
+             const mine=providers.filter(p=>p.user_id===user.id);
+             const chosen=mine.find(p=>p.category===category||(Array.isArray(p.categories)&&p.categories.includes(category)));
+             pendingProviderCategory=category;
+             selectedProviderId=chosen?.id||null;
+             tab='provider';await render();
+             if(chosen)newServiceForm(chosen.id,category);else newProviderForm(category);
+            }
             function closeFullScreen(){selected=null;selectedServiceId=null;selectedCategory=null;render()}
             function selectProvider(id){selected=id;selectedServiceId=null;render()}
             function selectService(pid,sid){selected=pid;selectedServiceId=sid;render()}
-            async function providerDetail(p){let verified=!!p.available&&await isVerified(p.id);if(!verified)return card(`<button class="link" onclick="selected=null;render()">‹ Voltar</button><h2>Perfil indisponível</h2><p class="sub">Este profissional não está disponível para novas solicitações no momento.</p>`);let list=services.filter(s=>s.provider_id===p.id&&s.available===true);return card(`<button class="link" onclick="selected=null;render()">‹ Voltar</button><div class="row"><div class="avatar">${icon(p.category)}</div><div><h1>${esc(p.name)}</h1><p class="sub">${esc(p.category)} · ${esc(p.area||'Joinville')}</p><div class="rating">${Number(p.rating)>0?'★ '+Number(p.rating).toFixed(1):'Sem avaliações'}</div>${verified?'<span class="verified">✓ Perfil Verificado</span>':''}</div></div><p class="sub">${esc(p.about||'')}</p><h2>Serviços disponíveis</h2>${list.map(s=>{let opts=[['single','Serviço avulso',s.price],['half','Meia diária (4 horas)',s.half_day_price],['full','Diária completa (8 horas)',s.full_day_price]].filter(x=>Number(x[2])>0);return `<div class="service-row"><div class="row"><span class="service-icon" aria-hidden="true">${icon(s.category||s.title)}</span><b>${esc(s.title)}</b></div><p class="sub">${esc(s.description||s.category||'')}</p><p class="sub">${opts.map(x=>x[1]+': '+money(x[2])).join(' · ')||'Preço não definido'}</p><button class="action" ${opts.length?'':'disabled'} onclick="selectService(${arg(p.id)},${arg(s.id)})">${selectedServiceId===s.id?'Selecionado':'Selecionar serviço'}</button></div>`}).join('')||'<p class="sub">Nenhum serviço disponível.</p>'}<h2>Solicitar contratação</h2><label class="sub">Modalidade</label><select id="bookingDuration"><option value="single">Serviço avulso</option><option value="half">Meia diária (4 horas)</option><option value="full">Diária completa (8 horas)</option></select><label class="sub">Data</label><input id="serviceDate" type="date" min="${dateToday()}"><label class="sub">Horário</label><input id="serviceTime" type="time"><textarea id="serviceNotes" placeholder="Observações"></textarea><p class="notice">A solicitação depende do aceite do profissional. Somente modalidades com preço cadastrado podem ser contratadas.</p>${btn('Solicitar serviço','createBooking()')}`)}
+            async function providerDetail(p){let verified=!!p.available&&await isVerified(p.id);if(!verified)return card(`<button class="link" onclick="selected=null;render()">‹ Voltar</button><h2>Perfil indisponível</h2><p class="sub">Este profissional não está disponível para novas solicitações no momento.</p>`);let list=services.filter(s=>s.provider_id===p.id&&s.available===true);let chosenService=list.find(x=>x.id===selectedServiceId);let bookingOptions=chosenService?[['single','Serviço por unidade',chosenService.price],['half','Meia diária (4 horas)',chosenService.half_day_price],['full','Diária completa (8 horas)',chosenService.full_day_price]].filter(x=>x[2]!==null&&x[2]!==undefined&&x[2]!==''&&Number(x[2])>0):[];return card(`<button class="link" onclick="selected=null;render()">‹ Voltar</button><div class="row"><div class="avatar">${icon(p.category)}</div><div><h1>${esc(p.name)}</h1><p class="sub">${esc(p.category)} · ${esc(p.area||'Joinville')}</p><div class="rating">${Number(p.rating)>0?'★ '+Number(p.rating).toFixed(1):'Sem avaliações'}</div>${verified?'<span class="verified">✓ Perfil Verificado</span>':''}</div></div><p class="sub">${esc(p.about||'')}</p><h2>Serviços disponíveis</h2>${list.map(s=>{let opts=[['single','Serviço avulso',s.price],['half','Meia diária (4 horas)',s.half_day_price],['full','Diária completa (8 horas)',s.full_day_price]].filter(x=>Number(x[2])>0);return `<div class="service-row"><div class="row"><span class="service-icon" aria-hidden="true">${icon([s.description,s.title,s.category].filter(Boolean).join(" "))}</span><b>${esc(s.title)}</b></div><p class="sub">${esc(s.description||s.category||'')}</p><p class="sub">${opts.map(x=>x[1]+': '+money(x[2])).join(' · ')||'Preço não definido'}</p><button class="action" ${opts.length?'':'disabled'} onclick="selectService(${arg(p.id)},${arg(s.id)})">${selectedServiceId===s.id?'Selecionado':'Selecionar serviço'}</button></div>`}).join('')||'<p class="sub">Nenhum serviço disponível.</p>'}<h2>Solicitar contratação</h2><p class="sub">Escolha uma modalidade disponível para este serviço. O valor é definido pelo profissional.</p><label class="sub" for="bookingDuration">Modalidade e valor</label><select id="bookingDuration" onchange="updateBookingPrice()" ${bookingOptions.length?'':'disabled'}>${bookingOptions.map(x=>'<option value="'+x[0]+'">'+x[1]+' — '+money(x[2])+'</option>').join('')||'<option value="">Selecione primeiro um serviço com preço cadastrado</option>'}</select><p id="bookingPricePreview" class="notice">${bookingOptions.length?'Valor selecionado: '+money(bookingOptions[0][2]):'Selecione um serviço para ver os valores disponíveis.'}</p><label class="sub">Data</label><input id="serviceDate" type="date" min="${dateToday()}"><label class="sub">Horário</label><input id="serviceTime" type="time"><textarea id="serviceNotes" placeholder="Observações"></textarea><p class="notice">A solicitação depende do aceite do profissional. Somente modalidades com preço cadastrado podem ser contratadas.</p>${btn('Solicitar serviço','createBooking()')}`)}
+            function updateBookingPrice(){const p=providers.find(x=>x.id===selected),s=services.find(x=>x.id===selectedServiceId&&x.provider_id===p?.id),duration=$('bookingDuration')?.value,raw=s?(duration==='half'?s.half_day_price:duration==='full'?s.full_day_price:s.price):null,el=$('bookingPricePreview');if(el)el.textContent=raw!==null&&raw!==undefined&&raw!==''&&Number(raw)>0?'Valor selecionado: '+money(raw):'Esta modalidade não possui preço cadastrado.';}
             function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem('chamae_favorites',JSON.stringify(favorites))}catch(e){console.warn('Não foi possível salvar favoritos neste aparelho:',e);alert('O navegador bloqueou o armazenamento local. Seus favoritos podem não ficar salvos após fechar a página.')}render()}
             async function createBooking(){
              if(!user)return alert('Entre na sua conta.');
@@ -290,7 +448,17 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
             function durationLabel(d){return({single:'Serviço avulso',half:'Meia diária · até 4 horas',full:'Diária completa · até 8 horas'})[d]||d||'Modalidade não informada'}
             function timeline(b){return[['Solicitado',b.created_at],['Aceito',b.accepted_at],['Iniciado',b.started_at],['Concluído',b.completed_at],['Cancelado',b.cancelled_at],['Recusado',b.rejected_at]].filter(x=>x[1]).map(x=>`<div class="sub">• ${x[0]}: ${new Date(x[1]).toLocaleString('pt-BR')}</div>`).join('')}
             function canAccessBooking(b){return !!user&&!!b&&(b.client_id===user.id||providers.some(p=>p.id===b.provider_id&&p.user_id===user.id))}
-            function bookingActions(b){let isP=providers.some(p=>p.id===b.provider_id&&p.user_id===user.id),isC=b.client_id===user.id,h='';if(isP&&b.status==='pending')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'accepted')">Aceitar serviço</button><button class="action secondary" onclick="changeStatus(${arg(b.id)},'rejected')">Rejeitar serviço</button>`;if(isP&&b.status==='accepted')h+=`<label class="sub" for="start-pin-${esc(b.id)}">Digite o PIN de 6 dígitos fornecido pelo contratante</label><input id="start-pin-${esc(b.id)}" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="PIN de início"><button class="action orange" onclick="validateBookingStartPin(${arg(b.id)})">Validar PIN e iniciar serviço</button>`;if(isP&&b.status==='in_progress')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'completed')">Concluir atendimento</button>`;if(isC&&['pending','accepted'].includes(b.status))h+=`<button class="action secondary" onclick="changeStatus(${arg(b.id)},'cancelled')">Cancelar solicitação</button>`;return h}
+            function bookingActions(b){let isP=providers.some(p=>p.id===b.provider_id&&p.user_id===user.id),isC=b.client_id===user.id,h='';if(isP&&b.status==='pending')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'accepted')">Aceitar serviço</button><button class="action secondary" onclick="changeStatus(${arg(b.id)},'rejected')">Rejeitar serviço</button>`;if(isP&&b.status==='accepted')h+=`<label class="sub" for="start-pin-${esc(b.id)}">Digite o PIN de 6 dígitos fornecido pelo contratante</label><input id="start-pin-${esc(b.id)}" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="PIN de início"><button class="action orange" onclick="validateBookingStartPin(${arg(b.id)})">Validar PIN e iniciar serviço</button>`;if(isP&&b.status==='in_progress')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'completed')">Concluir atendimento</button>`;if(isC&&['pending','accepted'].includes(b.status))h+=`<button class="action secondary" onclick="changeStatus(${arg(b.id)},'cancelled')">Cancelar solicitação</button>`;if(b.status==='cancelled'&&(isC||isP))h+=`<button class="action danger" onclick="deleteCancelledBooking(${arg(b.id)})">Excluir serviço cancelado</button>`;return h}
+            async function deleteCancelledBooking(id){
+             if(!user)return alert('Entre na sua conta novamente.');
+             const booking=bookings.find(b=>b.id===id);
+             if(!booking||booking.status!=='cancelled'||!canAccessBooking(booking))return alert('Somente participantes podem excluir uma contratação cancelada.');
+             if(!confirm('Excluir esta contratação cancelada do histórico? Esta ação não pode ser desfeita.'))return;
+             const{error}=await db.from('bookings').delete().eq('id',id);
+             if(error){console.error('Erro ao excluir contratação cancelada:',error);return alert('Não foi possível excluir: '+error.message);}
+             bookings=bookings.filter(b=>b.id!==id);
+             await render();
+            }
             async function validateBookingStartPin(id){
              try{
               if(!user)return alert('Entre na sua conta profissional novamente.');
@@ -349,7 +517,10 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
               alert('Avaliação enviada. Obrigado!');
              }catch(e){console.error('Erro ao enviar avaliação:',e);alert('Não foi possível enviar a avaliação: '+(e.message||e))}
             }
-            function notificationsView(){
+            function isCancellationNotification(n){
+ return /cancelad[oa]|cancelamento/i.test(String(n.title||'')+' '+String(n.body||''));
+}
+function notificationsView(){
  const unread=notifications.filter(n=>!n.read_at).length;
  return card(`<div class="between"><h2>Notificações</h2><span class="tag">${unread} não lida(s)</span></div>
  ${notificationLoadError?notice(notificationLoadError,'error'):''}
@@ -357,7 +528,17 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
  <b>${esc(n.title)}</b><p class="sub">${esc(n.body)}</p>
  <small class="sub">${new Date(n.created_at).toLocaleString('pt-BR')}</small>
  <p class="sub">${n.read_at?'Lida':'Toque para abrir a contratação relacionada'}</p>
+ ${isCancellationNotification(n)?`<button type="button" class="action danger" style="width:auto;padding:8px 13px;margin-top:4px" onclick="event.stopPropagation();deleteNotification(${arg(n.id)})">Excluir notificação</button>`:''}
  </div>`).join('')||'<p class="sub">Nenhuma notificação.</p>'}`)}
+async function deleteNotification(id){
+ if(!user)return alert('Entre na sua conta novamente.');
+ const n=notifications.find(x=>x.id===id&&x.recipient_id===user.id);
+ if(!n||!isCancellationNotification(n))return alert('Somente notificações de cancelamento podem ser excluídas por esta opção.');
+ if(!confirm('Excluir esta notificação de cancelamento? Esta ação não pode ser desfeita.'))return;
+ const{error}=await db.from('notifications').delete().eq('id',id).eq('recipient_id',user.id);
+ if(error){console.error('Erro ao excluir notificação:',error);return alert('Não foi possível excluir a notificação: '+error.message);}
+ await loadNotifications();await render();
+}
 async function markRead(id){
  if(!user)return;
  const {error}=await db.from('notifications').update({read_at:new Date().toISOString()})
@@ -467,13 +648,16 @@ async function subscribeNotifications(){
             function providerArea(){
              if(!user)return authView();
              if(profile?.role!=='prestador')return `<h1>Área profissional</h1>${card('<p class="sub">Sua conta está configurada como cliente. Use uma conta profissional para publicar serviços.</p>')}`;
-             const mine=providers.filter(p=>p.user_id===user.id);
-             const current=mine.find(p=>p.id===selectedProviderId)||mine[0]||null;
+             const allMine=providers.filter(p=>p.user_id===user.id);
+             const mine=pendingProviderCategory?allMine.filter(p=>p.category===pendingProviderCategory||(Array.isArray(p.categories)&&p.categories.includes(pendingProviderCategory))):allMine;
+             const current=mine.find(p=>p.id===selectedProviderId)||(pendingProviderCategory?null:mine[0])||null;
              if(current)selectedProviderId=current.id;
              let html=`<h1>Área profissional</h1><p class="sub">Gerencie seu perfil profissional, seus serviços e sua disponibilidade.</p>`;
-             if(mine.length>1){
-              html+=card(`<h2>Perfis vinculados à sua conta</h2><p class="sub">Foram encontrados ${mine.length} registros antigos. Selecione qual perfil deseja administrar. Nenhum cadastro foi excluído.</p>${mine.map(p=>`<button class="option ${current?.id===p.id?'selected':''}" onclick="selectedProviderId=${arg(p.id)};render()"><b>${esc(p.name)}</b><div class="sub">${esc(p.category)} · ${esc(p.area||'')}</div></button>`).join('')}`);
+             if(!pendingProviderCategory&&mine.length>1){
+              html+=card(`<h2>Perfis vinculados à sua conta</h2><p class="sub">Selecione qual perfil deseja administrar. Nenhum cadastro foi excluído.</p>${mine.map(p=>`<button class="option ${current?.id===p.id?'selected':''}" onclick="selectedProviderId=${arg(p.id)};render()"><b>${esc(p.name)}</b><div class="sub">${esc(p.category)} · ${esc(p.area||'')}</div></button>`).join('')}`);
              }
+             if(pendingProviderCategory){html+=card(`<button class="link" onclick="pendingProviderCategory='';selectedProviderId=null;tab='home';render()">‹ Voltar às profissões</button><h2>${icon(pendingProviderCategory)} ${esc(pendingProviderCategory)}</h2><p class="sub">Este espaço mostra somente o perfil desta profissão.</p>`);}
+             
              if(current){
               const list=services.filter(s=>s.provider_id===current.id);
               html+=loyaltyView([current.id]);
@@ -484,22 +668,22 @@ async function subscribeNotifications(){
              html+='<div id="providerEditor"></div><div id="serviceEditor"></div>';
              return html;
             }
-            function providerForm(p=null){return card(`<h2>${p?'Editar meu perfil profissional':'Cadastrar meu perfil profissional'}</h2><h3>Informações profissionais</h3><input id="provName" placeholder="Nome profissional" value="${esc(p?.name||profile?.full_name||'')}" required><input id="provCategory" list="cats" placeholder="Categoria principal" value="${esc(p?.category||'')}" required><datalist id="cats">${BASE_CATEGORIES.map(c=>`<option value="${esc(c)}">`).join('')}</datalist><input id="provArea" placeholder="Bairro/região" value="${esc(p?.area||'')}" required><textarea id="provAbout" placeholder="Experiência, especialidades e apresentação">${esc(p?.about||'')}</textarea><h3>Dados para verificação (privados)</h3><input id="docLegalName" placeholder="Nome completo conforme documento" autocomplete="name" required><input id="docCPF" inputmode="numeric" placeholder="CPF (somente números)" maxlength="14" required><input id="docBirth" type="date" aria-label="Data de nascimento" required><input id="docPhone" type="tel" placeholder="Telefone / WhatsApp" autocomplete="tel" required><input id="docAddress" placeholder="Endereço completo" autocomplete="street-address" required><input id="docExperience" placeholder="Tempo de experiência (ex.: 3 anos)"><label class="sub">Foto para análise interna (opcional — nunca aparece no perfil público)</label><input id="docPhoto" type="file" accept="image/jpeg,image/png,image/webp"><label class="sub">Documento de identidade — RG ou CNH</label><input id="docIdentity" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><label class="sub">Comprovante de endereço</label><input id="docAddressProof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><p class="notice">Na primeira solicitação, envie RG/CNH e comprovante. Ao editar, os documentos já enviados são mantidos se você não selecionar novos arquivos. Os dados e arquivos passam por validação automática no Supabase. A validação confere consistência e disponibilidade dos arquivos, mas não comprova autenticidade documental nem realiza biometria. O perfil só fica ativo quando o Supabase confirma o status verificado. A foto, se enviada, fica privada e nunca é exibida no perfil público. O acesso aos documentos depende das permissões privadas do Supabase.</p><h3>Preços de referência</h3><input id="provHalf" type="number" min="0" step=".01" placeholder="Preço referência meia diária" value="${p?.half_day_price??''}"><input id="provFull" type="number" min="0" step=".01" placeholder="Preço referência diária completa" value="${p?.full_day_price??''}"><button class="action" onclick="saveProvider(${arg(p?.id||'')})">Salvar cadastro e verificar automaticamente</button><button class="action secondary" onclick="render()">Cancelar</button>`)}
-            function newProviderForm(){if(!user||profile?.role!=='prestador')return alert('Somente contas profissionais podem cadastrar seu perfil.');if(providers.some(p=>p.user_id===user.id))return alert('Sua conta já possui um perfil profissional. Use “Editar meu perfil” para alterá-lo.');let el=$('providerEditor');if(el){el.innerHTML=providerForm();el.scrollIntoView({behavior:'smooth'})}}
+            function providerForm(p=null,category=''){const chosen=p?.category||category||pendingProviderCategory||'';const options=[...new Set([...BASE_CATEGORIES,...(chosen?[chosen]:[])])];return card(`<h2>${p?'Editar perfil profissional':'Cadastrar perfil profissional'}</h2><h3>Informações profissionais</h3><input id="provName" placeholder="Nome profissional" value="${esc(p?.name||profile?.full_name||'')}" required><p class="sub">Este cadastro corresponde a uma única profissão. Para oferecer outra profissão, crie outro perfil.</p><label class="sub">Profissão</label><select id="provCategory" required><option value="">Selecione a profissão</option>${options.map(c=>`<option value="${esc(c)}" ${chosen===c?'selected':''}>${esc(c)}</option>`).join('')}</select><input id="provArea" placeholder="Bairro/região" value="${esc(p?.area||'')}" required><textarea id="provAbout" placeholder="Experiência, especialidades e apresentação">${esc(p?.about||'')}</textarea><h3>Dados para verificação (privados)</h3><input id="docLegalName" placeholder="Nome completo conforme documento" autocomplete="name" required><input id="docCPF" inputmode="numeric" placeholder="CPF (somente números)" maxlength="14" required><input id="docBirth" type="date" aria-label="Data de nascimento" required><input id="docPhone" type="tel" placeholder="Telefone / WhatsApp" autocomplete="tel" required><input id="docAddress" placeholder="Endereço completo" autocomplete="street-address" required><input id="docExperience" placeholder="Tempo de experiência (ex.: 3 anos)"><label class="sub">Foto para análise interna (opcional — nunca aparece no perfil público)</label><input id="docPhoto" type="file" accept="image/jpeg,image/png,image/webp"><label class="sub">Documento de identidade — RG ou CNH</label><input id="docIdentity" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><label class="sub">Comprovante de endereço</label><input id="docAddressProof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><p class="notice">Na primeira solicitação, envie RG/CNH e comprovante. Ao editar, os documentos já enviados são mantidos se você não selecionar novos arquivos. Os dados e arquivos passam por validação automática no Supabase. A validação confere consistência e disponibilidade dos arquivos, mas não comprova autenticidade documental nem realiza biometria. O perfil só fica ativo quando o Supabase confirma o status verificado. A foto, se enviada, fica privada e nunca é exibida no perfil público. O acesso aos documentos depende das permissões privadas do Supabase.</p><h3>Preços de referência</h3><label class="sub" for="provServicePrice">Valor por serviço (R$)</label><input id="provServicePrice" type="number" min="0" step=".01" placeholder="Valor de referência por serviço" value="${p?.service_price??''}"><input id="provHalf" type="number" min="0" step=".01" placeholder="Preço referência meia diária" value="${p?.half_day_price??''}"><input id="provFull" type="number" min="0" step=".01" placeholder="Preço referência diária completa" value="${p?.full_day_price??''}"><button class="action" onclick="saveProvider(${arg(p?.id||'')})">Salvar cadastro e verificar automaticamente</button><button class="action secondary" onclick="render()">Cancelar</button>`)}
+            function newProviderForm(category=''){if(!user||profile?.role!=='prestador')return alert('Somente contas profissionais podem cadastrar seu perfil.');const chosen=category||pendingProviderCategory; if(chosen&&providers.some(p=>p.user_id===user.id&&(p.category===chosen||(Array.isArray(p.categories)&&p.categories.includes(chosen)))))return alert('Você já possui um perfil para esta profissão. Selecione esse perfil para administrar seus serviços.');let el=$('providerEditor');if(el){el.innerHTML=providerForm(null,chosen);el.scrollIntoView({behavior:'smooth'})}}
             async function editProviderForm(id){if(!user||profile?.role!=='prestador')return alert('Entre em uma conta profissional para editar.');let p=providers.find(x=>x.id===id&&x.user_id===user.id),el=$('providerEditor');if(!p||!el)return alert('Você não tem permissão para editar este cadastro.');el.innerHTML=providerForm(p);let{data,error}=await db.from('provider_documents').select('legal_name,cpf,birth_date,phone,address,experience').eq('provider_id',id).eq('user_id',user.id).maybeSingle();if(error){console.warn('Não foi possível carregar dados documentais:',error);alert('Não foi possível carregar os dados privados do cadastro: '+error.message);return}if(data){for(let[field,value]of Object.entries({docLegalName:data.legal_name,docCPF:data.cpf,docBirth:data.birth_date,docPhone:data.phone,docAddress:data.address,docExperience:data.experience})){let input=$(field);if(input)input.value=value||''}}}
             async function saveProvider(id=''){
              let uploadedPaths=[],createdProviderId=null,keepUploaded=false,forceUnavailable=false;
              try{
               if(!user)throw new Error('Entre na sua conta novamente.');
               if(profile?.role!=='prestador')throw new Error('Esta função está disponível somente para contas profissionais.');
-              let val=x=>$(x)?.value?.trim()||'',file=x=>$(x)?.files?.[0]||null,half=val('provHalf'),full=val('provFull');
+              let val=x=>$(x)?.value?.trim()||'',file=x=>$(x)?.files?.[0]||null,service=val('provServicePrice'),half=val('provHalf'),full=val('provFull');
               const cpf=val('docCPF').replace(/\D/g,'');
               const newPersonal={legal_name:val('docLegalName'),cpf,birth_date:val('docBirth'),phone:val('docPhone'),address:val('docAddress'),experience:val('docExperience')||null};
-              if(!val('provName')||!val('provCategory')||!val('provArea'))return alert('Preencha nome profissional, categoria e bairro.');
+              const primaryCategory=val('provCategory');const categories=primaryCategory?[primaryCategory]:[];if(!val('provName')||!primaryCategory||!val('provArea'))return alert('Preencha nome profissional, selecione uma profissão e informe o bairro.');if(!id&&providers.some(p=>p.user_id===user.id&&(p.category===primaryCategory||(Array.isArray(p.categories)&&p.categories.includes(primaryCategory)))))return alert('Você já possui um perfil para esta profissão. Abra o perfil existente para cadastrar outro serviço.');
               if(!newPersonal.legal_name||!validCPF(cpf)||!newPersonal.birth_date||!newPersonal.phone||!newPersonal.address)return alert('Preencha todos os dados e informe um CPF válido.');
               const birthDate=new Date(newPersonal.birth_date+'T00:00:00');if(!/^\d{4}-\d{2}-\d{2}$/.test(newPersonal.birth_date)||Number.isNaN(birthDate.getTime())||birthDate.toISOString().slice(0,10)!==newPersonal.birth_date)return alert('Informe uma data de nascimento válida.');if(newPersonal.birth_date>dateToday())return alert('A data de nascimento não pode ser futura.');
-              const halfPrice=half===''?0:Number(half),fullPrice=full===''?0:Number(full);
-              if([halfPrice,fullPrice].some(x=>!Number.isFinite(x)||x<0))return alert('Informe preços válidos (zero é permitido).');
+              const servicePrice=service===''?0:Number(service),halfPrice=half===''?0:Number(half),fullPrice=full===''?0:Number(full);
+              if([servicePrice,halfPrice,fullPrice].some(x=>!Number.isFinite(x)||x<0))return alert('Informe preços válidos (zero é permitido).');
               const selectedFiles={identity:file('docIdentity'),address:file('docAddressProof'),photo:file('docPhoto')};
               const validFile=f=>{if(!f)return;if(f.size>8*1024*1024)throw new Error('Cada arquivo deve ter no máximo 8 MB.');if(!['image/jpeg','image/png','image/webp','application/pdf'].includes(f.type))throw new Error('Use JPG, PNG, WEBP ou PDF.')};
               validFile(selectedFiles.identity);validFile(selectedFiles.address);if(selectedFiles.photo){if(!['image/jpeg','image/png','image/webp'].includes(selectedFiles.photo.type))throw new Error('A foto de análise deve ser JPG, PNG ou WEBP.');validFile(selectedFiles.photo)}
@@ -524,8 +708,8 @@ async function subscribeNotifications(){
 
               if(!id){
                const created=await db.from('providers').insert({
-                user_id:user.id,name:val('provName'),category:val('provCategory'),area:val('provArea'),
-                half_day_price:halfPrice,full_day_price:fullPrice,about:val('provAbout'),available:false
+                user_id:user.id,name:val('provName'),category:primaryCategory,categories,area:val('provArea'),
+                service_price:servicePrice,half_day_price:halfPrice,full_day_price:fullPrice,about:val('provAbout'),available:false
                }).select('id').single();
                if(created.error)throw created.error;
                pid=created.data.id;createdProviderId=pid;
@@ -546,8 +730,8 @@ async function subscribeNotifications(){
 
               if(id){
                const updated=await db.from('providers').update({
-                user_id:user.id,name:val('provName'),category:val('provCategory'),area:val('provArea'),
-                half_day_price:halfPrice,full_day_price:fullPrice,about:val('provAbout'),
+                user_id:user.id,name:val('provName'),category:primaryCategory,categories,area:val('provArea'),
+                service_price:servicePrice,half_day_price:halfPrice,full_day_price:fullPrice,about:val('provAbout'),
                 available:needsVerification?false:(provider.available??false)
                }).eq('id',id).eq('user_id',user.id).select('id').single();
                if(updated.error)throw updated.error;
@@ -607,13 +791,13 @@ async function subscribeNotifications(){
              if(selected===id){selected=null;selectedServiceId=null}
              await render();alert('Perfil desativado. O histórico foi preservado.');
             }
-            function serviceForm(pid,s=null){
-             return card(`<h2>${s?'Editar serviço':'Novo serviço'}</h2><input id="svcTitle" placeholder="Nome do serviço" value="${esc(s?.title||'')}"><input id="svcCat" placeholder="Categoria/especialidade" value="${esc(s?.category||'')}"><textarea id="svcDesc" placeholder="Descrição">${esc(s?.description||'')}</textarea><input id="svcPrice" type="number" min="0" step=".01" placeholder="Preço avulso" value="${s?.price??''}"><input id="svcHalf" type="number" min="0" step=".01" placeholder="Meia diária (4h)" value="${s?.half_day_price??''}"><input id="svcFull" type="number" min="0" step=".01" placeholder="Diária completa (8h)" value="${s?.full_day_price??''}"><button class="action" onclick="saveService(${arg(pid)},${arg(s?.id||'')})">Salvar serviço</button><button class="action secondary" onclick="render()">Cancelar</button>`)
+            function serviceForm(pid,s=null,category=''){
+             return card(`<h2>${s?'Editar serviço':'Novo serviço'}</h2><input id="svcTitle" placeholder="Nome do serviço" value="${esc(s?.title||'')}"><input id="svcCat" placeholder="Categoria/especialidade" value="${esc(s?.category||category)}"><textarea id="svcDesc" placeholder="Descrição">${esc(s?.description||'')}</textarea><label class="sub" for="svcPrice">Valor por serviço (R$)</label><input id="svcPrice" type="number" min="0" step=".01" placeholder="Informe o valor deste serviço" value="${s?.price??''}"><label class="sub" for="svcHalf">Valor da meia diária (4 horas) (R$)</label><input id="svcHalf" type="number" min="0" step=".01" placeholder="Opcional — meia diária" value="${s?.half_day_price??''}"><label class="sub" for="svcFull">Valor da diária completa (8 horas) (R$)</label><input id="svcFull" type="number" min="0" step=".01" placeholder="Opcional — diária completa" value="${s?.full_day_price??''}"><button class="action" onclick="saveService(${arg(pid)},${arg(s?.id||'')})">Salvar serviço</button><button class="action secondary" onclick="render()">Cancelar</button>`)
             }
-            function newServiceForm(pid){
+            function newServiceForm(pid,category=''){
              if(!user||profile?.role!=='prestador'||!providers.some(p=>p.id===pid&&p.user_id===user.id))return alert('Somente o titular de uma conta profissional pode adicionar serviços a este perfil.');
              const el=$('serviceEditor');
-             if(el){el.innerHTML=serviceForm(pid);el.scrollIntoView({behavior:'smooth'})}
+             if(el){el.innerHTML=serviceForm(pid,null,category);el.scrollIntoView({behavior:'smooth'})}
             }
             function editServiceForm(id){
              const s=services.find(x=>x.id===id),el=$('serviceEditor');
@@ -661,6 +845,7 @@ async function subscribeNotifications(){
             }
             function profileView(){if(!user)return authView();return `<h1>Meu perfil</h1>${card(`<h2>Dados pessoais</h2><label class="sub" for="profileName">Nome completo</label><input id="profileName" maxlength="100" value="${esc(profile?.full_name||user.user_metadata?.full_name||'')}" autocomplete="name"><label class="sub" for="profilePhone">Telefone / WhatsApp</label><input id="profilePhone" type="tel" maxlength="25" value="${esc(profile?.phone||user.user_metadata?.phone||'')}" autocomplete="tel"><label class="sub">E-mail da conta</label><p>${esc(user.email||'')}</p><label class="sub">Tipo de conta</label><p>${esc(profile?.role||'não definido')}</p>${btn('Salvar alterações','saveProfile()')}${btn('Sair da conta','logout()','secondary')}`)}<p class="notice">Seus dados pessoais são usados para identificar sua conta. A alteração do tipo de conta não é feita nesta tela.</p>`}
             async function render(){
+             if(tab==='provider'&&(!user||profile?.role!=='prestador')){tab='home';pendingProviderCategory='';selectedProviderId=null;}
              const version=++renderVersion,currentTab=tab;
              const layer=$('screenLayer'),app=$('app');
              if(recoveryMode){layer.innerHTML='';layer.style.display='none';document.body.classList.remove('screen-open');app.innerHTML=authView();return}
@@ -693,11 +878,12 @@ async function subscribeNotifications(){
              }
              document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
              const adminButton=$('adminTab');if(adminButton)adminButton.style.display=isAdmin?'':'none';
+             const providerButton=document.querySelector('nav button[data-tab="provider"]');if(providerButton)providerButton.style.display=profile?.role==='prestador'?'':'none';
              updateNotificationBadge();
             }
-            document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const nextTab=b.dataset.tab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else await render()}));
+            document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const nextTab=b.dataset.tab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab==='provider'&&profile?.role!=='prestador'){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else await render()}));
             db.auth.onAuthStateChange((event,nextSession)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;render()}authQueue=authQueue.then(()=>applyAuthSession(nextSession)).catch(e=>{console.error('Erro ao atualizar autenticação:',e);$('app').innerHTML=notice('Erro ao atualizar sua sessão: '+e.message,'error')})});
-            async function init(){const{data,error}=await db.auth.getSession();if(error)throw error;authQueue=authQueue.then(()=>applyAuthSession(data.session));await authQueue}
+            async function init(){await loadServiceCategories();const{data,error}=await db.auth.getSession();if(error)throw error;authQueue=authQueue.then(()=>applyAuthSession(data.session));await authQueue}
             init().catch(e=>{$('app').innerHTML=notice('Erro ao iniciar o Chamaê: '+e.message,'error')});
             </script>
             </body>
