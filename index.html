@@ -255,7 +255,24 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
              }
              profile=data;return profile;
             }
-            async function loadProviders(){let{data,error}=await db.from('providers').select('id,user_id,name,category,categories,area,rating,service_price,half_day_price,full_day_price,about,available').order('created_at',{ascending:false});if(error){console.warn('Falha ao carregar profissionais:',error);providers=[];providersLoadError=error.message||'Não foi possível carregar os profissionais.'}else{providers=data||[];providersLoadError=''}}
+            async function loadProviders(){
+             try{
+              const publicResult=await db.from('providers_public').select('id,name,category,categories,area,rating,service_price,half_day_price,full_day_price,about,available,created_at,show_profile_photo').order('created_at',{ascending:false});
+              if(publicResult.error)throw publicResult.error;
+              let rows=publicResult.data||[];
+              if(user){
+               const ownResult=await db.from('providers').select('id,user_id,name,category,categories,area,rating,service_price,half_day_price,full_day_price,about,available,created_at,show_profile_photo').eq('user_id',user.id);
+               if(ownResult.error)throw ownResult.error;
+               const merged=new Map(rows.map(p=>[p.id,p]));
+               for(const p of (ownResult.data||[]))merged.set(p.id,{...merged.get(p.id),...p});
+               rows=[...merged.values()].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+              }
+              providers=rows;providersLoadError='';
+             }catch(error){
+              console.warn('Falha ao carregar profissionais:',error);
+              providers=[];providersLoadError=error.message||'Não foi possível carregar os profissionais.';
+             }
+            }
             async function loadServices(){let{data,error}=await db.from('services').select('*').order('created_at',{ascending:false});if(error){console.warn('Falha ao carregar serviços:',error);services=[];servicesLoadError=error.message||'Não foi possível carregar os serviços.'}else{services=data||[];servicesLoadError=''}}
             async function loadBookings(){if(!user){bookings=[];bookingPins={};bookingsLoadError='';return}let{data,error}=await db.from('bookings').select('*').order('created_at',{ascending:false});if(error){console.warn(error);bookings=[];bookingsLoadError=error.message||'Falha ao carregar contratações.'}else{bookings=data||[];bookingsLoadError='';bookingPins={};const ownIds=bookings.filter(b=>b.client_id===user.id).map(b=>b.id);if(ownIds.length){const pinResult=await db.from('booking_start_pins').select('booking_id,pin').eq('client_id',user.id).in('booking_id',ownIds);if(pinResult.error)console.warn('Não foi possível carregar os PINs do contratante:',pinResult.error);else bookingPins=Object.fromEntries((pinResult.data||[]).map(x=>[x.booking_id,x.pin]));}}}
             async function loadNotifications(){if(!user){notifications=[];return}let{data,error}=await db.from('notifications').select('*').eq('recipient_id',user.id).order('created_at',{ascending:false}).limit(30);if(error){console.warn('Falha ao carregar notificações:',error);notifications=[];notificationLoadError=error.message||'Não foi possível carregar as notificações.'}else{notifications=data||[];notificationLoadError=''}}
