@@ -229,7 +229,7 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
             function notice(s,k='notice'){return `<div class="${k}">${esc(s)}</div>`}
             function dateToday(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
             function icon(c=''){
- const key=String(c||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\\b(de|da|do|das|dos|e)\\b/g,' ').replace(/\\s+/g,' ').trim();
+ const key=String(c||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(de|da|do|das|dos|e)\b/g,' ').replace(/\s+/g,' ').trim();
  const items=[
   [/diarista/,'house-gear'],[/manicure/,'hand-index-thumb'],[/eletricista/,'lightning-charge'],[/encanador/,'wrench-adjustable'],[/baba/,'person-hearts'],[/cuidador idosos/,'heart-pulse'],[/personal trainer/,' dumbbell'],[/professor musica/,'music-note-beamed'],[/professor idiomas/,'translate'],[/pedreiro/,'bricks'],[/jardineiro/,'flower1'],[/professor particular/,'book'],[/cuidador pets/,'paw'],[/ar condicionado/,'snow'],[/chaveiro/,'key'],[/eletrodomesticos/,'plug'],[/vidraceiro/,'window'],[/mudancas fretes/,'truck'],[/desentupimento/,'water'],[/informatica/,'laptop'],[/celulares/,'phone'],[/cortinas persianas/,'window-dock'],[/estofados/,'sofa'],[/paisagismo/,'tree'],[/automotiva/,'car-front'],[/maquiadora/,'brush'],[/massagista/,'hand-thumbs-up'],[/banho tosa/,'scissors'],[/fotografo/,'camera'],[/mecanico/,'gear'],[/marceneiro/,'hammer'],[/pintor/,'paint-bucket'],[/multi servicos/,'tools'],[/servicos gerais/,'tools']
  ];
