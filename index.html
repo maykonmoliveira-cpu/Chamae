@@ -600,8 +600,9 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
               if(body.length>2000)return alert('A mensagem deve ter no máximo 2.000 caracteres.');
               const booking=bookings.find(b=>b.id===bookingId);
               if(!canAccessBooking(booking))return alert('Você não tem acesso ao chat desta contratação.');
-              const{error}=await db.from('messages').insert({booking_id:bookingId,sender_id:user.id,body});
+              const{data:insertedMessage,error}=await db.from('messages').insert({booking_id:bookingId,sender_id:user.id,body}).select('id').maybeSingle();
               if(error)throw error;
+              if(!insertedMessage){alert('Mensagem bloqueada pelo sistema antifraude. Não compartilhe telefones, links, redes sociais ou formas de pagamento externas.');return}
               await loadMessages();
               if(tab==='chat'&&activeBooking===bookingId)await render();
              }catch(e){console.error('Erro ao enviar mensagem:',e);alert('Não foi possível enviar a mensagem: '+(e.message||e))}
