@@ -8,7 +8,7 @@
             <meta name="apple-mobile-web-app-capable" content="yes">
             <meta name="apple-mobile-web-app-title" content="Chamaê">
             <title>Chamaê — MVP conectado</title>
-            <link rel="stylesheet" <style>
+            <style>
             :root{--blue:#124B91;--orange:#F07822;--bg:#F4F7FB;--muted:#65758B;--line:#E3EAF2;--green:#168653;--red:#B42318}
             *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172B45}
             header{background:#102A50;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:4;box-shadow:0 1px 5px #0001}
@@ -213,7 +213,8 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
             const $=id=>document.getElementById(id);
             const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
             let session=null,user=null,profile=null,tab='home',selected=null,selectedServiceId=null,selectedCategory=null,selectedProviderId=null,activeBooking=null,pendingProviderCategory='';
-            let providers=[],services=[],bookings=[],messages=[],notifications=[],ratedBookingIds=[],loyaltyBonuses=[],loyaltyProgress={},bookingPins={};let providersLoadError='',servicesLoadError='';
+            let providers=[],services=[],bookings=[],messages=[],notifications=[],ratedBookingIds=[],loyaltyBonuses=[],loyaltyProgress={},bookingPins={};
+            let mercadoPagoStatus={};let providersLoadError='',servicesLoadError='';
             let favorites=[];try{favorites=JSON.parse(localStorage.getItem('chamae_favorites')||'[]');if(!Array.isArray(favorites))favorites=[]}catch{favorites=[]}
             let chatRealtime=null,bookingRealtime=null,notificationRealtime=null;
             let renderVersion=0,bookingsLoadError='',chatLoadError='',notificationLoadError='';
@@ -255,7 +256,24 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
              }
              profile=data;return profile;
             }
-            async function loadProviders(){let{data,error}=await db.from('providers').select('id,user_id,name,category,categories,area,rating,service_price,half_day_price,full_day_price,about,available').order('created_at',{ascending:false});if(error){console.warn('Falha ao carregar profissionais:',error);providers=[];providersLoadError=error.message||'Não foi possível carregar os profissionais.'}else{providers=data||[];providersLoadError=''}}
+            async function loadProviders(){
+             try{
+              const publicResult=await db.from('providers_public').select('id,name,category,categories,area,rating,service_price,half_day_price,full_day_price,about,available,created_at,show_profile_photo').order('created_at',{ascending:false});
+              if(publicResult.error)throw publicResult.error;
+              let rows=publicResult.data||[];
+              if(user){
+               const ownResult=await db.rpc('chamae_get_my_providers');
+               if(ownResult.error)throw ownResult.error;
+               const merged=new Map(rows.map(p=>[p.id,p]));
+               for(const p of (ownResult.data||[]))merged.set(p.id,{...merged.get(p.id),...p});
+               rows=[...merged.values()].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+              }
+              providers=rows;providersLoadError='';
+             }catch(error){
+              console.warn('Falha ao carregar profissionais:',error);
+              providers=[];providersLoadError=error.message||'Não foi possível carregar os profissionais.';
+             }
+            }
             async function loadServices(){let{data,error}=await db.from('services').select('*').order('created_at',{ascending:false});if(error){console.warn('Falha ao carregar serviços:',error);services=[];servicesLoadError=error.message||'Não foi possível carregar os serviços.'}else{services=data||[];servicesLoadError=''}}
             async function loadBookings(){if(!user){bookings=[];bookingPins={};bookingsLoadError='';return}let{data,error}=await db.from('bookings').select('*').order('created_at',{ascending:false});if(error){console.warn(error);bookings=[];bookingsLoadError=error.message||'Falha ao carregar contratações.'}else{bookings=data||[];bookingsLoadError='';bookingPins={};const ownIds=bookings.filter(b=>b.client_id===user.id).map(b=>b.id);if(ownIds.length){const pinResult=await db.from('booking_start_pins').select('booking_id,pin').eq('client_id',user.id).in('booking_id',ownIds);if(pinResult.error)console.warn('Não foi possível carregar os PINs do contratante:',pinResult.error);else bookingPins=Object.fromEntries((pinResult.data||[]).map(x=>[x.booking_id,x.pin]));}}}
             async function loadNotifications(){if(!user){notifications=[];return}let{data,error}=await db.from('notifications').select('*').eq('recipient_id',user.id).order('created_at',{ascending:false}).limit(30);if(error){console.warn('Falha ao carregar notificações:',error);notifications=[];notificationLoadError=error.message||'Não foi possível carregar as notificações.'}else{notifications=data||[];notificationLoadError=''}}
@@ -376,7 +394,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              }
              const first=esc((profile?.full_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'').split(' ')[0]);
              let html=`<section class="ch-home-greeting"><div><h1>Olá, ${first}! 👋</h1><p>Encontre profissionais de confiança para o que você precisa.</p></div><button class="ch-home-notification" onclick="tab='notifications';render()" aria-label="Notificações">♧</button></section>
-             <section class="providers-hero" style="position:relative!important;isolation:isolate!important;overflow:hidden!important;display:block!important;box-sizing:border-box!important;width:100%!important;min-height:190px!important;padding:24px 20px!important;border-radius:22px!important;background:#102A50!important;background-image:linear-gradient(115deg,#102A50 0%,#14569B 58%,#2479C5 100%)!important;color:#FFFFFF!important;box-shadow:0 12px 26px rgba(18,63,112,.24)!important"><div class="providers-hero-copy" style="position:relative!important;z-index:4!important;width:72%!important;max-width:72%!important;color:#FFFFFF!important"><span class="providers-hero-kicker">CHAMAÊ • SERVIÇOS PERTO DE VOCÊ</span><h1 style="color:#FFFFFF!important;text-shadow:0 2px 8px rgba(0,0,0,.25)">Encontre quem resolve.</h1><p style="color:#F1F7FF!important;text-shadow:0 1px 5px rgba(0,0,0,.2)">Os profissionais certos para facilitar o seu dia.</p></div></section>
+             <section class="providers-hero" style="position:relative!important;isolation:isolate!important;overflow:hidden!important;display:block!important;box-sizing:border-box!important;width:100%!important;min-height:190px!important;padding:24px 20px!important;border-radius:22px!important;background:#102A50!important;background-image:linear-gradient(115deg,#102A50 0%,#14569B 58%,#2479C5 100%)!important;color:#FFFFFF!important;box-shadow:0 12px 26px rgba(18,63,112,.24)!important"><div class="providers-hero-copy" style="position:relative!important;z-index:4!important;width:100%!important;max-width:100%!important;color:#FFFFFF!important"><span class="providers-hero-kicker">CHAMAÊ • SERVIÇOS PERTO DE VOCÊ</span><p style="display:block!important;margin:22px 0 0!important;font-size:27px!important;line-height:1.18!important;font-weight:900!important;letter-spacing:-.6px!important;color:#FFFFFF!important;text-shadow:0 3px 10px rgba(0,0,0,.38)!important">Os profissionais certos pra facilitar o seu dia.</p><p style="margin-top:12px!important;font-size:15px!important;font-weight:800!important;letter-spacing:.2px!important;color:#FFFFFF!important;text-shadow:0 1px 5px rgba(0,0,0,.25)">Mais de 30 categorias de profissionais</p></div></section>
              <input id="providerSearch" placeholder="Qual serviço você precisa?" value="${esc(window.searchQuery||'')}" oninput="searchAndRender(this)">`;
              if(providersLoadError||servicesLoadError)html+=notice('Não foi possível carregar todos os cadastros. '+[providersLoadError,servicesLoadError].filter(Boolean).join(' · '),'error');
              const normalizedQuery=normalizeCategory(q);const visibleCats=normalizedQuery?cats.filter(c=>normalizeCategory(c).startsWith(normalizedQuery)):cats;
@@ -439,16 +457,17 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              if(date<dateToday())return alert('A data não pode estar no passado.');
              if(!time||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return alert('Informe um horário válido.');
              if(date===dateToday()){const now=new Date(),currentTime=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;if(time<=currentTime)return alert('Escolha um horário futuro para hoje.');}
-             const payload={client_id:user.id,provider_id:p.id,provider_name:p.name,service_category:s.category||p.category,service_id:s.id,duration,service_date:date,service_time:time,notes,base_amount:price,tip_amount:0,total_amount:price,status:'pending'};
+             const payload={client_id:user.id,provider_id:p.id,provider_name:p.name,service_category:s.category||p.category,service_id:s.id,duration,service_date:date,service_time:time,notes,base_amount:price,total_amount:price,status:'pending'};
              const{error}=await db.from('bookings').insert(payload);
              if(error){console.error('Erro ao criar contratação:',error);return alert('Não foi possível solicitar: '+error.message)}
              selected=selectedServiceId=selectedCategory=null;tab='orders';await loadBookings();await loadNotifications();await render();alert('Solicitação enviada! A confirmação e as notificações dependem da configuração do sistema.');
             }
-            function statusLabel(s){return({pending:'Aguardando prestador',accepted:'Serviço aceito',rejected:'Solicitação recusada',in_progress:'Atendimento em andamento',completed:'Serviço concluído',cancelled:'Cancelado'})[s]||s}
+            function statusLabel(s){return({pending:'Aguardando prestador',accepted:'Serviço aceito',rejected:'Solicitação recusada',in_progress:'Atendimento em andamento',awaiting_client_confirmation:'Aguardando confirmação do cliente',completed:'Serviço concluído',cancelled:'Cancelado'})[s]||s}
             function durationLabel(d){return({single:'Serviço avulso',half:'Meia diária · até 4 horas',full:'Diária completa · até 8 horas'})[d]||d||'Modalidade não informada'}
             function timeline(b){return[['Solicitado',b.created_at],['Aceito',b.accepted_at],['Iniciado',b.started_at],['Concluído',b.completed_at],['Cancelado',b.cancelled_at],['Recusado',b.rejected_at]].filter(x=>x[1]).map(x=>`<div class="sub">• ${x[0]}: ${new Date(x[1]).toLocaleString('pt-BR')}</div>`).join('')}
             function canAccessBooking(b){return !!user&&!!b&&(b.client_id===user.id||providers.some(p=>p.id===b.provider_id&&p.user_id===user.id))}
-            function bookingActions(b){let isP=providers.some(p=>p.id===b.provider_id&&p.user_id===user.id),isC=b.client_id===user.id,h='';if(isP&&b.status==='pending')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'accepted')">Aceitar serviço</button><button class="action secondary" onclick="changeStatus(${arg(b.id)},'rejected')">Rejeitar serviço</button>`;if(isP&&b.status==='accepted')h+=`<label class="sub" for="start-pin-${esc(b.id)}">Digite o PIN de 6 dígitos fornecido pelo contratante</label><input id="start-pin-${esc(b.id)}" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="PIN de início"><button class="action orange" onclick="validateBookingStartPin(${arg(b.id)})">Validar PIN e iniciar serviço</button>`;if(isP&&b.status==='in_progress')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'completed')">Concluir atendimento</button>`;if(isC&&['pending','accepted'].includes(b.status))h+=`<button class="action secondary" onclick="changeStatus(${arg(b.id)},'cancelled')">Cancelar solicitação</button>`;if(b.status==='cancelled'&&(isC||isP))h+=`<button class="action danger" onclick="deleteCancelledBooking(${arg(b.id)})">Excluir serviço cancelado</button>`;return h}
+            function paymentPanel(b){return '<section class="notice" style="margin:12px 0"><b>Pagamento do serviço</b><p class="sub">Valor a pagar: <strong>'+money(b.total_amount)+'</strong></p><div class="service-row"><b>PIX</b><p class="sub">O QR Code e o código PIX serão disponibilizados quando a integração de pagamentos estiver ativada.</p><button class="action secondary" disabled aria-disabled="true">Copiar código PIX (indisponível)</button></div><div class="service-row"><b>Cartão de crédito</b><p class="sub">Pagamento com cartão será habilitado na etapa de integração do gateway.</p><button class="action secondary" disabled aria-disabled="true">Pagar com cartão (indisponível)</button></div><p class="sub">Nenhuma cobrança foi realizada nesta etapa.</p></section>';}
+            function bookingActions(b){let isP=providers.some(p=>p.id===b.provider_id&&p.user_id===user.id),isC=b.client_id===user.id,h='';if(isP&&b.status==='pending')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'accepted')">Aceitar serviço</button><button class="action secondary" onclick="changeStatus(${arg(b.id)},'rejected')">Rejeitar serviço</button>`;if(isP&&b.status==='accepted')h+=`<label class="sub" for="start-pin-${esc(b.id)}">Digite o PIN de 4 dígitos fornecido pelo contratante</label><input id="start-pin-${esc(b.id)}" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="PIN de início"><button class="action orange" onclick="validateBookingStartPin(${arg(b.id)})">Validar PIN e iniciar serviço</button>`;if(isP&&b.status==='in_progress')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'awaiting_client_confirmation')">Encerrar atendimento</button>`;if(isC&&b.status==='awaiting_client_confirmation')h+=`<div class="notice"><b>Confirme o encerramento</b><p class="sub">Você tem 60 segundos a partir da solicitação para confirmar.</p><button class="action" onclick="changeStatus(${arg(b.id)},'completed')">Confirmar encerramento</button></div>`;if(isC&&['pending','accepted'].includes(b.status))h+=`<button class="action secondary" onclick="changeStatus(${arg(b.id)},'cancelled')">Cancelar solicitação</button>`;if(b.status==='cancelled'&&(isC||isP))h+=`<button class="action danger" onclick="deleteCancelledBooking(${arg(b.id)})">Excluir serviço cancelado</button>`;return h}
             async function deleteCancelledBooking(id){
              if(!user)return alert('Entre na sua conta novamente.');
              const booking=bookings.find(b=>b.id===id);
@@ -465,7 +484,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
               const booking=bookings.find(b=>b.id===id);
               if(!booking||booking.status!=='accepted'||!providers.some(p=>p.id===booking.provider_id&&p.user_id===user.id))return alert('Somente o profissional da contratação aceita pode iniciar o serviço.');
               const input=$('start-pin-'+id),pin=String(input?.value||'').trim();
-              if(!/^\d{6}$/.test(pin))return alert('Digite o PIN de 6 dígitos fornecido pelo contratante.');
+              if(!/^\d{4}$/.test(pin))return alert('Digite o PIN de 4 dígitos fornecido pelo contratante.');
               if(!confirm('Confirmar o PIN e iniciar este serviço?'))return;
               const{data,error}=await db.rpc('chamae_validate_booking_start_pin',{p_booking_id:id,p_pin:pin});
               if(error)throw error;
@@ -477,21 +496,21 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
             async function changeStatus(id,status){
              try{
               if(!user)return alert('Entre na sua conta novamente.');
-              const fields={accepted:'accepted_at',rejected:'rejected_at',in_progress:'started_at',completed:'completed_at',cancelled:'cancelled_at'};
-              if(!fields[status])return alert('Status inválido.');
+              const fields={accepted:'accepted_at',rejected:'rejected_at',in_progress:'started_at',cancelled:'cancelled_at'};const managedByDatabase=['awaiting_client_confirmation','completed'];
+              if(!fields[status]&&!managedByDatabase.includes(status))return alert('Status inválido.');
               const booking=bookings.find(b=>b.id===id);
               if(!booking)return alert('Contratação não encontrada. Atualize a tela e tente novamente.');
               const isProvider=providers.some(p=>p.id===booking.provider_id&&p.user_id===user.id);
               const isClient=booking.client_id===user.id;
-              const providerTransitions={pending:['accepted','rejected'],accepted:[],in_progress:['completed']};
-              const permitted=(isProvider&&(providerTransitions[booking.status]||[]).includes(status))||(isClient&&['pending','accepted'].includes(booking.status)&&status==='cancelled');
+              const providerTransitions={pending:['accepted','rejected'],accepted:[],in_progress:['awaiting_client_confirmation']};
+              const permitted=(isProvider&&(providerTransitions[booking.status]||[]).includes(status))||(isClient&&((['pending','accepted'].includes(booking.status)&&status==='cancelled')||(booking.status==='awaiting_client_confirmation'&&status==='completed')));
               if(!permitted)return alert('Sua conta não tem permissão para esta alteração ou o status atual não permite essa etapa.');
               if(status==='accepted'){
                const provider=providers.find(p=>p.id===booking.provider_id&&p.user_id===user.id);
                if(!provider||provider.available!==true)return alert('Seu perfil profissional está indisponível. Ative-o antes de aceitar solicitações.');
               }
               if(!confirm('Confirmar esta alteração?'))return;
-              const update={status,[fields[status]]:new Date().toISOString()};
+              const update=fields[status]?{status,[fields[status]]:new Date().toISOString()}:{status};
               const{data,error}=await db.from('bookings').update(update).eq('id',id).eq('status',booking.status).select('id,status').maybeSingle();
               if(error)throw error;
               if(!data)return alert('A contratação foi alterada por outra ação ou você não tem permissão. Atualize a tela.');
@@ -568,7 +587,7 @@ async function openNotification(id){
   });
  }catch(e){console.error('Erro ao abrir notificação:',e);alert('Não foi possível abrir a notificação: '+(e.message||e))}
 }
-function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p class="sub">Acompanhe solicitações, horários e avaliações.</p>${bookingsLoadError?notice('Não foi possível carregar suas contratações: '+bookingsLoadError,'error'):''}${notificationsView()}${bookings.map(b=>card(`<div class="between" id="booking-${esc(b.id)}"><b>${esc(b.service_category)} · ${esc(b.provider_name)}</b><span class="tag">${esc(statusLabel(b.status))}</span></div><p class="sub">${esc(durationLabel(b.duration))} · ${esc(b.service_date||'')} ${esc(String(b.service_time||'').slice(0,5))}</p><p class="sub">${esc(b.notes||'Sem observações.')}</p>${timeline(b)}${b.client_id===user.id&&b.status==='accepted'?(bookingPins[b.id]?`<div class="notice"><b>PIN de início do serviço: ${esc(bookingPins[b.id])}</b><br>Forneça este código ao profissional quando ele estiver no local. O serviço só começa após a validação no aplicativo.</div>`:notice('O PIN desta contratação ainda não está disponível. Atualize a tela ou contate o suporte.')):''}<b class="price">${money(b.total_amount)}</b><button class="link" onclick="openChat(${arg(b.id)})">Abrir chat ›</button>${bookingActions(b)}${b.client_id===user.id&&b.status==='completed'&&!ratedBookingIds.includes(b.id)?`<label class="sub">Avalie este serviço</label><select id="rating-${b.id}"><option value="5">5 estrelas</option><option value="4">4 estrelas</option><option value="3">3 estrelas</option><option value="2">2 estrelas</option><option value="1">1 estrela</option></select><input id="comment-${b.id}" placeholder="Comentário (opcional)"><button class="action secondary" onclick="submitRating(${arg(b.id)},${arg(b.provider_id)})">Enviar avaliação</button>`:''}`)).join('')||card('<p class="sub">Você ainda não possui solicitações.</p>')}`}
+function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p class="sub">Acompanhe solicitações, horários e avaliações.</p>${bookingsLoadError?notice('Não foi possível carregar suas contratações: '+bookingsLoadError,'error'):''}${notificationsView()}${bookings.map(b=>card(`<div class="between" id="booking-${esc(b.id)}"><b>${esc(b.service_category)} · ${esc(b.provider_name)}</b><span class="tag">${esc(statusLabel(b.status))}</span></div><p class="sub">${esc(durationLabel(b.duration))} · ${esc(b.service_date||'')} ${esc(String(b.service_time||'').slice(0,5))}</p><p class="sub">${esc(b.notes||'Sem observações.')}</p>${timeline(b)}${b.client_id===user.id&&b.status==='accepted'?(bookingPins[b.id]?`<div class="notice"><b>PIN de início do serviço: ${esc(bookingPins[b.id])}</b><br>Forneça este código ao profissional quando ele estiver no local. O serviço só começa após a validação no aplicativo.</div>`:notice('O PIN desta contratação ainda não está disponível. Atualize a tela ou contate o suporte.')):''}<b class="price">${money(b.total_amount)}</b>${b.client_id===user.id&&b.status==='completed'?paymentPanel(b):''}<button class="link" onclick="openChat(${arg(b.id)})">Abrir chat ›</button>${bookingActions(b)}${b.client_id===user.id&&b.status==='completed'&&!ratedBookingIds.includes(b.id)?`<label class="sub">Avalie este serviço</label><select id="rating-${b.id}"><option value="5">5 estrelas</option><option value="4">4 estrelas</option><option value="3">3 estrelas</option><option value="2">2 estrelas</option><option value="1">1 estrela</option></select><input id="comment-${b.id}" placeholder="Comentário (opcional)"><button class="action secondary" onclick="submitRating(${arg(b.id)},${arg(b.provider_id)})">Enviar avaliação</button>`:''}`)).join('')||card('<p class="sub">Você ainda não possui solicitações.</p>')}`}
             async function favoritesPage(){if(!user)return authView();let list=await verifiedProviders(providers.filter(p=>favorites.includes(p.id)&&p.available===true));return `<h1>Favoritos</h1><p class="sub">Salvos neste aparelho.</p>${list.map(p=>card(`<b>${esc(p.name)}</b><p class="sub">${esc(p.category)} · ${esc(p.area||'')}</p><button class="link" onclick="toggleFavorite(${arg(p.id)})">Remover</button><button class="link" onclick="selectProvider(${arg(p.id)});tab='home';render()">Ver perfil ›</button>`)).join('')||card('<p class="sub">Nenhum profissional favorito está disponível e verificado no momento.</p>')}`}
             async function openChat(id){const booking=bookings.find(b=>b.id===id);if(!canAccessBooking(booking))return alert('Você não tem acesso ao chat desta contratação.');activeBooking=id;tab='chat';await loadMessages();await render();subscribeChat()}
             async function loadMessages(){if(!activeBooking){messages=[];return}const booking=bookings.find(b=>b.id===activeBooking);if(!canAccessBooking(booking)){messages=[];return}let{data,error}=await db.from('messages').select('*').eq('booking_id',activeBooking).order('created_at');if(error){console.warn('Falha ao carregar mensagens:',error);messages=[];chatLoadError=error.message||'Não foi possível carregar as mensagens.'}else{messages=data||[];chatLoadError=''}}
@@ -582,8 +601,9 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
               if(body.length>2000)return alert('A mensagem deve ter no máximo 2.000 caracteres.');
               const booking=bookings.find(b=>b.id===bookingId);
               if(!canAccessBooking(booking))return alert('Você não tem acesso ao chat desta contratação.');
-              const{error}=await db.from('messages').insert({booking_id:bookingId,sender_id:user.id,body});
+              const{data:insertedMessage,error}=await db.from('messages').insert({booking_id:bookingId,sender_id:user.id,body}).select('id').maybeSingle();
               if(error)throw error;
+              if(!insertedMessage){alert('Mensagem bloqueada pelo sistema antifraude. Não compartilhe telefones, links, redes sociais ou formas de pagamento externas.');return}
               await loadMessages();
               if(tab==='chat'&&activeBooking===bookingId)await render();
              }catch(e){console.error('Erro ao enviar mensagem:',e);alert('Não foi possível enviar a mensagem: '+(e.message||e))}
@@ -659,6 +679,9 @@ async function subscribeNotifications(){
              if(pendingProviderCategory){html+=card(`<button class="link" onclick="pendingProviderCategory='';selectedProviderId=null;tab='home';render()">‹ Voltar às profissões</button><h2>${icon(pendingProviderCategory)} ${esc(pendingProviderCategory)}</h2><p class="sub">Este espaço mostra somente o perfil desta profissão.</p>`);}
              
              if(current){
+              const mp=mercadoPagoStatus[current.id]||null;
+              const mpLabel=mp?.connected?'Conta conectada':mp?.status==='error'?'Falha na conexão':mp?.status==='revoked'?'Conexão revogada':'Ainda não conectada';
+              html+=card(`<div class="between"><h2>Recebimentos</h2><span class="tag">${esc(mpLabel)}</span></div><p class="sub">Vincule sua conta pessoal do Mercado Pago para receber pelos serviços realizados. O Chamaê aplica comissão de 12%; o repasse ao profissional ocorre após a conclusão e confirmação do serviço, conforme a operação habilitada pelo Mercado Pago.</p><button class="action" onclick="connectMercadoPago(${arg(current.id)})">${mp?.connected?'Reconectar Mercado Pago':'Conectar Mercado Pago'}</button><button class="link" onclick="checkMercadoPagoStatus(${arg(current.id)})">Atualizar situação da conexão</button>${mp?.connected?`<p class="sub">Conta vinculada • ID Mercado Pago: ${esc(mp.collector_id||'confirmado')}</p>`:''}`);
               const list=services.filter(s=>s.provider_id===current.id);
               html+=loyaltyView([current.id]);
               html+=card(`<div class="between"><h2>Meu perfil profissional</h2><span class="tag">${current.available?'Ativo':'Inativo'}</span></div><h3>${esc(current.name)}</h3><p class="sub">${esc(current.category)} · ${esc(current.area||'')}</p><button class="link" onclick="editProviderForm(${arg(current.id)})">Editar meu perfil</button><button class="link" onclick="deleteProvider(${arg(current.id)})">Desativar meu perfil</button><h2>Meus serviços (${list.length})</h2>${list.map(s=>`<div class="service-row"><b>${esc(s.title)}</b><p class="sub">${esc(s.category)} · avulso ${money(s.price)} · 4h ${money(s.half_day_price)} · 8h ${money(s.full_day_price)}</p><button class="link" onclick="editServiceForm(${arg(s.id)})">Editar serviço</button><button class="link" onclick="deleteService(${arg(s.id)})">Desativar serviço</button></div>`).join('')||'<p class="sub">Você ainda não cadastrou serviços.</p>'}<button class="action" onclick="newServiceForm(${arg(current.id)})">+ Adicionar serviço</button>${bookingsLoadError?notice('Não foi possível carregar as contratações: '+bookingsLoadError,'error'):''}<p class="notice">A documentação enviada é privada. O selo Perfil Verificado é liberado quando o Supabase confirma a validação automática. O perfil permanece indisponível enquanto a verificação não estiver confirmada.</p>`);
@@ -667,6 +690,35 @@ async function subscribeNotifications(){
              }
              html+='<div id="providerEditor"></div><div id="serviceEditor"></div>';
              return html;
+            }
+            async function connectMercadoPago(providerId){
+             if(!user||!session?.access_token)return alert('Entre novamente na sua conta para conectar o Mercado Pago.');
+             if(!providers.some(p=>p.id===providerId&&p.user_id===user.id))return alert('Perfil profissional não pertence a esta conta.');
+             try{
+              const response=await fetch(SUPABASE_URL+'/functions/v1/mercadopago-oauth-callback',{
+               method:'POST',
+               headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token},
+               body:JSON.stringify({provider_id:providerId})
+              });
+              const result=await response.json().catch(()=>({}));
+              if(!response.ok||!result.authorization_url)throw new Error(result.error||'Não foi possível iniciar a conexão.');
+              window.location.href=result.authorization_url;
+             }catch(e){console.error('Mercado Pago OAuth:',e);alert('Erro ao conectar Mercado Pago: '+(e.message||e))}
+            }
+            async function checkMercadoPagoStatus(providerId){
+             if(!user||!session?.access_token)return alert('Entre novamente na sua conta.');
+             if(!providers.some(p=>p.id===providerId&&p.user_id===user.id))return alert('Perfil profissional não pertence a esta conta.');
+             try{
+              const response=await fetch(SUPABASE_URL+'/functions/v1/mercadopago-oauth-callback',{
+               method:'POST',
+               headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token},
+               body:JSON.stringify({action:'status',provider_id:providerId})
+              });
+              const result=await response.json().catch(()=>({}));
+              if(!response.ok)throw new Error(result.error||'Não foi possível consultar a conexão.');
+              mercadoPagoStatus[providerId]=result;
+              await render();
+             }catch(e){console.error('Consulta Mercado Pago:',e);alert('Erro ao consultar Mercado Pago: '+(e.message||e))}
             }
             function providerForm(p=null,category=''){const chosen=p?.category||category||pendingProviderCategory||'';const options=[...new Set([...BASE_CATEGORIES,...(chosen?[chosen]:[])])];return card(`<h2>${p?'Editar perfil profissional':'Cadastrar perfil profissional'}</h2><h3>Informações profissionais</h3><input id="provName" placeholder="Nome profissional" value="${esc(p?.name||profile?.full_name||'')}" required><p class="sub">Este cadastro corresponde a uma única profissão. Para oferecer outra profissão, crie outro perfil.</p><label class="sub">Profissão</label><select id="provCategory" required><option value="">Selecione a profissão</option>${options.map(c=>`<option value="${esc(c)}" ${chosen===c?'selected':''}>${esc(c)}</option>`).join('')}</select><input id="provArea" placeholder="Bairro/região" value="${esc(p?.area||'')}" required><textarea id="provAbout" placeholder="Experiência, especialidades e apresentação">${esc(p?.about||'')}</textarea><h3>Dados para verificação (privados)</h3><input id="docLegalName" placeholder="Nome completo conforme documento" autocomplete="name" required><input id="docCPF" inputmode="numeric" placeholder="CPF (somente números)" maxlength="14" required><input id="docBirth" type="date" aria-label="Data de nascimento" required><input id="docPhone" type="tel" placeholder="Telefone / WhatsApp" autocomplete="tel" required><input id="docAddress" placeholder="Endereço completo" autocomplete="street-address" required><input id="docExperience" placeholder="Tempo de experiência (ex.: 3 anos)"><label class="sub">Foto para análise interna (opcional — nunca aparece no perfil público)</label><input id="docPhoto" type="file" accept="image/jpeg,image/png,image/webp"><label class="sub">Documento de identidade — RG ou CNH</label><input id="docIdentity" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><label class="sub">Comprovante de endereço</label><input id="docAddressProof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><p class="notice">Na primeira solicitação, envie RG/CNH e comprovante. Ao editar, os documentos já enviados são mantidos se você não selecionar novos arquivos. Os dados e arquivos passam por validação automática no Supabase. A validação confere consistência e disponibilidade dos arquivos, mas não comprova autenticidade documental nem realiza biometria. O perfil só fica ativo quando o Supabase confirma o status verificado. A foto, se enviada, fica privada e nunca é exibida no perfil público. O acesso aos documentos depende das permissões privadas do Supabase.</p><h3>Preços de referência</h3><label class="sub" for="provServicePrice">Valor por serviço (R$)</label><input id="provServicePrice" type="number" min="0" step=".01" placeholder="Valor de referência por serviço" value="${p?.service_price??''}"><input id="provHalf" type="number" min="0" step=".01" placeholder="Preço referência meia diária" value="${p?.half_day_price??''}"><input id="provFull" type="number" min="0" step=".01" placeholder="Preço referência diária completa" value="${p?.full_day_price??''}"><button class="action" onclick="saveProvider(${arg(p?.id||'')})">Salvar cadastro e verificar automaticamente</button><button class="action secondary" onclick="render()">Cancelar</button>`)}
             function newProviderForm(category=''){if(!user||profile?.role!=='prestador')return alert('Somente contas profissionais podem cadastrar seu perfil.');const chosen=category||pendingProviderCategory; if(chosen&&providers.some(p=>p.user_id===user.id&&(p.category===chosen||(Array.isArray(p.categories)&&p.categories.includes(chosen)))))return alert('Você já possui um perfil para esta profissão. Selecione esse perfil para administrar seus serviços.');let el=$('providerEditor');if(el){el.innerHTML=providerForm(null,chosen);el.scrollIntoView({behavior:'smooth'})}}
@@ -757,9 +809,11 @@ async function subscribeNotifications(){
               if(docCheck.error)throw docCheck.error;
               const verifyCheck=await db.from('provider_verifications').select('status').eq('provider_id',pid).maybeSingle();
               if(verifyCheck.error)throw verifyCheck.error;
-              const providerCheck=await db.from('providers').select('available').eq('id',pid).eq('user_id',user.id).single();
+              const providerCheck=await db.rpc('chamae_get_my_providers');
               if(providerCheck.error)throw providerCheck.error;
-              const autoVerified=docCheck.data?.status==='verified'&&verifyCheck.data?.status==='verified'&&providerCheck.data?.available===true;
+              const ownProvider=(providerCheck.data||[]).find(p=>p.id===pid);
+              if(!ownProvider)throw new Error('Perfil profissional não encontrado na sua conta.');
+              const autoVerified=docCheck.data?.status==='verified'&&verifyCheck.data?.status==='verified'&&ownProvider.available===true;
               forceUnavailable=!autoVerified;
               await loadProviders();
               selectedProviderId=pid;await render();
