@@ -469,28 +469,34 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
             function durationLabel(d){return({single:'Serviço avulso',half:'Meia diária · até 4 horas',full:'Diária completa · até 8 horas'})[d]||d||'Modalidade não informada'}
             function timeline(b){return[['Solicitado',b.created_at],['Aceito',b.accepted_at],['Iniciado',b.started_at],['Concluído',b.completed_at],['Cancelado',b.cancelled_at],['Recusado',b.rejected_at]].filter(x=>x[1]).map(x=>`<div class="sub">• ${x[0]}: ${new Date(x[1]).toLocaleString('pt-BR')}</div>`).join('')}
             function canAccessBooking(b){return !!user&&!!b&&(b.client_id===user.id||providers.some(p=>p.id===b.provider_id&&p.user_id===user.id))}
-            function paymentPanel(b){return '<section class="notice" style="margin:12px 0"><b>Pagamento do serviço</b><p class="sub">Valor a pagar: <strong>'+money(b.total_amount)+'</strong></p><p class="sub">Pague com PIX ou cartão em ambiente seguro do Mercado Pago.</p><button class="action orange" id="pay-'+esc(b.id)+'" onclick="startChamaeCheckout('+arg(b.id)+')">Pagar com PIX ou cartão</button><p class="sub">A confirmação será automática após o retorno do Mercado Pago.</p></section>';}
-            async function startChamaeCheckout(id){
+            function paymentPanel(b){return '<section class="notice" style="margin:12px 0"><b>Pagamento via PIX</b><p class="sub">Valor a pagar: <strong>'+money(b.total_amount)+'</strong></p><button class="action orange" id="pay-'+esc(b.id)+'" onclick="startChamaeCheckout('+arg(b.id)+')">Gerar QR Code PIX</button><div id="pix-payment-'+esc(b.id)+'"></div><p class="sub">O serviço só será marcado como pago após confirmação automática do Mercado Pago.</p></section>';}
+            function showChamaePix(id,result){
+ const box=document.getElementById('pix-payment-'+id);if(!box)return;
+ if(result.already_paid||result.payment_status==='approved'){box.innerHTML='<p><strong>Pagamento confirmado!</strong></p>';const btn=document.getElementById('pay-'+id);if(btn){btn.disabled=true;btn.textContent='Pagamento confirmado';}return;}
+ if(!result.pix_qr_code_base64||!result.pix_qr_code){box.innerHTML='<p class="sub">Não foi possível carregar o QR Code.</p>';return;}
+ const expiry=result.payment_expires_at?new Date(result.payment_expires_at).toLocaleString('pt-BR'):'';
+ box.innerHTML='<div style="background:#fff;padding:12px;border-radius:12px;text-align:center;margin-top:12px"><img alt="QR Code PIX" style="width:220px;max-width:100%;height:auto" src="data:image/png;base64,'+result.pix_qr_code_base64+'"><p style="color:#172554;font-weight:700">Escaneie com o aplicativo do seu banco</p></div><label class="sub" style="display:block;margin-top:10px">PIX copia e cola</label><textarea id="pix-copy-'+id+'" readonly rows="4" style="width:100%;padding:10px;border-radius:8px">'+result.pix_qr_code+'</textarea><button class="action secondary" onclick="copyChamaePix('+arg(id)+')">Copiar código PIX</button><button class="action" onclick="refreshChamaePix('+arg(id)+')">Já paguei · Verificar pagamento</button><p class="sub">Validade: '+expiry+'</p><p class="sub" id="pix-status-'+id+'">Aguardando confirmação do Mercado Pago.</p>';
+}
+async function copyChamaePix(id){const el=document.getElementById('pix-copy-'+id);if(!el)return;try{await navigator.clipboard.writeText(el.value);alert('Código PIX copiado.');}catch(e){el.select();document.execCommand('copy');alert('Código PIX copiado.');}}
+async function refreshChamaePix(id){
+ if(!session?.access_token)return;
+ const status=document.getElementById('pix-status-'+id);if(status)status.textContent='Consultando pagamento...';
+ try{const r=await fetch(SUPABASE_URL+'/functions/v1/chamae-create-checkout',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({booking_id:id,check_status:true})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Falha ao consultar.');if(d.already_paid||d.payment_status==='approved'){showChamaePix(id,{already_paid:true});return;}if(status)status.textContent='Ainda aguardando pagamento. Se você já pagou, aguarde alguns instantes e verifique novamente.';}catch(e){if(status)status.textContent=e.message||'Não foi possível consultar agora.';}
+}
+async function startChamaeCheckout(id){
  if(!user||!session?.access_token)return alert('Entre novamente na sua conta para pagar.');
  const booking=bookings.find(x=>x.id===id);
  if(!booking||booking.client_id!==user.id||booking.status!=='completed')return alert('Esta contratação não está disponível para pagamento.');
  const button=document.getElementById('pay-'+id);
- if(button){button.disabled=true;button.textContent='Preparando pagamento...';}
+ if(button){button.disabled=true;button.textContent='Gerando PIX...';}
  try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/chamae-create-checkout',{
-   method:'POST',
-   headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token},
-   body:JSON.stringify({booking_id:id})
-  });
+  const response=await fetch(SUPABASE_URL+'/functions/v1/chamae-create-checkout',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({booking_id:id})});
   const result=await response.json().catch(()=>({}));
-  if(result.already_paid){alert('Esta contratação já está paga. Não é necessário realizar outro pagamento.');if(button){button.disabled=true;button.textContent='Pagamento confirmado';}return;}
-  if(!response.ok||!result.checkout_url)throw new Error(result.error||'Não foi possível iniciar o pagamento.');
-  window.location.href=result.checkout_url;
- }catch(e){
-  console.error('Chamaê checkout:',e);
-  alert('Erro ao iniciar pagamento: '+(e.message||e));
-  if(button){button.disabled=false;button.textContent='Pagar com PIX ou cartão';}
- }
+  if(result.already_paid){showChamaePix(id,{already_paid:true});return;}
+  if(!response.ok||!result.pix_qr_code)throw new Error(result.error||'Não foi possível gerar o PIX.');
+  showChamaePix(id,result);
+ }catch(e){console.error('Chamaê PIX:',e);alert('Erro ao gerar PIX: '+(e.message||e));}
+ finally{if(button){button.disabled=false;button.textContent='Gerar QR Code PIX';}}
 }
 function bookingActions(b){let isP=providers.some(p=>p.id===b.provider_id&&p.user_id===user.id),isC=b.client_id===user.id,h='';if(isP&&b.status==='pending')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'accepted')">Aceitar serviço</button><button class="action secondary" onclick="changeStatus(${arg(b.id)},'rejected')">Rejeitar serviço</button>`;if(isP&&b.status==='accepted')h+=`<label class="sub" for="start-pin-${esc(b.id)}">Digite o PIN de 4 dígitos fornecido pelo contratante</label><input id="start-pin-${esc(b.id)}" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="PIN de início"><button class="action orange" onclick="validateBookingStartPin(${arg(b.id)})">Validar PIN e iniciar serviço</button>`;if(isP&&b.status==='in_progress')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'awaiting_client_confirmation')">Encerrar atendimento</button>`;if(isC&&b.status==='awaiting_client_confirmation')h+=`<div class="notice"><b>Confirme o encerramento</b><p class="sub">Você tem 60 segundos a partir da solicitação para confirmar.</p><button class="action" onclick="changeStatus(${arg(b.id)},'completed')">Confirmar encerramento</button></div>`;if(isC&&['pending','accepted'].includes(b.status))h+=`<button class="action secondary" onclick="changeStatus(${arg(b.id)},'cancelled')">Cancelar solicitação</button>`;if(b.status==='cancelled'&&(isC||isP))h+=`<button class="action danger" onclick="deleteCancelledBooking(${arg(b.id)})">Excluir serviço cancelado</button>`;return h}
             async function deleteCancelledBooking(id){
