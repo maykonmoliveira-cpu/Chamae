@@ -302,8 +302,8 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              if(!/^\d{4}$/.test(last4))return alert('Informe os últimos 4 dígitos do CPF.');
              const{data,error}=await db.auth.signInWithPassword({email,password});
              if(error)return alert(error.message);
-             try{const check=await db.rpc('chamae_confirm_cpf_last4',{p_last4:last4});if(check.error)throw check.error;if(check.data!==true){await db.auth.signOut();return alert('Os últimos 4 dígitos do CPF não conferem. Acesso não liberado.')}await applyAuthSession(data.session);tab='home';await render()}
-             catch(e){console.error(e);alert('Login realizado, mas não foi possível carregar seus dados: '+e.message)}
+             try{const check=await db.rpc('chamae_confirm_cpf_last4',{p_last4:last4});if(check.error)throw check.error;if(check.data!==true){await db.auth.signOut();await applyAuthSession(null);return alert('Os últimos 4 dígitos do CPF não conferem. Acesso não liberado.')}await applyAuthSession(data.session);tab='home';await render()}
+             catch(e){console.error(e);await db.auth.signOut();await applyAuthSession(null);alert('Não foi possível confirmar o CPF ou carregar seus dados. Entre novamente e confira os últimos 4 dígitos: '+e.message)}
             }
             async function signup(){
              const full=$('newName')?.value.trim()||'',phone=$('newPhone')?.value.trim()||'',cpf=String($('newCpf')?.value||'').replace(/\D/g,''),last4=String($('newCpfLast4')?.value||'').replace(/\D/g,''),email=$('newEmail')?.value.trim()||'',password=$('newPass')?.value||'',role=$('newRole')?.value;
@@ -318,7 +318,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              if(error)return alert(error.message);
              if(data.session){
               try{await applyAuthSession(data.session,{full,phone,role,cpf});const check=await db.rpc('chamae_confirm_cpf_last4',{p_last4:last4});if(check.error)throw check.error;if(check.data!==true)throw new Error('A confirmação dos últimos 4 dígitos do CPF não foi concluída.');tab='profile';await render();alert('Conta criada e CPF confirmado!')}
-              catch(e){console.error(e);alert('Conta criada, mas não foi possível carregar o perfil: '+e.message)}
+              catch(e){console.error(e);await db.auth.signOut();await applyAuthSession(null);alert('A conta foi criada, mas a confirmação do CPF não foi concluída. Entre novamente e confirme os últimos 4 dígitos: '+e.message)}
              }else alert('Conta criada, mas o Supabase ainda está exigindo confirmação de e-mail. Para usar o novo modelo sem e-mail, é necessário desativar a confirmação de e-mail nas configurações de Auth antes de liberar o cadastro.');
             }
             async function forgotPassword(){
@@ -339,7 +339,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
             async function applyAuthSession(nextSession,signupData=null){
              const nextUser=nextSession?.user||null,nextId=nextUser?.id||null,currentId=user?.id||null;
              session=nextSession||null;
-             if(authReady&&nextId===currentId)return;
+             if(authReady&&nextId===currentId){if(user&&signupData){await loadProfile();await ensureProfile(signupData.full||'',signupData.phone||'',signupData.role||null,signupData.cpf||'')}return;}
              authReady=true;
              const generation=++authGeneration;
              user=nextUser;profile=null;isAdmin=false;
