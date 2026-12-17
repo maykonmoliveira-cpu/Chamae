@@ -302,7 +302,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              if(!/^\d{4}$/.test(last4))return alert('Informe os últimos 4 dígitos do CPF.');
              const{data,error}=await db.auth.signInWithPassword({email,password});
              if(error)return alert(error.message);
-             try{const check=await db.rpc('chamae_confirm_cpf_last4',{p_last4:last4});if(check.error)throw check.error;if(check.data!==true){await db.auth.signOut();await applyAuthSession(null);return alert('Os últimos 4 dígitos do CPF não conferem. Acesso não liberado.')}await applyAuthSession(data.session);tab='home';await render()}
+             try{const check=await db.rpc('chamae_confirm_cpf_last4',{p_last4:last4});if(check.error)throw check.error;if(check.data?.ok!==true){await db.auth.signOut();await applyAuthSession(null);if(check.data?.locked)return alert('Limite de 5 tentativas atingido. Por segurança, o acesso fica bloqueado por 15 minutos.');return alert('Os últimos 4 dígitos do CPF não conferem. Tentativas restantes: '+(check.data?.attempts_remaining??0)+'.')}await applyAuthSession(data.session);tab='home';await render()}
              catch(e){console.error(e);await db.auth.signOut();await applyAuthSession(null);alert('Não foi possível confirmar o CPF ou carregar seus dados. Entre novamente e confira os últimos 4 dígitos: '+e.message)}
             }
             async function signup(){
@@ -317,7 +317,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              const{data,error}=await db.auth.signUp({email,password,options:{data:{full_name:full,phone,role}}});
              if(error)return alert(error.message);
              if(data.session){
-              try{await applyAuthSession(data.session,{full,phone,role,cpf});const check=await db.rpc('chamae_confirm_cpf_last4',{p_last4:last4});if(check.error)throw check.error;if(check.data!==true)throw new Error('A confirmação dos últimos 4 dígitos do CPF não foi concluída.');tab='profile';await render();alert('Conta criada e CPF confirmado!')}
+              try{await applyAuthSession(data.session,{full,phone,role,cpf});const check=await db.rpc('chamae_confirm_cpf_last4',{p_last4:last4});if(check.error)throw check.error;if(check.data?.ok!==true)throw new Error(check.data?.locked?'Limite de 5 tentativas atingido. Tente novamente em 15 minutos.':'A confirmação dos últimos 4 dígitos do CPF não foi concluída.');tab='profile';await render();alert('Conta criada e CPF confirmado!')}
               catch(e){console.error(e);await db.auth.signOut();await applyAuthSession(null);alert('A conta foi criada, mas a confirmação do CPF não foi concluída. Entre novamente e confirme os últimos 4 dígitos: '+e.message)}
              }else alert('Conta criada, mas o Supabase ainda está exigindo confirmação de e-mail. Para usar o novo modelo sem e-mail, é necessário desativar a confirmação de e-mail nas configurações de Auth antes de liberar o cadastro.');
             }
