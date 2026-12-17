@@ -243,12 +243,12 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
             async function clearChannel(ch){if(ch)try{await db.removeChannel(ch)}catch(e){console.warn('Falha ao encerrar canal realtime:',e)}}
             async function clearRealtime(){await Promise.all([clearChannel(chatRealtime),clearChannel(bookingRealtime),clearChannel(notificationRealtime)]);chatRealtime=bookingRealtime=notificationRealtime=null}
             async function loadProfile(){if(!user)return;let{data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;profile=data}
-            async function ensureProfile(full='',phone='',role=null){
+            async function ensureProfile(full='',phone='',role=null,cpf=''){
              if(!user)return;
              if(profile)return profile;
              let meta=user.user_metadata||{},safe=role||meta.role||'cliente';
              if(!['cliente','prestador'].includes(safe))safe='cliente';
-             let payload={id:user.id,full_name:full||meta.full_name||user.email?.split('@')[0]||'Usuário',phone:phone||meta.phone||null,role:safe};
+             let payload={id:user.id,full_name:full||meta.full_name||user.email?.split('@')[0]||'Usuário',phone:phone||meta.phone||null,role:safe,...(cpf?{cpf:String(cpf).replace(/\D/g,'')}: {})};
              let{data,error}=await db.from('profiles').insert(payload).select().single();
              if(error){
               if(error.code==='23505'){const retry=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(retry.error)throw retry.error;if(retry.data){profile=retry.data;return profile}}
@@ -296,7 +296,7 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
 async function reviewDocument(){
  alert('A aprovação manual de documentos está desativada. A verificação é realizada automaticamente pelo Supabase.');
 }
-function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="sub">Escolha uma nova senha para sua conta.</p>'+card(`<input id="recoveryPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Nova senha (mínimo 6 caracteres)">${btn('Salvar nova senha','updateRecoveredPassword()')}`);return `<h1>Bem-vindo ao Chamaê</h1><p class="sub">Entre ou crie sua conta para contratar serviços ou oferecer seu trabalho.</p>${card(`<h2>Entrar</h2><input id="loginEmail" type="email" autocomplete="username" placeholder="Seu e-mail"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Sua senha">${btn('Entrar','login()')}<button class="link" type="button" onclick="forgotPassword()">Esqueci minha senha</button><hr><h2>Criar conta</h2><input id="newName" placeholder="Nome completo"><input id="newPhone" placeholder="Telefone / WhatsApp"><input id="newEmail" type="email" autocomplete="email" placeholder="E-mail"><input id="newPass" type="password" autocomplete="new-password" minlength="6" placeholder="Senha (mínimo 6 caracteres)"><select id="newRole"><option value="cliente">Quero contratar serviços</option><option value="prestador">Quero oferecer serviços</option></select>${btn('Criar minha conta','signup()','orange')}<p class="sub">A confirmação de cadastro segue a configuração do Supabase Auth.</p>`)}`}            async function login(){
+function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="sub">Escolha uma nova senha para sua conta.</p>'+card(`<input id="recoveryPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Nova senha (mínimo 6 caracteres)">${btn('Salvar nova senha','updateRecoveredPassword()')}`);return `<h1>Bem-vindo ao Chamaê</h1><p class="sub">Entre ou crie sua conta para contratar serviços ou oferecer seu trabalho.</p>${card(`<h2>Entrar</h2><input id="loginEmail" type="email" autocomplete="username" placeholder="Seu e-mail"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Sua senha">${btn('Entrar','login()')}<button class="link" type="button" onclick="forgotPassword()">Esqueci minha senha</button><hr><h2>Criar conta</h2><input id="newName" placeholder="Nome completo"><input id="newPhone" type="tel" placeholder="Telefone / WhatsApp"><input id="newCpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="CPF (obrigatório)"><input id="newEmail" type="email" autocomplete="email" placeholder="E-mail"><input id="newPass" type="password" autocomplete="new-password" minlength="6" placeholder="Senha (mínimo 6 caracteres)"><select id="newRole"><option value="cliente">Quero contratar serviços</option><option value="prestador">Quero oferecer serviços</option></select>${btn('Criar minha conta','signup()','orange')}<p class="sub">Cadastro sem código: CPF válido, e-mail e senha. O CPF é privado e não aparece no perfil público.</p>`)}`}            async function login(){
              const email=$('loginEmail')?.value.trim(),password=$('loginPass')?.value;
              if(!email||!password)return alert('Informe e-mail e senha.');
              const{data,error}=await db.auth.signInWithPassword({email,password});
@@ -305,18 +305,19 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              catch(e){console.error(e);alert('Login realizado, mas não foi possível carregar seus dados: '+e.message)}
             }
             async function signup(){
-             const full=$('newName')?.value.trim()||'',phone=$('newPhone')?.value.trim()||'',email=$('newEmail')?.value.trim()||'',password=$('newPass')?.value||'',role=$('newRole')?.value;
+             const full=$('newName')?.value.trim()||'',phone=$('newPhone')?.value.trim()||'',cpf=String($('newCpf')?.value||'').replace(/\D/g,''),email=$('newEmail')?.value.trim()||'',password=$('newPass')?.value||'',role=$('newRole')?.value;
              if(full.length<2||full.length>100)return alert('Informe seu nome completo (2 a 100 caracteres).');
              if(!email||!/^\S+@\S+\.\S+$/.test(email))return alert('Informe um e-mail válido.');
+             if(!validCPF(cpf))return alert('Informe um CPF válido com 11 dígitos.');
              if(password.length<6)return alert('A senha deve ter pelo menos 6 caracteres.');
              if(phone.length>25)return alert('O telefone deve ter no máximo 25 caracteres.');
              if(!['cliente','prestador'].includes(role))return alert('Selecione um tipo de conta válido.');
              const{data,error}=await db.auth.signUp({email,password,options:{data:{full_name:full,phone,role}}});
              if(error)return alert(error.message);
              if(data.session){
-              try{await applyAuthSession(data.session);tab='profile';await render();alert('Conta criada!')}
+              try{await applyAuthSession(data.session,{full,phone,role,cpf});tab='profile';await render();alert('Conta criada!')}
               catch(e){console.error(e);alert('Conta criada, mas não foi possível carregar o perfil: '+e.message)}
-             }else alert('Conta criada. Confirme seu e-mail e depois entre no aplicativo.');
+             }else alert('Conta criada, mas o Supabase ainda está exigindo confirmação de e-mail. Para usar o novo modelo sem e-mail, é necessário desativar a confirmação de e-mail nas configurações de Auth antes de liberar o cadastro.');
             }
             async function forgotPassword(){
              const email=$('loginEmail')?.value.trim();
@@ -333,7 +334,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              if(error)return alert('Não foi possível atualizar a senha: '+error.message);
              recoveryMode=false;await render();alert('Senha atualizada com sucesso.');
             }
-            async function applyAuthSession(nextSession){
+            async function applyAuthSession(nextSession,signupData=null){
              const nextUser=nextSession?.user||null,nextId=nextUser?.id||null,currentId=user?.id||null;
              session=nextSession||null;
              if(authReady&&nextId===currentId)return;
@@ -343,7 +344,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
              if(user){
               try{
                await loadProfile();
-               if(!profile)await ensureProfile();
+               if(!profile)await ensureProfile(signupData?.full||'',signupData?.phone||'',signupData?.role||null,signupData?.cpf||'');
                await refreshUserData();
               }catch(e){console.error('Falha ao carregar sessão do usuário:',e);if(generation===authGeneration)bookingsLoadError=e.message||'Não foi possível carregar os dados da conta.'}
              }else{
