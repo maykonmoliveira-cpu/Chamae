@@ -767,6 +767,7 @@ async function subscribeNotifications(){
             }
             async function connectMercadoPago(providerId){
              if(!user||!session?.access_token)return alert('Entre novamente na sua conta para conectar o Mercado Pago.');
+             if(profile?.role!=='prestador')return alert('A conexão do Mercado Pago está disponível somente para prestadores. Como contratante, você paga pelo checkout do Chamaê e não precisa conectar uma conta Mercado Pago.');
              if(!providers.some(p=>p.id===providerId&&p.user_id===user.id))return alert('Perfil profissional não pertence a esta conta.');
              try{
               const response=await fetch(SUPABASE_URL+'/functions/v1/mercadopago-oauth-callback',{
@@ -781,6 +782,7 @@ async function subscribeNotifications(){
             }
             async function checkMercadoPagoStatus(providerId){
              if(!user||!session?.access_token)return alert('Entre novamente na sua conta.');
+             if(profile?.role!=='prestador')return alert('Somente prestadores podem consultar a conexão de recebimentos.');
              if(!providers.some(p=>p.id===providerId&&p.user_id===user.id))return alert('Perfil profissional não pertence a esta conta.');
              try{
               const response=await fetch(SUPABASE_URL+'/functions/v1/mercadopago-oauth-callback',{
