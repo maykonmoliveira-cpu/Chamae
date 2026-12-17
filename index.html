@@ -188,7 +188,8 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
 #providerSearch{width:100%;box-sizing:border-box;margin:0 0 12px;padding:15px 16px;border:1px solid #DCE6F3;border-radius:16px;background:#fff;color:#172A49;font-size:14px;box-shadow:0 3px 12px #173A6010}
 @media(max-width:380px){.ch-home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ch-home-category{min-height:98px;font-size:12px;padding:10px 8px}.ch-home-category>span:last-child{font-size:12px}.ch-home-category-icon{width:34px;height:34px;flex-basis:34px}}
 </style>
-            </head>
+            <script src="https://sdk.mercadopago.com/js/v2"></script>
+</head>
             <body>
             <header><div class="logo">chama<span>ê</span></div><div class="city">JOINVILLE • SC</div></header>
             <nav aria-label="Navegação principal" class="top-navigation">
@@ -469,7 +470,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
             function durationLabel(d){return({single:'Serviço avulso',half:'Meia diária · até 4 horas',full:'Diária completa · até 8 horas'})[d]||d||'Modalidade não informada'}
             function timeline(b){return[['Solicitado',b.created_at],['Aceito',b.accepted_at],['Iniciado',b.started_at],['Concluído',b.completed_at],['Cancelado',b.cancelled_at],['Recusado',b.rejected_at]].filter(x=>x[1]).map(x=>`<div class="sub">• ${x[0]}: ${new Date(x[1]).toLocaleString('pt-BR')}</div>`).join('')}
             function canAccessBooking(b){return !!user&&!!b&&(b.client_id===user.id||providers.some(p=>p.id===b.provider_id&&p.user_id===user.id))}
-            function paymentPanel(b){return '<section class="notice" style="margin:12px 0"><b>Pagamento via PIX</b><p class="sub">Valor a pagar: <strong>'+money(b.total_amount)+'</strong></p><button class="action orange" id="pay-'+esc(b.id)+'" onclick="startChamaeCheckout('+arg(b.id)+')">Gerar QR Code PIX</button><div id="pix-payment-'+esc(b.id)+'"></div><p class="sub">O serviço só será marcado como pago após confirmação automática do Mercado Pago.</p></section>';}
+            function paymentPanel(b){return '<section class="notice" style="margin:12px 0"><b>Pagamento seguro</b><p class="sub">Valor a pagar: <strong>'+money(b.total_amount)+'</strong></p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px"><button class="action orange" id="paypix-'+esc(b.id)+'" onclick="startChamaePixCheckout('+arg(b.id)+')">PIX</button><button class="action" id="paycard-'+esc(b.id)+'" onclick="showChamaeCard('+arg(b.id)+')">Crédito</button><button class="action" id="paydebit-'+esc(b.id)+'" onclick="showChamaeCard('+arg(b.id)+')">Débito</button></div><div id="card-payment-'+esc(b.id)+'" style="margin-top:12px"></div><div id="pix-payment-'+esc(b.id)+'"></div><p class="sub">O pagamento será confirmado pelo Mercado Pago. Os dados do cartão são processados diretamente pelo formulário seguro do Mercado Pago.</p></section>';}
             function showChamaePix(id,result){
  const box=document.getElementById('pix-payment-'+id);if(!box)return;
  if(result.already_paid||result.payment_status==='approved'){box.innerHTML='<p><strong>Pagamento confirmado!</strong></p>';const btn=document.getElementById('pay-'+id);if(btn){btn.disabled=true;btn.textContent='Pagamento confirmado';}return;}
@@ -483,20 +484,50 @@ async function refreshChamaePix(id){
  const status=document.getElementById('pix-status-'+id);if(status)status.textContent='Consultando pagamento...';
  try{const r=await fetch(SUPABASE_URL+'/functions/v1/chamae-create-checkout',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({booking_id:id,check_status:true})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Falha ao consultar.');if(d.already_paid||d.payment_status==='approved'){showChamaePix(id,{already_paid:true});return;}if(status)status.textContent='Ainda aguardando pagamento. Se você já pagou, aguarde alguns instantes e verifique novamente.';}catch(e){if(status)status.textContent=e.message||'Não foi possível consultar agora.';}
 }
-async function startChamaeCheckout(id){
+async function startChamaePixCheckout(id){
  if(!user||!session?.access_token)return alert('Entre novamente na sua conta para pagar.');
  const booking=bookings.find(x=>x.id===id);
  if(!booking||booking.client_id!==user.id||booking.status!=='completed')return alert('Esta contratação não está disponível para pagamento.');
- const button=document.getElementById('pay-'+id);
- if(button){button.disabled=true;button.textContent='Gerando PIX...';}
+ const button=document.getElementById('paypix-'+id);
+ if(button){button.disabled=true;button.textContent='Gerando...';}
  try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/chamae-create-checkout',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({booking_id:id})});
+  const response=await fetch(SUPABASE_URL+'/functions/v1/chamae-create-checkout',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({booking_id:id,payment_method:'pix'})});
   const result=await response.json().catch(()=>({}));
   if(result.already_paid){showChamaePix(id,{already_paid:true});return;}
   if(!response.ok||!result.pix_qr_code)throw new Error(result.error||'Não foi possível gerar o PIX.');
   showChamaePix(id,result);
- }catch(e){console.error('Chamaê PIX:',e);alert('Erro ao gerar PIX: '+(e.message||e));}
- finally{if(button){button.disabled=false;button.textContent='Gerar QR Code PIX';}}
+ }catch(e){alert('Erro ao gerar PIX: '+(e.message||e));}
+ finally{if(button){button.disabled=false;button.textContent='PIX';}}
+}
+async function showChamaeCard(id){
+ if(!user||!session?.access_token)return alert('Entre novamente na sua conta para pagar.');
+ const booking=bookings.find(x=>x.id===id);
+ if(!booking||booking.client_id!==user.id||booking.status!=='completed')return alert('Esta contratação não está disponível para pagamento.');
+ const box=document.getElementById('card-payment-'+id);if(!box)return;
+ if(typeof MercadoPago==='undefined'){box.innerHTML='<p class="error">O formulário do Mercado Pago não carregou. Atualize a página e tente novamente.</p>';return;}
+ box.innerHTML='<div id="card-brick-'+id+'"></div><p class="sub">Crédito e débito disponíveis conforme a elegibilidade da conta Mercado Pago.</p>';
+ const pk='APP_USR-74138961-9010-4c2a-a3b7-b0e08f4ccdff';
+ try{
+  const mp=new MercadoPago(pk,{locale:'pt-BR'});const bricks=mp.bricks();
+  await bricks.create('cardPayment','card-brick-'+id,{
+   initialization:{amount:Number(booking.total_amount)},
+   customization:{paymentMethods:{minInstallments:1,maxInstallments:12}},
+   callbacks:{
+    onReady:()=>{},
+    onError:(e)=>{console.error('Mercado Pago Brick error',e?.type,e?.cause);box.insertAdjacentHTML('beforeend','<p class="error">Não foi possível carregar o formulário. Tente novamente.</p>');},
+    onSubmit:async(formData,additionalData)=>{
+     try{
+      const paymentType=additionalData?.paymentTypeId;
+      if(!['credit_card','debit_card'].includes(paymentType))throw new Error('Tipo de cartão não identificado. Selecione crédito ou débito.');
+      const response=await fetch(SUPABASE_URL+'/functions/v1/chamae-create-checkout',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({booking_id:id,payment_method:paymentType,token:formData.token,payment_method_id:formData.payment_method_id,installments:formData.installments,issuer_id:formData.issuer_id,payer_identification:formData.payer?.identification})});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(result.error||'Não foi possível processar o cartão.');
+      box.innerHTML='<p class="notice"><b>'+ (result.payment_status==='approved'?'Pagamento aprovado!':'Pagamento enviado ao Mercado Pago.')+'</b></p><p class="sub">Status: '+String(result.payment_status||'em análise')+'. A confirmação final será atualizada pelo Mercado Pago.</p>';
+     }catch(e){box.insertAdjacentHTML('beforeend','<p class="error">'+String(e.message||e).replace(/[<>]/g,'')+'</p>');throw e;}
+    }
+   }
+  });
+ }catch(e){box.innerHTML='<p class="error">Não foi possível abrir o formulário de cartão: '+String(e.message||e).replace(/[<>]/g,'')+'</p>';}
 }
 function bookingActions(b){let isP=providers.some(p=>p.id===b.provider_id&&p.user_id===user.id),isC=b.client_id===user.id,h='';if(isP&&b.status==='pending')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'accepted')">Aceitar serviço</button><button class="action secondary" onclick="changeStatus(${arg(b.id)},'rejected')">Rejeitar serviço</button>`;if(isP&&b.status==='accepted')h+=`<label class="sub" for="start-pin-${esc(b.id)}">Digite o PIN de 4 dígitos fornecido pelo contratante</label><input id="start-pin-${esc(b.id)}" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="PIN de início"><button class="action orange" onclick="validateBookingStartPin(${arg(b.id)})">Validar PIN e iniciar serviço</button>`;if(isP&&b.status==='in_progress')h+=`<button class="action" onclick="changeStatus(${arg(b.id)},'awaiting_client_confirmation')">Encerrar atendimento</button>`;if(isC&&b.status==='awaiting_client_confirmation')h+=`<div class="notice"><b>Confirme o encerramento</b><p class="sub">Você tem 60 segundos a partir da solicitação para confirmar.</p><button class="action" onclick="changeStatus(${arg(b.id)},'completed')">Confirmar encerramento</button></div>`;if(isC&&['pending','accepted'].includes(b.status))h+=`<button class="action secondary" onclick="changeStatus(${arg(b.id)},'cancelled')">Cancelar solicitação</button>`;if(b.status==='cancelled'&&(isC||isP))h+=`<button class="action danger" onclick="deleteCancelledBooking(${arg(b.id)})">Excluir serviço cancelado</button>`;return h}
             async function deleteCancelledBooking(id){
