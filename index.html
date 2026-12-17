@@ -221,7 +221,7 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
             let renderVersion=0,bookingsLoadError='',chatLoadError='',notificationLoadError='';
             let searchRenderTimer=null;
             let isAdmin=false;
-            let BASE_CATEGORIES=['Diarista','Manicure','Eletricista','Encanador','Babá','Cuidador de idosos','Personal trainer','Professor de música','Professor de idiomas','Pedreiro','Jardineiro','Serviços gerais','Multi serviços','Pintor','Mecânico','Marceneiro','Fotógrafo','Professor particular','Cuidador de pets'];
+            let BASE_CATEGORIES=['Diarista','Manicure','Eletricista','Encanador','Babá','Cuidador de idosos','Personal trainer','Professor de música','Professor de idiomas','Pedreiro','Jardineiro','Serviços gerais','Multi serviços','Pintor','Mecânico','Marceneiro','Fotógrafo','Professor particular','Cuidador de pets','Montador de móveis','Instalador de portão eletrônico','Instalador de câmeras de segurança'];
             let categoriesLoadError='';
             async function loadServiceCategories(){const{data,error}=await db.from('service_categories').select('id,name,slug,is_active,display_order').eq('is_active',true).order('display_order',{ascending:true});if(error){categoriesLoadError=error.message||'Não foi possível carregar as categorias.';console.warn('Falha ao carregar categorias do Supabase:',error);return}BASE_CATEGORIES=(data||[]).map(x=>x.name).filter(Boolean).sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));categoriesLoadError=''}
             function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
