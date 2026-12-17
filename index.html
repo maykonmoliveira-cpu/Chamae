@@ -758,7 +758,8 @@ async function subscribeNotifications(){
               html+=card(`<div class="between"><h2>Recebimentos</h2><span class="tag">${esc(mpLabel)}</span></div><p class="sub">Vincule sua conta pessoal do Mercado Pago para receber pelos serviços realizados. O Chamaê aplica comissão de 12%; o repasse ao profissional ocorre após a conclusão e confirmação do serviço, conforme a operação habilitada pelo Mercado Pago.</p><button class="action" onclick="connectMercadoPago(${arg(current.id)})">${mp?.connected?'Reconectar Mercado Pago':'Conectar Mercado Pago'}</button><button class="link" onclick="checkMercadoPagoStatus(${arg(current.id)})">Atualizar situação da conexão</button>${mp?.connected?`<p class="sub">Conta vinculada • ID Mercado Pago: ${esc(mp.collector_id||'confirmado')}</p>`:''}`);
               const list=services.filter(s=>s.provider_id===current.id&&(s.available===true||s.available===undefined));
               html+=loyaltyView([current.id]);
-              html+=card(`<div class="between"><h2>Meu perfil profissional</h2><span class="tag">${current.available?'Ativo':'Inativo'}</span></div><h3>${esc(current.name)}</h3><p class="sub">${esc(current.category)} · ${esc(current.area||'')}</p><button class="link" onclick="editProviderForm(${arg(current.id)})">Editar meu perfil</button><button class="link" onclick="deleteProvider(${arg(current.id)})">Desativar meu perfil</button><h2>Meus serviços (${list.length})</h2>${list.map(s=>`<div class="service-row"><b>${esc(s.title)}</b><p class="sub">${esc(s.category)} · avulso ${money(s.price)} · 4h ${money(s.half_day_price)} · 8h ${money(s.full_day_price)}</p><button class="link" onclick="editServiceForm(${arg(s.id)})">Editar serviço</button><button class="link" onclick="deleteService(${arg(s.id)})">Excluir serviço</button></div>`).join('')||'<p class="sub">Você ainda não cadastrou serviços.</p>'}<button class="action" onclick="newServiceForm(${arg(current.id)})">+ Adicionar serviço</button>${bookingsLoadError?notice('Não foi possível carregar as contratações: '+bookingsLoadError,'error'):''}<p class="notice">A documentação enviada é privada. O selo Perfil Verificado é liberado quando o Supabase confirma a validação automática. O perfil permanece indisponível enquanto a verificação não estiver confirmada.</p>`);
+              const currentVerified=await isVerified(current.id);
+              html+=card(`<div class="between"><h2>Meu perfil profissional</h2><span class="tag">${current.available?'Disponível':'Indisponível'}</span></div><h3>${esc(current.name)}</h3><p class="sub">${esc(current.category)} · ${esc(current.area||'')}</p><p class="sub">${currentVerified?'✓ Perfil verificado':'Verificação ainda não aprovada'}</p><button class="action ${current.available?'':'orange'}" onclick="toggleProviderAvailability(${arg(current.id)},${!current.available})" ${!currentVerified?'disabled title="Aguarde a aprovação da verificação"':''}>${current.available?'Ficar indisponível':'Ativar disponibilidade'}</button><button class="link" onclick="editProviderForm(${arg(current.id)})">Editar meu perfil</button><button class="link" onclick="deleteProvider(${arg(current.id)})">Desativar meu perfil</button><h2>Meus serviços (${list.length})</h2>${list.map(s=>`<div class="service-row"><b>${esc(s.title)}</b><p class="sub">${esc(s.category)} · avulso ${money(s.price)} · 4h ${money(s.half_day_price)} · 8h ${money(s.full_day_price)}</p><button class="link" onclick="editServiceForm(${arg(s.id)})">Editar serviço</button><button class="link" onclick="deleteService(${arg(s.id)})">Excluir serviço</button></div>`).join('')||'<p class="sub">Você ainda não cadastrou serviços.</p>'}<button class="action" onclick="newServiceForm(${arg(current.id)})">+ Adicionar serviço</button>${bookingsLoadError?notice('Não foi possível carregar as contratações: '+bookingsLoadError,'error'):''}<p class="notice">A documentação enviada é privada. O selo Perfil Verificado é liberado quando o Supabase confirma a validação automática. O perfil permanece indisponível enquanto a verificação não estiver confirmada.</p>`);
              }else{
               html+=card(`<h2>Meu perfil profissional</h2><p class="sub">Você ainda não cadastrou seu perfil. Preencha seus dados profissionais para começar.</p><button class="action orange" onclick="newProviderForm()">Cadastrar meu perfil profissional</button>`);
              }
@@ -913,6 +914,22 @@ async function subscribeNotifications(){
               }
               console.error(e);alert('Não foi possível concluir o cadastro: '+(e.message||e)+'\nConfira as permissões e o bucket privado do Supabase.');
              }
+            }
+            async function toggleProviderAvailability(id,makeAvailable){
+             if(!user)return alert('Entre na sua conta novamente.');
+             const provider=providers.find(p=>p.id===id&&p.user_id===user.id);
+             if(!provider)return alert('Perfil profissional não encontrado nesta conta.');
+             if(makeAvailable){
+              const verified=await isVerified(id);
+              if(!verified)return alert('Seu perfil ainda não foi aprovado na verificação. Após a aprovação, você poderá ativar sua disponibilidade.');
+              const activeServices=services.filter(x=>x.provider_id===id&&x.available===true);
+              if(!activeServices.length)return alert('Cadastre ao menos um serviço ativo antes de ficar disponível.');
+             }
+             const{data,error}=await db.from('providers').update({available:!!makeAvailable}).eq('id',id).eq('user_id',user.id).select('id,available').single();
+             if(error)return alert('Não foi possível atualizar sua disponibilidade: '+error.message);
+             if(!data)return alert('O banco não confirmou a alteração.');
+             await loadProviders();await render();
+             alert(makeAvailable?'Seu perfil está disponível para clientes e poderá aparecer em Profissionais em destaque.':'Seu perfil agora está indisponível.');
             }
             async function deleteProvider(id){
              if(!user||!providers.some(p=>p.id===id&&p.user_id===user.id))return alert('Você não tem permissão para desativar este perfil.');
