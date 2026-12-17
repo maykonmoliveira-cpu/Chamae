@@ -741,7 +741,7 @@ async function subscribeNotifications(){
               if(identityBack&&!identityFront&&!digitalIdentity)return alert('Para enviar o verso, selecione também a foto da frente do documento.');
               const selectedFiles={identity:digitalIdentity||identityFront,address:file('docAddressProof'),photo:file('docPhoto'),identityBack};
               const validFile=f=>{if(!f)return;if(f.size>8*1024*1024)throw new Error('Cada arquivo deve ter no máximo 8 MB.');if(!['image/jpeg','image/png','image/webp','application/pdf'].includes(f.type))throw new Error('Use JPG, PNG, WEBP ou PDF.')};
-              validFile(selectedFiles.identity);validFile(selectedFiles.address);if(selectedFiles.photo){if(!['image/jpeg','image/png','image/webp'].includes(selectedFiles.photo.type))throw new Error('A foto de análise deve ser JPG, PNG ou WEBP.');validFile(selectedFiles.photo)}
+              validFile(selectedFiles.identity);validFile(selectedFiles.identityBack);validFile(selectedFiles.address);if(selectedFiles.identityBack&&!['image/jpeg','image/png','image/webp'].includes(selectedFiles.identityBack.type))throw new Error('A foto do verso deve ser JPG, PNG ou WEBP.');if(selectedFiles.photo){if(!['image/jpeg','image/png','image/webp'].includes(selectedFiles.photo.type))throw new Error('A foto de análise deve ser JPG, PNG ou WEBP.');validFile(selectedFiles.photo)}
 
               let existing=null,provider=null;
               if(id){
@@ -779,7 +779,7 @@ async function subscribeNotifications(){
                uploadedPaths.push(path);return path;
               };
               const identityPath=await upload(selectedFiles.identity,'identity')||existing?.identity_path;
-              const identityBackPath=await upload(selectedFiles.identityBack,'identity-back')||existing?.identity_back_path||null;
+              const identityBackPath=selectedFiles.identityBack?await upload(selectedFiles.identityBack,'identity-back'):(selectedFiles.identity?null:(existing?.identity_back_path||null));
               const addressPath=await upload(selectedFiles.address,'address')||existing?.address_proof_path;
               const photoPath=await upload(selectedFiles.photo,'photo')||existing?.photo_path;
               if(!identityPath||!addressPath)throw new Error('Documentos obrigatórios ausentes.');
