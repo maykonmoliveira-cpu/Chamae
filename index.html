@@ -483,6 +483,7 @@ function authView(){if(recoveryMode)return '<h1>Redefinir senha</h1><p class="su
    body:JSON.stringify({booking_id:id})
   });
   const result=await response.json().catch(()=>({}));
+  if(result.already_paid){alert('Esta contratação já está paga. Não é necessário realizar outro pagamento.');if(button){button.disabled=true;button.textContent='Pagamento confirmado';}return;}
   if(!response.ok||!result.checkout_url)throw new Error(result.error||'Não foi possível iniciar o pagamento.');
   window.location.href=result.checkout_url;
  }catch(e){
