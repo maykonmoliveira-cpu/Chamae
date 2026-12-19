@@ -344,7 +344,7 @@ function authView(){
             }
             async function forgotPassword(){
              const email=prompt('Informe o e-mail usado no cadastro para receber o link de recuperação:')?.trim()||'';
-             if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email))return;
+             if(!email||email.indexOf('@')<1||email.lastIndexOf('.')<email.indexOf('@')+2)return;
              const{error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
              if(error)return alert('Não foi possível enviar a recuperação: '+error.message);
              alert('Se o e-mail estiver cadastrado, você receberá as instruções de recuperação. Verifique também a caixa de spam.');
