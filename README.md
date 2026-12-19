@@ -33,6 +33,8 @@ O comando `cap:sync` copia a fonte oficial para `www/` e sincroniza os arquivos 
 
 O GitHub Actions publica a raiz do repositório no GitHub Pages. O workflow está em `.github/workflows/deploy.yml`.
 
+- **Autenticação:** login por CPF e senha via Edge Function `chamae-login-cpf`; o e-mail permanece no cadastro para recuperação de senha. A função usa limites de tentativas e não envia códigos por SMS, WhatsApp ou e-mail no login.
+
 ## Integrações e limitações conhecidas
 
 O código cliente usa Supabase Auth, banco de dados, Storage e Realtime. A chave publicável pode estar no cliente; nunca coloque uma chave `service_role` no front-end. A segurança depende de políticas RLS e permissões corretas no projeto Supabase.
