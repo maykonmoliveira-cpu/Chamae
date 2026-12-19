@@ -94,20 +94,21 @@ Deno.serve(async (request: Request) => {
   }
 
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const clientIp = request.headers.get("cf-connecting-ip") ||
-    forwarded ||
+  const clientIp = forwarded ||
+    request.headers.get("cf-connecting-ip") ||
     request.headers.get("x-real-ip") ||
-    "unknown";
+    null;
 
   const cpfBucket = await hashBucket(`cpf:${cpf}`, serviceKey);
-  const ipBucket = await hashBucket(`ip:${clientIp}`, serviceKey);
+  const ipBucket = clientIp ? await hashBucket(`ip:${clientIp}`, serviceKey) : null;
+  const recordBuckets = (failed = false, success = false) => Promise.all([
+    rateLimit(supabaseUrl, serviceKey, cpfBucket, 5, failed, success),
+    ...(ipBucket ? [rateLimit(supabaseUrl, serviceKey, ipBucket, 30, failed, success)] : []),
+  ]);
 
   try {
-    const [cpfLimit, ipLimit] = await Promise.all([
-      rateLimit(supabaseUrl, serviceKey, cpfBucket, 5),
-      rateLimit(supabaseUrl, serviceKey, ipBucket, 30),
-    ]);
-    if (!cpfLimit.allowed || !ipLimit.allowed) {
+    const limits = await recordBuckets();
+    if (limits.some((limit) => !limit.allowed)) {
       return json(429, { error: "CPF ou senha inválidos. Aguarde 15 minutos antes de tentar novamente." });
     }
 
@@ -152,26 +153,17 @@ Deno.serve(async (request: Request) => {
     }
 
     if (!authResponse?.ok) {
-      await Promise.all([
-        rateLimit(supabaseUrl, serviceKey, cpfBucket, 5, true, false),
-        rateLimit(supabaseUrl, serviceKey, ipBucket, 30, true, false),
-      ]);
+      await recordBuckets(true, false);
       return json(401, { error: "CPF ou senha inválidos." });
     }
 
     const session = await authResponse.json();
     if (!session?.access_token || !session?.refresh_token) {
-      await Promise.all([
-        rateLimit(supabaseUrl, serviceKey, cpfBucket, 5, true, false),
-        rateLimit(supabaseUrl, serviceKey, ipBucket, 30, true, false),
-      ]);
+      await recordBuckets(true, false);
       return json(401, { error: "CPF ou senha inválidos." });
     }
 
-    await Promise.all([
-      rateLimit(supabaseUrl, serviceKey, cpfBucket, 5, false, true),
-      rateLimit(supabaseUrl, serviceKey, ipBucket, 30, false, true),
-    ]);
+    await recordBuckets(false, true);
 
     return json(200, {
       access_token: session.access_token,
