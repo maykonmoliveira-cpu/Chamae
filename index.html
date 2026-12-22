@@ -457,7 +457,7 @@ function authView(){
               Promise.allSettled([loadProviders(),loadServices()]).then(()=>{if(!user&&generation===authGeneration&&tab==='home')render()});
              }
             }
-            async function refreshUserData(){await loadProfile();await checkAdmin();await loadProviders();await loadServices();await loadBookings();await loadNotifications();await loadRated();await loadLoyalty();await subscribeBookings();await subscribeNotifications()}
+            async function refreshUserData(){await loadProfile();await checkAdmin();await loadProviders();await loadServices();await loadBookings();await loadNotifications();await loadRated();await loadLoyalty();await loadMercadoPagoStatuses();await subscribeBookings();await subscribeNotifications()}
             async function logout(){const{error}=await db.auth.signOut();if(error)return alert('Não foi possível sair da conta: '+error.message);await applyAuthSession(null);tab='home';await render()}
             function normalizeCategory(value=''){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
             function providerMatchesCategory(provider,category){
@@ -864,6 +864,22 @@ async function subscribeNotifications(){
               if(!response.ok||!result.authorization_url)throw new Error(result.error||'Não foi possível iniciar a conexão.');
               window.location.href=result.authorization_url;
              }catch(e){console.error('Mercado Pago OAuth:',e);alert('Erro ao conectar Mercado Pago: '+(e.message||e))}
+            }
+            async function loadMercadoPagoStatuses(){
+             if(!user||!session?.access_token||profile?.role!=='prestador')return;
+             const ownProviders=providers.filter(p=>p.user_id===user.id);
+             await Promise.all(ownProviders.map(async p=>{
+              try{
+               const response=await fetch(SUPABASE_URL+'/functions/v1/mercadopago-oauth-callback',{
+                method:'POST',
+                headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token},
+                body:JSON.stringify({action:'status',provider_id:p.id})
+               });
+               const result=await response.json().catch(()=>({}));
+               if(response.ok)mercadoPagoStatus[p.id]=result;
+               else console.warn('Não foi possível atualizar status Mercado Pago:',result.error||response.status);
+              }catch(e){console.warn('Falha ao atualizar status Mercado Pago:',e)}
+             }));
             }
             async function checkMercadoPagoStatus(providerId){
              if(!user||!session?.access_token)return alert('Entre novamente na sua conta.');
