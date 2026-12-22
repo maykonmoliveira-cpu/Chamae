@@ -451,9 +451,11 @@ function authView(){
               ratedBookingIds=[];loyaltyBonuses=[];loyaltyProgress={};
               activeBooking=null;selected=null;selectedServiceId=null;selectedCategory=null;
               bookingsLoadError='';
-              await loadProviders();await loadServices();
              }
              if(generation===authGeneration)await render();
+             if(!user&&generation===authGeneration){
+              Promise.allSettled([loadProviders(),loadServices()]).then(()=>{if(!user&&generation===authGeneration&&tab==='home')render()});
+             }
             }
             async function refreshUserData(){await loadProfile();await checkAdmin();await loadProviders();await loadServices();await loadBookings();await loadNotifications();await loadRated();await loadLoyalty();await subscribeBookings();await subscribeNotifications()}
             async function logout(){const{error}=await db.auth.signOut();if(error)return alert('Não foi possível sair da conta: '+error.message);await applyAuthSession(null);tab='home';await render()}
