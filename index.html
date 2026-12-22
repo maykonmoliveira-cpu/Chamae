@@ -782,7 +782,7 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
               const ticket=supportTickets.find(t=>t.id===activeSupportTicket);
               if(!ticket)return '<h1>Suporte</h1>'+notice('Chamado não encontrado. Atualize a tela.','error');
               return '<h1>Suporte</h1>'+card('<button class="link" onclick="activeSupportTicket=null;render()">← Voltar aos chamados</button><h2>'+esc(ticket.subject)+'</h2><p class="sub">Protocolo: '+esc(ticket.id.slice(0,8).toUpperCase())+' · '+esc(statusLabel[ticket.status]||ticket.status)+'</p>'+
-               supportMessages.map(m=>'<div class="chat '+(m.sender_id===user.id?'mine':'')+'"><strong>'+(m.sender_id===user.id?'Você':(isAdmin?'Usuário':'Equipe Chamaê'))+'</strong><p>'+esc(m.body)+'</p><small>'+new Date(m.created_at).toLocaleString('pt-BR')+'</small></div>').join('')+
+               supportMessages.map(m=>'<div class="chat '+(m.sender_type==='assistant'?'':'mine')+'"><strong>'+(m.sender_type==='assistant'?'Assistente Chamaê':(m.sender_id===user.id?(isAdmin?'Equipe Chamaê':'Você'):(isAdmin?'Usuário':'Equipe Chamaê')))+'</strong><p>'+esc(m.body)+'</p><small>'+new Date(m.created_at).toLocaleString('pt-BR')+'</small></div>').join('')+
                (ticket.status==='closed'||ticket.status==='resolved'&&!isAdmin?'<p class="notice">Este chamado está encerrado. Se precisar de ajuda novamente, abra um novo chamado.</p>':'<textarea id="supportReply" maxlength="4000" rows="3" placeholder="Escreva sua mensagem para o suporte"></textarea><button class="action" onclick="sendSupportMessage()">Enviar mensagem</button>')+
                (isAdmin?'<div class="between"><button class="action secondary" onclick="setSupportStatus(\'in_progress\')">Assumir atendimento</button><button class="action orange" onclick="setSupportStatus(\'resolved\')">Marcar resolvido</button><button class="action secondary" onclick="setSupportStatus(\'closed\')">Fechar chamado</button></div>':''));
              }
@@ -811,8 +811,12 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
               if(!body)return alert('Digite uma mensagem.');
               const ticket=supportTickets.find(t=>t.id===activeSupportTicket);
               if(!ticket||ticket.status==='closed'||(ticket.status==='resolved'&&!isAdmin))return alert('Este chamado não está aceitando novas mensagens.');
-              const{error}=await db.from('support_messages').insert({ticket_id:activeSupportTicket,sender_id:user.id,body});
+              const{error}=await db.from('support_messages').insert({ticket_id:activeSupportTicket,sender_id:user.id,body,sender_type:isAdmin?'admin':'user'});
               if(error)throw error;
+              if(!isAdmin){
+               const{error:botError}=await db.rpc('chamae_support_free_reply',{p_ticket_id:activeSupportTicket,p_message:body});
+               if(botError)console.warn('Resposta automática gratuita indisponível:',botError.message);
+              }
               await db.from('support_tickets').update({updated_at:new Date().toISOString(),...(isAdmin?{status:'in_progress'}:{})}).eq('id',activeSupportTicket);
               await loadSupportTickets();await openSupportTicket(activeSupportTicket);
              }catch(e){alert('Não foi possível enviar a mensagem: '+(e.message||e))}
