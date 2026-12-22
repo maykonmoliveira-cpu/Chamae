@@ -1115,14 +1115,17 @@ async function subscribeNotifications(){
             async function init(){
              $('app').innerHTML='<p class="sub">Conectando ao Chamaê...</p>';
              loadServiceCategories().catch(e=>console.warn('Categorias indisponíveis durante a inicialização:',e));
-             const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('A conexão com o Supabase demorou mais que o esperado. Verifique sua internet e toque em Tentar novamente.')),12000));
+             const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('A conexão com o Supabase demorou mais que o esperado. Verifique sua internet e tente novamente.')),12000));
              const result=await Promise.race([db.auth.getSession(),timeout]);
              if(result.error)throw result.error;
              authQueue=authQueue.then(()=>applyAuthSession(result.data.session));
-             await authQueue;
+             await Promise.race([authQueue,timeout]);
             }
-            function retryInit(){init().catch(e=>{$('app').innerHTML=notice(esc(e.message)+'<br><button class="action" type="button" onclick="retryInit()">Tentar novamente</button>','error')})}
-            init().catch(e=>{$('app').innerHTML=notice(esc(e.message)+'<br><button class="action" type="button" onclick="retryInit()">Tentar novamente</button>','error')});
+            function showInitError(e){
+             $('app').innerHTML='<div class="error">'+esc(e?.message||'Não foi possível iniciar o Chamaê.')+'</div><button class="action" type="button" onclick="retryInit()">Tentar novamente</button>';
+            }
+            function retryInit(){init().catch(showInitError)}
+            init().catch(showInitError);
             </script>
             </body>
             </html>
