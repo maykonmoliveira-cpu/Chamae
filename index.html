@@ -245,25 +245,48 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
             function notice(s,k='notice'){return `<div class="${k}">${esc(s)}</div>`}
             function dateToday(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
             function icon(c=''){
- const key=String(c||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(de|da|do|das|dos|e)\b/g,' ').replace(/\s+/g,' ').trim();
+ const key=String(c||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\\b(de|da|do|das|dos|e)\\b/g,' ').replace(/\\s+/g,' ').trim();
  const rules=[
   [/assistencia tecnica informatica|informatica|computador/,'computer'],
-  [/^baba$/,'child'],[/banho.*tosa/,'grooming'],[/chaveiro/,'key'],
-  [/conserto.*celular|celular/,'phone'],[/eletrodomestico/,'appliance'],
-  [/cuidador.*idosos/,'elder'],[/cuidador.*pets/,'paw'],[/diarista|faxina|limpeza residencial/,'broom'],
-  [/desentupimento/,'plunger'],[/encanador|hidraulica/,'plumbing'],[/eletricista/,'bolt'],[/pedreiro/,'masonry'],
-  [/jardineiro/,'plant'],[/marceneiro/,'chair'],[/pintor|pintura/,'paint'],
-  [/montador.*moveis/,'sofa'],[/professor.*musica/,'music'],[/professor.*idiomas/,'translate'],
-  [/servicos gerais/,'tools'],[/multi servicos/,'gear'],[/fotografo/,'camera'],[/higienizacao.*estofados/,'upholstery'],
+  [/^baba$|babysitter/,'child'],
+  [/banho.*tosa|pet.*groom/,'grooming'],
+  [/chaveiro|chaves/,'key'],
+  [/conserto.*celular|celular|smartphone/,'phone'],
+  [/eletrodomestico|geladeira|maquina de lavar/,'appliance'],
+  [/cuidador.*idosos|acompanhante.*idosos/,'elder'],
+  [/cuidador.*pets|pet sitter/,'paw'],
+  [/diarista|faxina|limpeza residencial/,'broom'],
+  [/desentupimento|desentupidor/,'plunger'],
+  [/encanador|hidraulica/,'plumbing'],
+  [/eletricista|eletrica/,'bolt'],
+  [/pedreiro|alvenaria/,'masonry'],
+  [/jardineiro|jardinagem/,'plant'],
+  [/marceneiro|marcenaria/,'chair'],
+  [/pintor|pintura/,'paint'],
+  [/montador.*moveis|montagem.*moveis/,'sofa'],
+  [/professor.*musica|aula.*musica/,'music'],
+  [/professor.*idiomas|idiomas|traducao/,'translate'],
+  [/servicos gerais/,'tools'],
+  [/multi servicos/,'gear'],
+  [/fotografo|fotografia/,'camera'],
+  [/higienizacao.*estofados|limpeza.*estofados/,'upholstery'],
   [/instalacao.*cortinas|cortinas|persianas/,'curtain'],
-  [/ar condicionado/,'snow'],[/camera.*seguranca/,'cctv'],[/portao eletronico/,'gate'],
-  [/lavagem.*automotiva|estetica automotiva/,'carwash'],[/manicure/,'nail'],[/maquiadora/,'makeup'],
-  [/massagista/,'massage'],[/mudancas|fretes/,'truck'],[/personal trainer/,'fitness'],
-  [/mecanico/,'car'],[/paisagismo/,'flower'],[/professor particular/,'book'],[/vidraceiro/,'glass']
+  [/ar condicionado|climatizacao/,'snow'],
+  [/camera.*seguranca|cftv/,'cctv'],
+  [/portao eletronico|automatizacao.*portao/,'gate'],
+  [/lavagem.*automotiva|estetica automotiva|lava.*jato/,'carwash'],
+  [/manicure|unhas/,'nail'],
+  [/maquiadora|maquiagem/,'makeup'],
+  [/massagista|massagem/,'massage'],
+  [/mudancas|fretes|transportes/,'truck'],
+  [/personal trainer|educador fisico|treinador/,'fitness'],
+  [/mecanico|mecanica automotiva/,'car'],
+  [/paisagismo/,'flower'],
+  [/professor particular|reforco escolar|aulas particulares/,'book'],
+  [/vidraceiro|vidracaria|vidro/,'glass']
  ];
  const match=rules.find(([re])=>re.test(key));
- if(!match)return '';
- const id=match[1];
+ const id=match?match[1]:'tools';
  return '<svg class="chamae-category-custom-icon" role="img" aria-label="'+id+'"><use href="assets/chamae-profession-icons.svg#'+id+'"></use></svg>';
 }
             async function clearChannel(ch){if(ch)try{await db.removeChannel(ch)}catch(e){console.warn('Falha ao encerrar canal realtime:',e)}}
