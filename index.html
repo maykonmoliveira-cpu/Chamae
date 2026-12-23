@@ -169,7 +169,7 @@ button:focus-visible{outline:3px solid rgba(69,185,232,.45);outline-offset:2px}
 .chamae-category-symbol{font-size:27px;line-height:1;display:inline-flex;align-items:center;justify-content:center;color:inherit;font-weight:normal;font-style:normal;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";-webkit-font-smoothing:antialiased}\n.chamae-icon{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.top-navigation button .nav-icon{width:27px;height:25px;min-width:27px;color:inherit}
 nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.category-icon{display:grid;place-items:center;width:30px;flex:0 0 30px;color:#1763A8}
+.category-icon{display:grid;place-items:center;width:48px;flex:0 0 48px;color:#1763A8}
 .category-icon .chamae-icon{width:23px;height:23px}
 .avatar .chamae-icon{width:25px;height:25px}
 .full-screen-header strong .chamae-icon{display:inline-block;vertical-align:middle;margin-right:6px;color:#1763A8}
@@ -182,10 +182,10 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
 .ch-home-notification{width:48px;height:48px;border:0;border-radius:16px;background:#EDF4FF;color:#245AC4;font-size:25px;flex:0 0 48px}
 .ch-home-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .ch-home-category{min-width:0;min-height:104px;height:auto;padding:12px 10px;border:1px solid #DCE6F3;border-radius:16px;background:#fff;box-shadow:0 3px 10px #173A600A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#1B3154;font-size:13px;line-height:1.25;font-weight:800;text-align:center;white-space:normal;overflow-wrap:anywhere;word-break:normal}
-.ch-home-category-icon{width:38px;height:38px;flex:0 0 38px;border-radius:13px;background:#EDF4FF;color:#1763A8;display:grid;place-items:center;font-size:22px}
+.ch-home-category-icon{width:56px;height:56px;flex:0 0 56px;border-radius:16px;background:#0B477B;color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 5px 12px #0B477B30}
 .ch-home-category>span:last-child{display:block;width:100%;min-width:0;max-width:100%;padding:0 2px;box-sizing:border-box;font-size:13px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-align:center}
 .ch-home-category-icon .chamae-icon{width:23px;height:23px}
-.chamae-category-custom-icon{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chamae-category-custom-icon{width:44px;height:44px;display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(5,32,62,.18))}
 .ch-home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
 .ch-home-shortcuts button{min-width:0;min-height:76px;padding:10px;border:1px solid #DCE6F3;border-radius:17px;background:#fff;display:flex;align-items:center;gap:9px;text-align:left;color:#172A49;box-shadow:0 3px 10px #173A600A}
 .ch-home-shortcuts button>span:first-child{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#EAF7FA;color:#2584A8;display:grid;place-items:center;font-size:23px}
@@ -197,7 +197,7 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
 #providerSearch{width:100%;box-sizing:border-box;margin:0 0 16px;padding:17px 17px 17px 48px;border:2px solid #1763A8;border-radius:17px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231763A8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 16px center;background-size:21px;color:#172A49;font-size:16px;font-weight:650;box-shadow:0 4px 0 #1763A81A,0 7px 18px #173A6020;outline:none}
 #providerSearch::placeholder{color:#64748B;font-weight:500;opacity:1}
 #providerSearch:focus{border-color:#F07822;box-shadow:0 0 0 4px #F0782226,0 5px 16px #173A6020}
-@media(max-width:380px){.ch-home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ch-home-category{min-height:98px;font-size:12px;padding:10px 8px}.ch-home-category>span:last-child{font-size:12px}.ch-home-category-icon{width:34px;height:34px;flex-basis:34px}}
+@media(max-width:380px){.ch-home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ch-home-category{min-height:98px;font-size:12px;padding:10px 8px}.ch-home-category>span:last-child{font-size:12px}.ch-home-category-icon{width:52px;height:52px;flex-basis:52px}}
 </style>
             <script src="https://sdk.mercadopago.com/js/v2"></script>
 </head>
@@ -320,7 +320,7 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
   glass:'<path d="M5 3h14l-2 18H7L5 3zM7 8h10M9 12h6"/>',
   tools:'<path d="m14 6 4-4 4 4-4 4M3 21l11-11M7 4l4 4-4 4-4-4z"/>'
  };
- return '<svg class="chamae-category-custom-icon" viewBox="0 0 24 24" role="img" aria-label="'+name+'"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</g></svg>';
+ return '<svg class="chamae-category-custom-icon" viewBox="0 0 64 64" role="img" aria-label="'+name+'"><rect x="1" y="1" width="62" height="62" rx="17" fill="#0B477B"/><path d="M39 1h8l16 16v8z" fill="#082F59" opacity=".72"/><path d="M8 55 55 8" stroke="#2C79B9" stroke-width=".8" opacity=".35"/><g transform="translate(10 10) scale(1.83)" fill="none" stroke="#F7FBFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</g><path d="M49 13l1.7 3.4 3.8.5-2.8 2.6.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.6 3.8-.5z" fill="#FFC629" stroke="#FFD96A" stroke-width=".6"/></svg>';
 }
 
             async function clearChannel(ch){if(ch)try{await db.removeChannel(ch)}catch(e){console.warn('Falha ao encerrar canal realtime:',e)}}
