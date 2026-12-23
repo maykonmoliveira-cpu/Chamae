@@ -254,7 +254,7 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
   [/encanador|hidraulica|desentupimento/,'plumbing'],[/eletricista/,'bolt'],[/pedreiro/,'masonry'],
   [/jardineiro/,'plant'],[/marceneiro/,'chair'],[/pintor|pintura/,'paint'],
   [/montador.*moveis/,'sofa'],[/professor.*musica/,'music'],[/professor.*idiomas/,'translate'],
-  [/servicos gerais/,'tools'],[/multi servicos/,'multi'],[/fotografo/,'camera'],
+  [/servicos gerais/,'tools'],[/multi servicos/,'multi'],[/fotografo/,'camera'],[/higienizacao.*estofados/,'upholstery'],
   [/instalacao.*cortinas|cortinas|persianas/,'curtain'],
   [/ar condicionado/,'snow'],[/camera.*seguranca/,'cctv'],[/portao eletronico/,'gate'],
   [/lavagem.*automotiva|estetica automotiva/,'carwash'],[/manicure/,'nail'],[/maquiadora/,'makeup'],
@@ -262,7 +262,8 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
   [/mecanico/,'car'],[/paisagismo/,'landscape'],[/professor particular/,'book'],[/vidraceiro/,'glass']
  ];
  const match=rules.find(([re])=>re.test(key));
- const id=match?match[1]:'tools';
+ if(!match)return '';
+ const id=match[1];
  return '<svg class="chamae-category-custom-icon" role="img" aria-label="'+id+'"><use href="assets/chamae-profession-icons.svg#'+id+'"></use></svg>';
 }
             async function clearChannel(ch){if(ch)try{await db.removeChannel(ch)}catch(e){console.warn('Falha ao encerrar canal realtime:',e)}}
