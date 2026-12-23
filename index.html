@@ -523,9 +523,9 @@ function authView(){
               html+='<h2>Resultados da busca</h2>';
               html+=verified.length?verified.map(providerCard).join(''):card('<p class="sub">Nenhum profissional verificado encontrado para essa busca.</p>');
              }else{
-              const featured=await verifiedProviders(providers.filter(p=>p.available===true).slice(0,3));
-              html+='<div class="ch-home-featured-head"><h2>Profissionais em destaque</h2><span>Verificados</span></div>';
-              html+=featured.length?featured.map(providerCard).join(''):card('<p class="sub">Ainda não há profissionais verificados e disponíveis para destaque. Os profissionais poderão aparecer aqui assim que concluírem a verificação, cadastrarem ao menos um serviço ativo e ativarem sua disponibilidade.</p>');
+              const allAvailable=await verifiedProviders(providers.filter(p=>p.available===true));
+              html+='<div class="ch-home-featured-head"><h2>Todos os profissionais disponíveis</h2><span>'+allAvailable.length+' verificado(s)</span></div>';
+              html+=allAvailable.length?allAvailable.map(providerCard).join(''):card('<p class="sub">Ainda não há profissionais verificados e disponíveis. Os profissionais aparecem aqui depois de concluir a verificação e ativar sua disponibilidade.</p>');
              }
              return html;
             }
