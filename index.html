@@ -478,7 +478,7 @@ function authView(){
             function providerMatchesCategory(provider,category){
              const target=normalizeCategory(category);
              if(!target)return false;
-             const terms=[...(Array.isArray(provider.categories)?provider.categories:[]),provider.category,provider.name,...services.filter(s=>s.provider_id===provider.id&&(s.available===true||s.available===undefined)).flatMap(s=>[s.category,s.title,s.description])].map(normalizeCategory).filter(Boolean);
+             const terms=[...(Array.isArray(provider.categories)?provider.categories:[]),provider.category,provider.name,...services.filter(s=>s.provider_id===provider.id&&s.available===true).flatMap(s=>[s.category,s.title,s.description])].map(normalizeCategory).filter(Boolean);
              return terms.some(term=>term===target||term.startsWith(target+' ')||target.startsWith(term+' ')||term.includes(target)||target.includes(term));
             }
             function providerMatchesSearch(provider,query=''){
