@@ -803,19 +803,13 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
             }
             function supportView(){
              if(!user)return authView();
-             const statusLabel={open:'Aberto',in_progress:'Em atendimento',resolved:'Resolvido',closed:'Fechado'};
-             if(activeSupportTicket){
-              const ticket=supportTickets.find(t=>t.id===activeSupportTicket);
-              if(!ticket)return '<h1>Suporte</h1>'+notice('Chamado não encontrado. Atualize a tela.','error');
-              return '<h1>Suporte</h1>'+card('<button class="link" onclick="activeSupportTicket=null;render()">← Voltar aos chamados</button><h2>'+esc(ticket.subject)+'</h2><p class="sub">Protocolo: '+esc(ticket.id.slice(0,8).toUpperCase())+' · '+esc(statusLabel[ticket.status]||ticket.status)+'</p>'+
-               supportMessages.map(m=>'<div class="chat '+(m.sender_type==='assistant'?'':'mine')+'"><strong>'+(m.sender_type==='assistant'?'Assistente Chamaê':(m.sender_id===user.id?(isAdmin?'Equipe Chamaê':'Você'):(isAdmin?'Usuário':'Equipe Chamaê')))+'</strong><p>'+esc(m.body)+'</p><small>'+new Date(m.created_at).toLocaleString('pt-BR')+'</small></div>').join('')+
-               (ticket.status==='closed'||ticket.status==='resolved'&&!isAdmin?'<p class="notice">Este chamado está encerrado. Se precisar de ajuda novamente, abra um novo chamado.</p>':'<textarea id="supportReply" maxlength="4000" rows="3" placeholder="Digite sua dúvida para o Assistente Chamaê"></textarea><button class="action" onclick="sendSupportMessage()">Enviar mensagem</button>')+
-               (isAdmin?'<div class="between"><button class="action secondary" onclick="setSupportStatus(\'in_progress\')">Assumir atendimento</button><button class="action orange" onclick="setSupportStatus(\'resolved\')">Marcar resolvido</button><button class="action secondary" onclick="setSupportStatus(\'closed\')">Fechar chamado</button></div>':''));
-             }
-             const list=supportTickets.map(t=>'<button class="card" style="display:block;width:100%;text-align:left" onclick="openSupportTicket(\''+t.id+'\')"><strong>'+esc(t.subject)+'</strong><p class="sub">Protocolo '+esc(t.id.slice(0,8).toUpperCase())+' · '+esc(statusLabel[t.status]||t.status)+'</p><small>'+new Date(t.updated_at||t.created_at).toLocaleString('pt-BR')+'</small></button>').join('');
-             return '<h1>Central de suporte</h1><p class="sub">Converse com o Assistente Automático do Chamaê. Envie sua dúvida e receba orientação imediata sobre acesso, cadastro, pagamentos, serviços e uso do aplicativo.</p>'+
+             const ticket=supportTickets.find(t=>t.id===activeSupportTicket);
+             const messagesHtml=supportMessages.map(m=>'<div class="chat '+(m.sender_type==='assistant'?'':'mine')+'"><strong>'+(m.sender_type==='assistant'?'Assistente Chamaê':'Você')+'</strong><p>'+esc(m.body)+'</p><small>'+new Date(m.created_at).toLocaleString('pt-BR')+'</small></div>').join('');
+             const greeting='<div class="chat"><strong>Assistente Chamaê</strong><p>Olá! 👋 Sou o assistente automático do Chamaê. Como posso ajudar? Pode escrever sua dúvida aqui.</p></div>';
+             return '<h1>Assistente Chamaê</h1><p class="sub">Atendimento automático em tempo real para contratantes e prestadores.</p>'+
               (supportLoadError?notice(supportLoadError,'error'):'')+
-              (isAdmin?'<h2>Todos os chamados</h2>'+(list||'<p class="sub">Nenhum chamado recebido até agora. Você também pode abrir um chamado nesta tela para testar o atendimento.</p>'):'<h2>Meus chamados</h2>'+(list||'<p class="sub">Você ainda não abriu nenhum chamado.</p>'))+card('<h2>Precisa de ajuda?</h2><label class="sub" for="supportSubject">Assunto</label><input id="supportSubject" maxlength="120" placeholder="Resuma o problema"><label class="sub" for="supportCategory">Tipo de problema</label><select id="supportCategory"><option value="acesso">Acesso e login</option><option value="cadastro">Cadastro e documentos</option><option value="pagamento">Pagamentos</option><option value="servico">Contratação ou serviço</option><option value="outro">Outro assunto</option></select><label class="sub" for="supportFirstMessage">Descreva o que aconteceu</label><textarea id="supportFirstMessage" rows="4" maxlength="4000" placeholder="Descreva sua dúvida para receber orientação automática"></textarea><button class="action" onclick="createSupportTicket()">Abrir chamado</button>');
+              card('<div id="supportConversation" style="min-height:260px;max-height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px">'+(messagesHtml||greeting)+'</div>'+
+               '<textarea id="supportReply" maxlength="4000" rows="3" placeholder="Digite sua mensagem..."></textarea><button class="action" onclick="sendSupportMessage()">Enviar</button>');
             }
             function supportRequestWithTimeout(promise,label){
              return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Tempo esgotado ao '+label+'. Verifique sua conexão e tente novamente.')),15000))]);
@@ -841,22 +835,31 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
             async function sendSupportMessage(){
              if(supportMessageSubmitting)return;
              supportMessageSubmitting=true;
-             const sendButton=document.querySelector('button[onclick="sendSupportMessage()"]');if(sendButton){sendButton.disabled=true;sendButton.textContent='Enviando...'}
+             const sendButton=document.querySelector('button[onclick="sendSupportMessage()"]');
+             if(sendButton){sendButton.disabled=true;sendButton.textContent='Enviando...'}
              try{
-              if(!user||!activeSupportTicket)return;
+              if(!user)return alert('Entre na sua conta para conversar com o assistente.');
               const body=$('supportReply')?.value.trim()||'';
-              if(!body)return alert('Digite uma mensagem.');
-              const ticket=supportTickets.find(t=>t.id===activeSupportTicket);
-              if(!ticket||ticket.status==='closed'||(ticket.status==='resolved'&&!isAdmin))return alert('Este chamado não está aceitando novas mensagens.');
-              const{error}=await db.from('support_messages').insert({ticket_id:activeSupportTicket,sender_id:user.id,body,sender_type:isAdmin?'admin':'user'});
-              if(error)throw error;
-              if(!isAdmin){
-               const{error:botError}=await db.rpc('chamae_support_free_reply',{p_ticket_id:activeSupportTicket,p_message:body});
-               if(botError)console.warn('Resposta automática gratuita indisponível:',botError.message);
+              if(!body)return alert('Digite sua mensagem.');
+              let ticket=supportTickets.find(t=>t.id===activeSupportTicket);
+              if(!ticket){
+               const{data:created,error:createError}=await supportRequestWithTimeout(db.from('support_tickets').insert({user_id:user.id,subject:'Conversa com Assistente Chamaê',category:'outro'}).select('*').single(),'iniciar a conversa');
+               if(createError)throw createError;
+               ticket=created;activeSupportTicket=ticket.id;
               }
-              await db.from('support_tickets').update({updated_at:new Date().toISOString(),...(isAdmin?{status:'in_progress'}:{})}).eq('id',activeSupportTicket);
-              await loadSupportTickets();await openSupportTicket(activeSupportTicket);
-             }catch(e){alert('Não foi possível enviar a mensagem: '+(e.message||e))}finally{supportMessageSubmitting=false}
+              if(ticket.status==='closed'||ticket.status==='resolved'){
+               const{data:created,error:createError}=await supportRequestWithTimeout(db.from('support_tickets').insert({user_id:user.id,subject:'Conversa com Assistente Chamaê',category:'outro'}).select('*').single(),'iniciar uma nova conversa');
+               if(createError)throw createError;
+               ticket=created;activeSupportTicket=ticket.id;
+              }
+              const{error}=await supportRequestWithTimeout(db.from('support_messages').insert({ticket_id:ticket.id,sender_id:user.id,body,sender_type:'user'}),'enviar sua mensagem');
+              if(error)throw error;
+              $('supportReply').value='';
+              await supportRequestWithTimeout(db.rpc('chamae_support_free_reply',{p_ticket_id:ticket.id,p_message:body}),'gerar a resposta automática');
+              await supportRequestWithTimeout(loadSupportTickets(),'atualizar a conversa');
+              await supportRequestWithTimeout(openSupportTicket(ticket.id),'mostrar a resposta');
+             }catch(e){console.error('Erro no assistente automático:',e);alert('Não foi possível enviar agora: '+(e.message||e))}
+             finally{supportMessageSubmitting=false;if(sendButton&&sendButton.isConnected){sendButton.disabled=false;sendButton.textContent='Enviar'}}
             }
             async function setSupportStatus(status){
              if(!isAdmin||!activeSupportTicket)return;
@@ -1262,7 +1265,7 @@ async function subscribeNotifications(){
              const providerButton=document.querySelector('nav button[data-tab="provider"]');if(providerButton)providerButton.style.display=profile?.role==='prestador'?'':'none';
              updateNotificationBadge();
             }
-            document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const nextTab=b.dataset.tab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab==='provider'&&profile?.role!=='prestador'){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}if(nextTab!=='support'){await clearChannel(supportRealtime);supportRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else if(tab==='support'){activeSupportTicket=null;await loadSupportTickets();await render()}else await render()}));
+            document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const nextTab=b.dataset.tab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab==='provider'&&profile?.role!=='prestador'){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}if(nextTab!=='support'){await clearChannel(supportRealtime);supportRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else if(tab==='support'){activeSupportTicket=null;supportMessages=[];await loadSupportTickets();const last=supportTickets.find(t=>t.status==='open'||t.status==='in_progress')||supportTickets[0];if(last)await openSupportTicket(last.id);else await render()}else await render()}));
             db.auth.onAuthStateChange((event,nextSession)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;render()}authQueue=authQueue.then(()=>applyAuthSession(nextSession)).catch(e=>{console.error('Erro ao atualizar autenticação:',e);$('app').innerHTML=notice('Erro ao atualizar sua sessão: '+e.message,'error')})});
             async function init(){
              $('app').innerHTML='<p class="sub">Conectando ao Chamaê...</p>';
