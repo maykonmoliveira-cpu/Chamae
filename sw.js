@@ -1,4 +1,4 @@
-const CACHE = 'chamae-shell-v33';
+const CACHE = 'chamae-shell-v34';
 
 
 const CORE = [
