@@ -268,7 +268,7 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
             let providers=[],services=[],bookings=[],messages=[],notifications=[],ratedBookingIds=[],loyaltyBonuses=[],loyaltyProgress={},bookingPins={};
             let mercadoPagoStatus={};let providersLoadError='',servicesLoadError='';
             let favorites=[];try{favorites=JSON.parse(localStorage.getItem('chamae_favorites')||'[]');if(!Array.isArray(favorites))favorites=[]}catch{favorites=[]}
-            let chatRealtime=null,bookingRealtime=null,notificationRealtime=null;
+            let chatRealtime=null,bookingRealtime=null,notificationRealtime=null,supportRealtime=null;
             let supportTickets=[],activeSupportTicket=null,supportMessages=[],supportLoadError='',supportSubmitting=false,supportMessageSubmitting=false;
             let renderVersion=0,bookingsLoadError='',chatLoadError='',notificationLoadError='';
             let searchRenderTimer=null;
@@ -320,7 +320,7 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
  return '<span class="chamae-category-sprite-icon" role="img" aria-label="'+esc(c)+'" style="background-image:url(assets/chamae-icons-3d-sprite.webp);background-position:'+x+'% '+y+'%"></span>';
 }
             async function clearChannel(ch){if(ch)try{await db.removeChannel(ch)}catch(e){console.warn('Falha ao encerrar canal realtime:',e)}}
-            async function clearRealtime(){await Promise.all([clearChannel(chatRealtime),clearChannel(bookingRealtime),clearChannel(notificationRealtime)]);chatRealtime=bookingRealtime=notificationRealtime=null}
+            async function clearRealtime(){await Promise.all([clearChannel(chatRealtime),clearChannel(bookingRealtime),clearChannel(notificationRealtime),clearChannel(supportRealtime)]);chatRealtime=bookingRealtime=notificationRealtime=supportRealtime=null}
             async function loadProfile(){if(!user)return;let{data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;profile=data}
             async function ensureProfile(full='',phone='',role=null,cpf=''){
              if(!user)return;
@@ -773,6 +773,24 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
              if(error){supportLoadError=error.message||'Não foi possível carregar o suporte.';supportTickets=[];return}
              supportLoadError='';supportTickets=data||[];
             }
+            async function subscribeSupport(ticketId){
+             await clearChannel(supportRealtime);supportRealtime=null;
+             if(!user||!ticketId)return;
+             const viewerId=user.id;
+             supportRealtime=db.channel('support-'+ticketId)
+              .on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:'ticket_id=eq.'+ticketId},async payload=>{
+               if(!user||user.id!==viewerId||activeSupportTicket!==ticketId||tab!=='support')return;
+               const incoming=payload.new;
+               if(incoming?.id&&!supportMessages.some(m=>m.id===incoming.id)){
+                supportMessages=[...supportMessages,incoming].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+                await render();
+               }
+              })
+              .on('postgres_changes',{event:'UPDATE',schema:'public',table:'support_tickets',filter:'id=eq.'+ticketId},async()=>{
+               if(!user||user.id!==viewerId||activeSupportTicket!==ticketId||tab!=='support')return;
+               await loadSupportTickets();await render();
+              }).subscribe();
+            }
             async function openSupportTicket(id){
              const ticket=supportTickets.find(t=>t.id===id);
              if(!ticket)return alert('Chamado não encontrado.');
@@ -781,6 +799,7 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
              if(error){supportLoadError=error.message||'Não foi possível carregar as mensagens.';supportMessages=[]}
              else{supportLoadError='';supportMessages=data||[]}
              await render();
+             await subscribeSupport(id);
             }
             function supportView(){
              if(!user)return authView();
@@ -811,8 +830,8 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
               if(error)throw error;
               const{error:messageError}=await db.from('support_messages').insert({ticket_id:ticket.id,sender_id:user.id,body,sender_type:isAdmin?'admin':'user'});
               if(messageError)throw messageError;
-              const{error:botError}=await db.rpc('chamae_support_free_reply',{p_ticket_id:ticket.id,p_message:body});
-              if(botError)console.warn('Resposta automática gratuita indisponível:',botError.message);
+              if(!isAdmin){const{error:botError}=await db.rpc('chamae_support_free_reply',{p_ticket_id:ticket.id,p_message:body});
+               if(botError){supportLoadError='Mensagem enviada, mas a resposta automática está indisponível: '+botError.message;console.warn(supportLoadError)}}
               await loadSupportTickets();activeSupportTicket=ticket.id;await openSupportTicket(ticket.id);
              }catch(e){alert('Não foi possível abrir o chamado: '+(e.message||e))}finally{supportSubmitting=false}
             }
@@ -1240,7 +1259,7 @@ async function subscribeNotifications(){
              const providerButton=document.querySelector('nav button[data-tab="provider"]');if(providerButton)providerButton.style.display=profile?.role==='prestador'?'':'none';
              updateNotificationBadge();
             }
-            document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const nextTab=b.dataset.tab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab==='provider'&&profile?.role!=='prestador'){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else if(tab==='support'){activeSupportTicket=null;await loadSupportTickets();await render()}else await render()}));
+            document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',async()=>{const nextTab=b.dataset.tab;if(nextTab==='admin'&&!isAdmin){tab='home';return render()}if(nextTab==='provider'&&profile?.role!=='prestador'){tab='home';return render()}if(nextTab!=='chat'){await clearChannel(chatRealtime);chatRealtime=null}if(nextTab!=='support'){await clearChannel(supportRealtime);supportRealtime=null}tab=nextTab;if(tab==='chat'&&(!activeBooking||!canAccessBooking(bookings.find(x=>x.id===activeBooking))))activeBooking=bookings.find(canAccessBooking)?.id||null;if(tab==='chat'&&activeBooking){await loadMessages();await render();await subscribeChat()}else if(tab==='support'){activeSupportTicket=null;await loadSupportTickets();await render()}else await render()}));
             db.auth.onAuthStateChange((event,nextSession)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;render()}authQueue=authQueue.then(()=>applyAuthSession(nextSession)).catch(e=>{console.error('Erro ao atualizar autenticação:',e);$('app').innerHTML=notice('Erro ao atualizar sua sessão: '+e.message,'error')})});
             async function init(){
              $('app').innerHTML='<p class="sub">Conectando ao Chamaê...</p>';
