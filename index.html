@@ -198,6 +198,15 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
 #providerSearch::placeholder{color:#64748B;font-weight:500;opacity:1}
 #providerSearch:focus{border-color:#F07822;box-shadow:0 0 0 4px #F0782226,0 5px 16px #173A6020}
 @media(max-width:380px){.ch-home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ch-home-category{min-height:98px;font-size:12px;padding:10px 8px}.ch-home-category>span:last-child{font-size:12px}.ch-home-category-icon{width:52px;height:52px;flex-basis:52px}}
+
+            /* Chat de suporte: área de mensagens rolável e envio sempre acessível */
+            body.support-chat-open main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+            .support-chat-card{display:flex;flex-direction:column;min-height:0}
+            #supportConversation{min-height:180px!important;height:calc(100dvh - 390px);max-height:55vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 2px 12px}
+            .support-composer{position:sticky;bottom:0;z-index:8;background:#fff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin-top:8px}
+            .support-composer textarea{min-height:58px;max-height:110px;resize:vertical;margin:0 0 8px}
+            .support-composer button{width:100%;margin:0}
+            @media(max-height:520px){#supportConversation{height:calc(100dvh - 250px);min-height:100px}}
 </style>
             <script src="https://sdk.mercadopago.com/js/v2"></script>
 </head>
@@ -806,10 +815,11 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
              const ticket=supportTickets.find(t=>t.id===activeSupportTicket);
              const messagesHtml=supportMessages.map(m=>'<div class="chat '+(m.sender_type==='assistant'?'':'mine')+'"><strong>'+(m.sender_type==='assistant'?'Assistente Chamaê':'Você')+'</strong><p>'+esc(m.body)+'</p><small>'+new Date(m.created_at).toLocaleString('pt-BR')+'</small></div>').join('');
              const greeting='<div class="chat"><strong>Assistente Chamaê</strong><p>Olá! 👋 Sou o assistente automático do Chamaê. Como posso ajudar? Pode escrever sua dúvida aqui.</p></div>';
+             document.body.classList.add('support-chat-open');
              return '<h1>Assistente Chamaê</h1><p class="sub">Atendimento automático em tempo real para contratantes e prestadores.</p>'+
               (supportLoadError?notice(supportLoadError,'error'):'')+
-              card('<div id="supportConversation" style="min-height:260px;max-height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px">'+(messagesHtml||greeting)+'</div>'+
-               '<textarea id="supportReply" maxlength="4000" rows="3" placeholder="Digite sua mensagem..."></textarea><button class="action" onclick="sendSupportMessage()">Enviar</button>');
+              card('<div id="supportConversation">'+(messagesHtml||greeting)+'</div>'+
+               '<div class="support-composer"><textarea id="supportReply" maxlength="4000" rows="2" placeholder="Digite sua mensagem..." onfocus="setTimeout(()=>this.scrollIntoView({block:\'nearest\',behavior:\'smooth\'}),250)"></textarea><button class="action" onclick="sendSupportMessage()">Enviar</button></div>','support-chat-card');
             }
             function supportRequestWithTimeout(promise,label){
              return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Tempo esgotado ao '+label+'. Verifique sua conexão e tente novamente.')),15000))]);
