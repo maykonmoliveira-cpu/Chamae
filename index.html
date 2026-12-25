@@ -833,7 +833,7 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
               if(!isAdmin){const{error:botError}=await db.rpc('chamae_support_free_reply',{p_ticket_id:ticket.id,p_message:body});
                if(botError){supportLoadError='Mensagem enviada, mas a resposta automática está indisponível: '+botError.message;console.warn(supportLoadError)}}
               await loadSupportTickets();activeSupportTicket=ticket.id;await openSupportTicket(ticket.id);
-             }catch(e){alert('Não foi possível abrir o chamado: '+(e.message||e))}finally{supportSubmitting=false}
+             }catch(e){alert('Não foi possível abrir o chamado: '+(e.message||e))}finally{supportSubmitting=false;if(submitButton&&submitButton.isConnected){submitButton.disabled=false;submitButton.textContent='Abrir conversa'}}
             }
             async function sendSupportMessage(){
              if(supportMessageSubmitting)return;
