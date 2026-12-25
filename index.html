@@ -817,6 +817,9 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
               (supportLoadError?notice(supportLoadError,'error'):'')+
               (isAdmin?'<h2>Todos os chamados</h2>'+(list||'<p class="sub">Nenhum chamado recebido até agora. Você também pode abrir um chamado nesta tela para testar o atendimento.</p>'):'<h2>Meus chamados</h2>'+(list||'<p class="sub">Você ainda não abriu nenhum chamado.</p>'))+card('<h2>Precisa de ajuda?</h2><label class="sub" for="supportSubject">Assunto</label><input id="supportSubject" maxlength="120" placeholder="Resuma o problema"><label class="sub" for="supportCategory">Tipo de problema</label><select id="supportCategory"><option value="acesso">Acesso e login</option><option value="cadastro">Cadastro e documentos</option><option value="pagamento">Pagamentos</option><option value="servico">Contratação ou serviço</option><option value="outro">Outro assunto</option></select><label class="sub" for="supportFirstMessage">Descreva o que aconteceu</label><textarea id="supportFirstMessage" rows="4" maxlength="4000" placeholder="Descreva sua dúvida para receber orientação automática"></textarea><button class="action" onclick="createSupportTicket()">Abrir chamado</button>');
             }
+            function supportRequestWithTimeout(promise,label){
+             return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Tempo esgotado ao '+label+'. Verifique sua conexão e tente novamente.')),15000))]);
+            }
             async function createSupportTicket(){
              if(supportSubmitting)return;
              supportSubmitting=true;
@@ -826,13 +829,13 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
               const subject=$('supportSubject')?.value.trim()||'',category=$('supportCategory')?.value||'outro',body=$('supportFirstMessage')?.value.trim()||'';
               if(subject.length<3)return alert('Informe um assunto com pelo menos 3 caracteres.');
               if(!body)return alert('Descreva o problema antes de enviar.');
-              const{data:ticket,error}=await db.from('support_tickets').insert({user_id:user.id,subject,category}).select('*').single();
+              const{data:ticket,error}=await supportRequestWithTimeout(db.from('support_tickets').insert({user_id:user.id,subject,category}).select('*').single(),'criar a conversa de suporte');
               if(error)throw error;
-              const{error:messageError}=await db.from('support_messages').insert({ticket_id:ticket.id,sender_id:user.id,body,sender_type:isAdmin?'admin':'user'});
+              const{error:messageError}=await supportRequestWithTimeout(db.from('support_messages').insert({ticket_id:ticket.id,sender_id:user.id,body,sender_type:isAdmin?'admin':'user'}),'enviar sua mensagem');
               if(messageError)throw messageError;
-              if(!isAdmin){const{error:botError}=await db.rpc('chamae_support_free_reply',{p_ticket_id:ticket.id,p_message:body});
+              if(!isAdmin){const{error:botError}=await supportRequestWithTimeout(db.rpc('chamae_support_free_reply',{p_ticket_id:ticket.id,p_message:body}),'obter a resposta automática');
                if(botError){supportLoadError='Mensagem enviada, mas a resposta automática está indisponível: '+botError.message;console.warn(supportLoadError)}}
-              await loadSupportTickets();activeSupportTicket=ticket.id;await openSupportTicket(ticket.id);
+              await supportRequestWithTimeout(loadSupportTickets(),'carregar suas conversas');activeSupportTicket=ticket.id;await supportRequestWithTimeout(openSupportTicket(ticket.id),'abrir a conversa');
              }catch(e){alert('Não foi possível abrir o chamado: '+(e.message||e))}finally{supportSubmitting=false;if(submitButton&&submitButton.isConnected){submitButton.disabled=false;submitButton.textContent='Abrir conversa'}}
             }
             async function sendSupportMessage(){
