@@ -269,7 +269,7 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
             let mercadoPagoStatus={};let providersLoadError='',servicesLoadError='';
             let favorites=[];try{favorites=JSON.parse(localStorage.getItem('chamae_favorites')||'[]');if(!Array.isArray(favorites))favorites=[]}catch{favorites=[]}
             let chatRealtime=null,bookingRealtime=null,notificationRealtime=null;
-            let supportTickets=[],activeSupportTicket=null,supportMessages=[],supportLoadError='';
+            let supportTickets=[],activeSupportTicket=null,supportMessages=[],supportLoadError='',supportSubmitting=false,supportMessageSubmitting=false;
             let renderVersion=0,bookingsLoadError='',chatLoadError='',notificationLoadError='';
             let searchRenderTimer=null;
             let isAdmin=false;
@@ -799,6 +799,9 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
               (isAdmin?'<h2>Todos os chamados</h2>'+(list||'<p class="sub">Nenhum chamado recebido até agora. Você também pode abrir um chamado nesta tela para testar o atendimento.</p>'):'<h2>Meus chamados</h2>'+(list||'<p class="sub">Você ainda não abriu nenhum chamado.</p>'))+card('<h2>Precisa de ajuda?</h2><label class="sub" for="supportSubject">Assunto</label><input id="supportSubject" maxlength="120" placeholder="Resuma o problema"><label class="sub" for="supportCategory">Tipo de problema</label><select id="supportCategory"><option value="acesso">Acesso e login</option><option value="cadastro">Cadastro e documentos</option><option value="pagamento">Pagamentos</option><option value="servico">Contratação ou serviço</option><option value="outro">Outro assunto</option></select><label class="sub" for="supportFirstMessage">Descreva o que aconteceu</label><textarea id="supportFirstMessage" rows="4" maxlength="4000" placeholder="Conte os detalhes para podermos ajudar"></textarea><button class="action" onclick="createSupportTicket()">Abrir chamado</button>');
             }
             async function createSupportTicket(){
+             if(supportSubmitting)return;
+             supportSubmitting=true;
+             const submitButton=document.querySelector('button[onclick="createSupportTicket()"]');if(submitButton){submitButton.disabled=true;submitButton.textContent='Enviando...'}
              try{
               if(!user)return alert('Entre na sua conta para falar com o suporte.');
               const subject=$('supportSubject')?.value.trim()||'',category=$('supportCategory')?.value||'outro',body=$('supportFirstMessage')?.value.trim()||'';
@@ -809,9 +812,12 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
               const{error:messageError}=await db.from('support_messages').insert({ticket_id:ticket.id,sender_id:user.id,body});
               if(messageError)throw messageError;
               await loadSupportTickets();activeSupportTicket=ticket.id;await openSupportTicket(ticket.id);
-             }catch(e){alert('Não foi possível abrir o chamado: '+(e.message||e))}
+             }catch(e){alert('Não foi possível abrir o chamado: '+(e.message||e))}finally{supportSubmitting=false}
             }
             async function sendSupportMessage(){
+             if(supportMessageSubmitting)return;
+             supportMessageSubmitting=true;
+             const sendButton=document.querySelector('button[onclick="sendSupportMessage()"]');if(sendButton){sendButton.disabled=true;sendButton.textContent='Enviando...'}
              try{
               if(!user||!activeSupportTicket)return;
               const body=$('supportReply')?.value.trim()||'';
@@ -826,7 +832,7 @@ function orders(){if(!user)return authView();return `<h1>Meus serviços</h1><p c
               }
               await db.from('support_tickets').update({updated_at:new Date().toISOString(),...(isAdmin?{status:'in_progress'}:{})}).eq('id',activeSupportTicket);
               await loadSupportTickets();await openSupportTicket(activeSupportTicket);
-             }catch(e){alert('Não foi possível enviar a mensagem: '+(e.message||e))}
+             }catch(e){alert('Não foi possível enviar a mensagem: '+(e.message||e))}finally{supportMessageSubmitting=false}
             }
             async function setSupportStatus(status){
              if(!isAdmin||!activeSupportTicket)return;
