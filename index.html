@@ -201,7 +201,7 @@ nav.top-navigation button .nav-icon svg{width:22px;height:22px;display:block;fil
 
             /* Chat de suporte: área de mensagens rolável e envio sempre acessível */
             body.support-chat-open main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-            .support-chat-card{display:flex;flex-direction:column;min-height:0}
+            .card:has(.support-composer){display:flex;flex-direction:column;min-height:0}
             #supportConversation{min-height:180px!important;height:calc(100dvh - 390px);max-height:55vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 2px 12px}
             .support-composer{position:sticky;bottom:0;z-index:8;background:#fff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin-top:8px}
             .support-composer textarea{min-height:58px;max-height:110px;resize:vertical;margin:0 0 8px}
@@ -1241,6 +1241,7 @@ async function subscribeNotifications(){
             async function render(){
              if(tab==='provider'&&(!user||profile?.role!=='prestador')){tab='home';pendingProviderCategory='';selectedProviderId=null;}
              const version=++renderVersion,currentTab=tab;
+             if(currentTab!=='support')document.body.classList.remove('support-chat-open');
              const layer=$('screenLayer'),app=$('app');
              if(recoveryMode){layer.innerHTML='';layer.style.display='none';document.body.classList.remove('screen-open');app.innerHTML=authView();return}
              const views={home,orders,favorites:favoritesPage,chat:chatView,support:supportView,provider:providerArea,admin:adminView,profile:profileView};
